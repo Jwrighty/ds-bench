@@ -1,9 +1,9 @@
-import { dirname, extname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { isExampleCarrier } from "./example-carriers.ts";
 import { escapeRegExp, isRecord, type TextFile } from "./file-system.ts";
 
 export const COMPONENT_NAME = /^[A-Z][A-Za-z0-9]*$/;
-const SOURCE_MODULE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".d.ts"] as const;
+const SOURCE_MODULE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".d.ts", ".mjs", ".cjs"] as const;
 
 export type ComponentInventory = {
   components: string[];
@@ -29,6 +29,8 @@ export type ExportedSymbol = {
 export type ComponentImport = {
   importedName: string;
   localName: string;
+  /** Module specifier the component is imported from. */
+  source: string;
 };
 
 export type LibraryPackageScopeOptions = {
@@ -60,7 +62,7 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
 
   for (const file of files.filter((file) => !isExampleCarrier(file.relativePath))) {
     const declarationPattern =
-      /(?<comment>\/\*\*[\s\S]*?\*\/\s*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
+      /(?<comment>\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*(?:\/\/[^\n]*\n\s*)*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
 
     for (const match of file.content.matchAll(declarationPattern)) {
       const name = match.groups?.name;
@@ -79,9 +81,10 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
     }
 
     for (const match of file.content.matchAll(/\bexport\s+(?<typeOnly>type\s+)?\{\s*(?<specifiers>[^}]+)\s*\}/g)) {
-      for (const specifier of (match.groups?.specifiers ?? "").split(",")) {
-        const exported = specifier.trim().split(/\s+as\s+/).at(-1)?.trim();
-        if (!exported || symbols.has(exported)) {
+      for (const specifier of stripComments(match.groups?.specifiers ?? "").split(",")) {
+        const parsed = parseExportSpecifier(specifier);
+        const exported = parsed?.exportedName;
+        if (!parsed || !exported || symbols.has(exported)) {
           continue;
         }
 
@@ -91,7 +94,7 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
           relativePath: file.relativePath,
           declaration: specifier.trim(),
           leadingComment: findLeadingCommentForName(file.content, exported),
-          kind: match.groups?.typeOnly ? "type" : "value",
+          kind: match.groups?.typeOnly || parsed.typeOnly ? "type" : "value",
         });
       }
     }
@@ -100,8 +103,21 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
   return Array.from(symbols.values()).sort((left, right) => left.name.localeCompare(right.name));
 }
 
-export function getPublicPackage(files: TextFile[]): PublicPackage | null {
+/**
+ * The component package to audit. `packageName` picks one explicitly, for repositories that publish
+ * several; otherwise the published package exporting the most components wins.
+ */
+export function getPublicPackage(files: TextFile[], packageName = selectedPackages.get(files)): PublicPackage | null {
   const candidates = discoverPackageCandidates(files);
+  if (packageName !== undefined) {
+    const selected = candidates.find((candidate) => candidate.name === packageName);
+    if (!selected) {
+      const available = candidates.filter((candidate) => candidate.componentCount > 0).map((candidate) => candidate.name);
+      throw new Error(`Package ${packageName} was not found. Packages exporting components: ${available.join(", ") || "none"}`);
+    }
+    return toPublicPackage(selected);
+  }
+
   if (candidates.length === 0) {
     return null;
   }
@@ -114,6 +130,11 @@ export function getPublicPackage(files: TextFile[]): PublicPackage | null {
   const componentCandidates = candidates.filter((candidate) => candidate.componentCount > 0);
   if (componentCandidates.length > 0) {
     componentCandidates.sort((left, right) => {
+      const roleDelta = Number(isSupportingPackage(left)) - Number(isSupportingPackage(right));
+      if (roleDelta !== 0) {
+        return roleDelta;
+      }
+
       const componentDelta = right.componentCount - left.componentCount;
       if (componentDelta !== 0) {
         return componentDelta;
@@ -122,6 +143,11 @@ export function getPublicPackage(files: TextFile[]): PublicPackage | null {
       const nameDelta = packageNameScore(right.name) - packageNameScore(left.name);
       if (nameDelta !== 0) {
         return nameDelta;
+      }
+
+      // A canary or wrapper re-exports the library under a longer name (`react-canvas` beside `react`).
+      if (left.name.length !== right.name.length) {
+        return left.name.length - right.name.length;
       }
 
       return pathDepth(left.rootRelativePath) - pathDepth(right.rootRelativePath);
@@ -136,6 +162,18 @@ export function getPublicPackage(files: TextFile[]): PublicPackage | null {
   return toPublicPackage(candidates[0]);
 }
 
+const selectedPackages = new WeakMap<TextFile[], string>();
+
+/** Pins the package every inventory lookup over `files` resolves to. */
+export function selectPublicPackage(files: TextFile[], packageName: string): void {
+  selectedPackages.set(files, packageName);
+}
+
+/** Icon sets, playgrounds, and unpublished packages export many components but are not the component library. */
+function isSupportingPackage(candidate: PackageCandidate): boolean {
+  return candidate.isPrivate || /(?:^|[-/])(?:icons?|illustrations?|pictograms?|examples?|templates?)(?:$|-)/i.test(candidate.name);
+}
+
 export function getLibraryPackageRootPaths(files: TextFile[]): string[] {
   const candidates = discoverPackageCandidates(files);
   const nonRootCandidates = candidates.filter((candidate) => candidate.rootRelativePath.length > 0);
@@ -148,6 +186,10 @@ export function getLibraryPackageRootPaths(files: TextFile[]): string[] {
     .filter(isLibraryPackageCandidate)
     .map((candidate) => candidate.rootRelativePath)
     .sort();
+  const publicRoot = getPublicPackage(files)?.rootRelativePath;
+  if (publicRoot) {
+    libraryRoots.push(publicRoot);
+  }
 
   return Array.from(new Set(libraryRoots));
 }
@@ -166,10 +208,18 @@ export function scopeFilesToLibraryPackages(files: TextFile[], options: LibraryP
 }
 
 type PackageCandidate = PublicPackage & {
+  isPrivate: boolean;
   componentCount: number;
 };
 
+const candidatesByFiles = new WeakMap<TextFile[], PackageCandidate[]>();
+
 function discoverPackageCandidates(files: TextFile[]): PackageCandidate[] {
+  const cached = candidatesByFiles.get(files);
+  if (cached) {
+    return cached;
+  }
+
   const filesByPath = mapFilesByRelativePath(files);
   const candidates: PackageCandidate[] = [];
 
@@ -193,11 +243,14 @@ function discoverPackageCandidates(files: TextFile[]): PackageCandidate[] {
       packageJsonPath: file.relativePath,
       declaredEntryRelativePaths,
       sourceEntryRelativePaths,
+      isPrivate: packageJson.private === true,
       componentCount: symbols.filter((symbol) => symbol.kind === "value" && COMPONENT_NAME.test(symbol.name)).length,
     });
   }
 
-  return candidates.sort((left, right) => pathDepth(left.rootRelativePath) - pathDepth(right.rootRelativePath));
+  candidates.sort((left, right) => pathDepth(left.rootRelativePath) - pathDepth(right.rootRelativePath));
+  candidatesByFiles.set(files, candidates);
+  return candidates;
 }
 
 function toPublicPackage(candidate: PackageCandidate): PublicPackage {
@@ -221,14 +274,32 @@ type SymbolResolution = {
   filesByPath: Map<string, TextFile>;
   resolved: Map<string, ExportedSymbol[]>;
   inProgress: Set<string>;
+  /** Source entry of each package in the checkout, so `export … from "@scope/button"` resolves in a monorepo. */
+  workspaceEntries: Map<string, TextFile>;
 };
 
-function collectPublicEntrySymbols(files: TextFile[], entryRelativePaths: string[]): ExportedSymbol[] {
+// Every package candidate resolves against the same file list, so they share one resolution pass.
+const resolutionsByFiles = new WeakMap<TextFile[], SymbolResolution>();
+
+function getSymbolResolution(files: TextFile[]): SymbolResolution {
+  const cached = resolutionsByFiles.get(files);
+  if (cached) {
+    return cached;
+  }
+
+  const filesByPath = mapFilesByRelativePath(files);
   const resolution: SymbolResolution = {
-    filesByPath: mapFilesByRelativePath(files),
+    filesByPath,
     resolved: new Map(),
     inProgress: new Set(),
+    workspaceEntries: mapWorkspaceEntries(files, filesByPath),
   };
+  resolutionsByFiles.set(files, resolution);
+  return resolution;
+}
+
+function collectPublicEntrySymbols(files: TextFile[], entryRelativePaths: string[]): ExportedSymbol[] {
+  const resolution = getSymbolResolution(files);
   const symbols = new Map<string, ExportedSymbol>();
 
   for (const entryRelativePath of entryRelativePaths) {
@@ -256,10 +327,9 @@ function collectSymbolsFromFile(file: TextFile, resolution: SymbolResolution): E
   }
   resolution.inProgress.add(file.relativePath);
 
-  const filesByPath = resolution.filesByPath;
   const symbols: ExportedSymbol[] = [];
   const declarationPattern =
-    /(?<comment>\/\*\*[\s\S]*?\*\/\s*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
+    /(?<comment>\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*(?:\/\/[^\n]*\n\s*)*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
 
   for (const match of file.content.matchAll(declarationPattern)) {
     const name = match.groups?.name;
@@ -281,25 +351,27 @@ function collectSymbolsFromFile(file: TextFile, resolution: SymbolResolution): E
   for (const match of file.content.matchAll(namedExportPattern)) {
     const specifiers = match.groups?.specifiers ?? "";
     const source = match.groups?.source;
-    const sourceFile = source ? resolveLocalSourceFile(file.relativePath, source, filesByPath) : file;
-    const typeOnly = Boolean(match.groups?.typeOnly);
+    const sourceFile = source ? resolveSourceFile(file.relativePath, source, resolution) : file;
+    const statementTypeOnly = Boolean(match.groups?.typeOnly);
 
-    for (const specifier of specifiers.split(",")) {
+    for (const specifier of stripComments(specifiers).split(",")) {
       const parsed = parseExportSpecifier(specifier);
       if (!parsed) {
         continue;
       }
 
+      const typeOnly = statementTypeOnly || parsed.typeOnly;
       const resolved = sourceFile ? findDeclaredSymbol(sourceFile, parsed.localName, resolution) : null;
+      const declaringFile = sourceFile ?? file;
       symbols.push(
         resolved
           ? { ...resolved, name: parsed.exportedName, kind: typeOnly ? "type" : resolved.kind }
           : {
               name: parsed.exportedName,
-              filePath: file.path,
-              relativePath: file.relativePath,
+              filePath: declaringFile.path,
+              relativePath: declaringFile.relativePath,
               declaration: specifier.trim(),
-              leadingComment: findLeadingCommentForName(file.content, parsed.localName),
+              leadingComment: findLeadingCommentForName(declaringFile.content, parsed.localName),
               kind: typeOnly ? "type" : "value",
             },
       );
@@ -309,7 +381,28 @@ function collectSymbolsFromFile(file: TextFile, resolution: SymbolResolution): E
   const exportStarPattern = /\bexport\s+\*\s+from\s*["'](?<source>[^"']+)["']/g;
   for (const match of file.content.matchAll(exportStarPattern)) {
     const source = match.groups?.source;
-    const sourceFile = source ? resolveLocalSourceFile(file.relativePath, source, filesByPath) : null;
+    const sourceFile = source ? resolveSourceFile(file.relativePath, source, resolution) : null;
+    if (sourceFile) {
+      symbols.push(...collectSymbolsFromFile(sourceFile, resolution));
+    }
+  }
+
+  // `export * as Dialog from "./dialog"` publishes one namespaced component whose parts are its members.
+  for (const match of file.content.matchAll(/\bexport\s+\*\s+as\s+(?<name>[A-Za-z_$][\w$]*)\s+from\s*["'](?<source>[^"']+)["']/g)) {
+    const declaringFile = resolveSourceFile(file.relativePath, match.groups?.source ?? "", resolution) ?? file;
+    symbols.push({
+      name: match.groups?.name ?? "",
+      filePath: declaringFile.path,
+      relativePath: declaringFile.relativePath,
+      declaration: match[0],
+      leadingComment: "",
+      kind: "value",
+    });
+  }
+
+  // A CommonJS entry that forwards wholesale to a source barrel (`module.exports = require("./components")`).
+  for (const match of file.content.matchAll(/\bmodule\.exports\s*=\s*require\(\s*["'](?<source>[^"']+)["']\s*\)/g)) {
+    const sourceFile = resolveSourceFile(file.relativePath, match.groups?.source ?? "", resolution);
     if (sourceFile) {
       symbols.push(...collectSymbolsFromFile(sourceFile, resolution));
     }
@@ -321,6 +414,10 @@ function collectSymbolsFromFile(file: TextFile, resolution: SymbolResolution): E
 }
 
 function findDeclaredSymbol(file: TextFile, name: string, resolution: SymbolResolution): ExportedSymbol | null {
+  if (name === "default") {
+    return findDefaultExport(file, resolution);
+  }
+
   for (const symbol of collectSymbolsFromFile(file, resolution)) {
     if (symbol.name === name) {
       return symbol;
@@ -329,6 +426,39 @@ function findDeclaredSymbol(file: TextFile, name: string, resolution: SymbolReso
 
   const declaration = findLocalDeclaration(file, name);
   return declaration ? { ...declaration, name } : null;
+}
+
+/** Follows `export default X` (and wrappers such as `export default forwardRef(X)`) to X's declaration. */
+function findDefaultExport(file: TextFile, resolution: SymbolResolution): ExportedSymbol | null {
+  const reExport = /\bexport\s*\{\s*default\s*\}\s*from\s*["']([^"']+)["']/.exec(file.content)?.[1];
+  if (reExport) {
+    const sourceFile = resolveSourceFile(file.relativePath, reExport, resolution);
+    return sourceFile && sourceFile !== file ? findDefaultExport(sourceFile, resolution) : null;
+  }
+
+  const inline = /\bexport\s+default\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_$][\w$]*)/.exec(file.content)?.[1];
+  if (inline) {
+    return findLocalDeclaration(file, inline);
+  }
+
+  const statement = new RegExp(`(?<comment>${DOC_COMMENT})?\\bexport\\s+default\\s+(?<expression>[^;\\n]+)`).exec(file.content);
+  const exportComment = statement?.groups?.comment?.trim() ?? "";
+  for (const [identifier] of (statement?.groups?.expression ?? "").matchAll(/[A-Za-z_$][\w$]*/g)) {
+    const declaration = findLocalDeclaration(file, identifier);
+    if (declaration) {
+      // The export statement is often where a component is documented or deprecated.
+      return { ...declaration, leadingComment: [declaration.leadingComment, exportComment].filter(Boolean).join("\n") };
+    }
+
+    const importPattern = new RegExp(`\\bimport\\s+${escapeRegExp(identifier)}\\b[^;]*?from\\s*["']([^"']+)["']`);
+    const source = importPattern.exec(file.content)?.[1];
+    const sourceFile = source ? resolveSourceFile(file.relativePath, source, resolution) : null;
+    if (sourceFile && sourceFile !== file) {
+      return findDefaultExport(sourceFile, resolution);
+    }
+  }
+
+  return null;
 }
 
 /** Local names of JSX elements rendered in `content`, e.g. `<Button>` or `<Dialog.Root>` -> the imported root name. */
@@ -346,13 +476,14 @@ export function getRenderedComponentNames(content: string): Set<string> {
 export function getComponentImports(content: string): ComponentImport[] {
   const imports: ComponentImport[] = [];
 
-  for (const match of content.matchAll(/\bimport\s+([^;]+?)\s+from\s+["'][^"']+["']/g)) {
+  for (const match of content.matchAll(/\bimport\s+([^;]+?)\s+from\s+["']([^"']+)["']/g)) {
     const clause = match[1].trim();
+    const source = match[2];
     const namedMatch = clause.match(/\{([^}]+)\}/);
     const defaultMatch = clause.match(/^([A-Z][A-Za-z0-9]*)\b/);
 
     if (defaultMatch) {
-      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1] });
+      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1], source });
     }
 
     if (!namedMatch) {
@@ -364,7 +495,7 @@ export function getComponentImports(content: string): ComponentImport[] {
       const importedName = parts[0]?.trim();
       const localName = (parts[1] ?? parts[0])?.trim();
       if (importedName && localName && COMPONENT_NAME.test(importedName) && COMPONENT_NAME.test(localName)) {
-        imports.push({ importedName, localName });
+        imports.push({ importedName, localName, source });
       }
     }
   }
@@ -372,19 +503,16 @@ export function getComponentImports(content: string): ComponentImport[] {
   return imports;
 }
 
-/** Whether `component` is both imported and rendered as JSX in `content`. */
-export function hasImportableUsage(content: string, component: string): boolean {
-  if (!getRenderedComponentNames(content).has(component)) {
-    return false;
-  }
-
-  return getComponentImports(content).some((componentImport) => componentImport.localName === component);
-}
+/**
+ * One JSDoc block and any line comments between it and the declaration. It must not run past its
+ * own terminator, or an earlier block's tags would be credited to a later declaration.
+ */
+const DOC_COMMENT = String.raw`/\*\*(?:(?!\*/)[\s\S])*\*/\s*(?://[^\n]*\n\s*)*`;
 
 function findLeadingCommentForName(content: string, name: string): string {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `/\\*\\*([\\s\\S]*?)\\*/\\s*(?:export\\s+)?(?:declare\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `${DOC_COMMENT}(?:export\\s+)?(?:declare\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   return declaration.exec(content)?.[0] ?? "";
 }
@@ -392,7 +520,7 @@ function findLeadingCommentForName(content: string, name: string): string {
 function findLocalDeclaration(file: TextFile, name: string): ExportedSymbol | null {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `(?<comment>/\\*\\*[\\s\\S]*?\\*/\\s*)?\\b(?:export\\s+)?(?:declare\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `(?<comment>${DOC_COMMENT})?\\b(?:export\\s+)?(?:declare\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   const match = declaration.exec(file.content);
   if (!match) {
@@ -413,8 +541,15 @@ function declarationKind(kind: string | undefined): ExportedSymbol["kind"] {
   return kind === "type" || kind === "interface" ? "type" : "value";
 }
 
-function parseExportSpecifier(specifier: string): { localName: string; exportedName: string } | null {
-  const withoutType = specifier.trim().replace(/^type\s+/, "");
+/** Removes comments so prose inside an export list (`// Utilities`) is never read as a specifier. */
+function stripComments(value: string): string {
+  return value.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+}
+
+function parseExportSpecifier(specifier: string): { localName: string; exportedName: string; typeOnly: boolean } | null {
+  const trimmed = specifier.trim();
+  const typeOnly = /^type\s+(?!as\b)/.test(trimmed);
+  const withoutType = typeOnly ? trimmed.replace(/^type\s+/, "") : trimmed;
   if (withoutType.length === 0) {
     return null;
   }
@@ -426,10 +561,42 @@ function parseExportSpecifier(specifier: string): { localName: string; exportedN
     return null;
   }
 
-  return { localName, exportedName };
+  return { localName, exportedName, typeOnly };
 }
 
-function resolveLocalSourceFile(currentRelativePath: string, specifier: string, filesByPath: Map<string, TextFile>): TextFile | null {
+function resolveSourceFile(currentRelativePath: string, specifier: string, resolution: SymbolResolution): TextFile | null {
+  return (
+    resolveLocalSourceFile(currentRelativePath, specifier, resolution.filesByPath) ??
+    resolution.workspaceEntries.get(specifier) ??
+    null
+  );
+}
+
+function mapWorkspaceEntries(files: TextFile[], filesByPath: Map<string, TextFile>): Map<string, TextFile> {
+  const entries = new Map<string, TextFile>();
+
+  for (const file of files) {
+    if (basename(file.relativePath) !== "package.json") {
+      continue;
+    }
+
+    const packageJson = parseJsonObject(file.content);
+    if (typeof packageJson?.name !== "string") {
+      continue;
+    }
+
+    const root = normalizeRelativePath(dirname(file.relativePath) === "." ? "" : dirname(file.relativePath));
+    const [entry] = getSourceEntryRelativePaths(root, getDeclaredEntryRelativePaths(root, packageJson), filesByPath);
+    const entryFile = entry === undefined ? undefined : filesByPath.get(entry);
+    if (entryFile && !entries.has(packageJson.name)) {
+      entries.set(packageJson.name, entryFile);
+    }
+  }
+
+  return entries;
+}
+
+export function resolveLocalSourceFile(currentRelativePath: string, specifier: string, filesByPath: Map<string, TextFile>): TextFile | null {
   if (!specifier.startsWith(".")) {
     return null;
   }
@@ -439,8 +606,11 @@ function resolveLocalSourceFile(currentRelativePath: string, specifier: string, 
 }
 
 function findModuleFile(basePath: string, filesByPath: Map<string, TextFile>): TextFile | null {
+  // ESM-style TypeScript imports name the emitted file (`./button.js`) while the checkout holds `button.tsx`.
+  const emittedStem = basePath.replace(/\.[cm]?jsx?$/, "");
   const candidates = [
     basePath,
+    ...(emittedStem === basePath ? [] : SOURCE_MODULE_EXTENSIONS.map((extension) => `${emittedStem}${extension}`)),
     ...SOURCE_MODULE_EXTENSIONS.map((extension) => `${basePath}${extension}`),
     ...SOURCE_MODULE_EXTENSIONS.map((extension) => join(basePath, `index${extension}`)),
   ].map(normalizeRelativePath);
@@ -514,7 +684,7 @@ function getSourceEntryRelativePaths(
     }
   }
 
-  for (const fallback of ["src/index.ts", "src/index.tsx", "index.ts", "index.tsx"]) {
+  for (const fallback of ["src/index.ts", "src/index.tsx", "index.ts", "index.tsx", "src/index.d.ts", "index.d.ts"]) {
     const candidate = joinRelativePath(rootRelativePath, fallback);
     if (filesByPath.has(candidate)) {
       entries.add(candidate);
@@ -563,7 +733,7 @@ function parseJsonObject(content: string): Record<string, unknown> | null {
   }
 }
 
-function mapFilesByRelativePath(files: TextFile[]): Map<string, TextFile> {
+export function mapFilesByRelativePath(files: TextFile[]): Map<string, TextFile> {
   return new Map(files.map((file) => [normalizeRelativePath(file.relativePath), file]));
 }
 

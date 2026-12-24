@@ -10,6 +10,7 @@ type CliOptions = {
   renderMode: RenderMode;
   targetPath: string | null;
   configPath: string | null;
+  packageName: string | null;
 };
 
 async function main(argv: string[]): Promise<number> {
@@ -34,6 +35,10 @@ async function main(argv: string[]): Promise<number> {
     config = { ...config, exclude: [...(config.exclude ?? []), ...options.exclude] };
   }
 
+  if (options.packageName) {
+    config = { ...config, package: options.packageName };
+  }
+
   const report = await audit(options.targetPath, config);
   if (options.json) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
@@ -50,6 +55,7 @@ function parseAuditArgs(args: string[]): CliOptions {
   let renderMode: RenderMode = "normal";
   let targetPath: string | null = null;
   let configPath: string | null = null;
+  let packageName: string | null = null;
 
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
@@ -64,6 +70,11 @@ function parseAuditArgs(args: string[]): CliOptions {
       index += 1;
     } else if (arg.startsWith("--config=")) {
       configPath = arg.slice("--config=".length);
+    } else if (arg === "--package") {
+      packageName = args[index + 1] ?? null;
+      index += 1;
+    } else if (arg.startsWith("--package=")) {
+      packageName = arg.slice("--package=".length);
     } else if (arg === "--exclude") {
       const pattern = args[index + 1];
       if (pattern) {
@@ -77,12 +88,16 @@ function parseAuditArgs(args: string[]): CliOptions {
     }
   }
 
-  return { exclude, json, renderMode, targetPath, configPath };
+  return { exclude, json, renderMode, targetPath, configPath, packageName };
 }
 
 function printUsage(): void {
-  process.stderr.write("Usage: ds-bench audit <path> [--compact] [--verbose] [--json] [--config <path>] [--exclude <glob>]\n");
+  process.stderr.write("Usage: ds-bench audit <path> [--compact] [--verbose] [--json] [--package <name>] [--config <path>] [--exclude <glob>]\n");
 }
 
-const exitCode = await main(process.argv.slice(2));
-process.exitCode = exitCode;
+try {
+  process.exitCode = await main(process.argv.slice(2));
+} catch (error) {
+  process.stderr.write(`ds-bench: ${error instanceof Error ? error.message : String(error)}\n`);
+  process.exitCode = 1;
+}

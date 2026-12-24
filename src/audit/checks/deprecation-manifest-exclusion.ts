@@ -1,8 +1,7 @@
 import { isExampleCarrier } from "../example-carriers.ts";
 import { isRecord, walkJson, type TextFile } from "../file-system.ts";
-import { isManifestCarrier, recordNamesExport } from "../manifest-carriers.ts";
+import { recordNamesExport, type Manifest } from "../manifest-carriers.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
-import { isKnownDeprecated } from "./deprecation-marked.ts";
 import { formatNames, naResult, roundRatio } from "./support.ts";
 
 export const deprecationManifestExclusionCheck: AuditCheck = {
@@ -19,15 +18,17 @@ export const deprecationManifestExclusionCheck: AuditCheck = {
   receipt: "Manifest-level deprecation signalling keeps deprecated components out of agent-first metadata paths.",
   run(context: AuditContext): CheckResult {
     const files = context.files;
-    const deprecatedComponents = context.exportedComponentSymbols.filter((symbol) => isKnownDeprecated(symbol, files));
+    const deprecatedComponents = context.exportedComponentSymbols.filter((symbol) => context.knownDeprecated.has(symbol.name));
 
     if (deprecatedComponents.length === 0) {
       return naResult("ratio", "0 deprecated components found; manifest deprecation signalling is not applicable.", "clean");
     }
 
-    const manifestFiles = files.filter((file) => isManifestCarrier(file.relativePath));
-    const hasStorybookExclusion = deprecatedComponents.some((component) => hasStorybookManifestExclusion(files, component.name));
-    if (manifestFiles.length === 0 && !hasStorybookExclusion) {
+    const manifests = context.manifests;
+    // Only stories that opt out of the manifest can exclude a component, so narrow to them once.
+    const optOutStories = files.filter((file) => isExampleCarrier(file.relativePath) && /["']!manifest["']/.test(file.content));
+    const hasStorybookExclusion = deprecatedComponents.some((component) => hasStorybookManifestExclusion(optOutStories, component.name));
+    if (manifests.length === 0 && !hasStorybookExclusion) {
       return naResult(
         "ratio",
         "No manifest found; manifest deprecation signalling is not applicable because agent.manifest-coverage carries the gap.",
@@ -35,7 +36,7 @@ export const deprecationManifestExclusionCheck: AuditCheck = {
       );
     }
 
-    const missing = deprecatedComponents.filter((component) => !isExcludedOrTagged(files, manifestFiles, component.name));
+    const missing = deprecatedComponents.filter((component) => !isExcludedOrTagged(optOutStories, manifests, component.name));
     const compliantCount = deprecatedComponents.length - missing.length;
     const ratio = compliantCount / deprecatedComponents.length;
 
@@ -54,12 +55,12 @@ export const deprecationManifestExclusionCheck: AuditCheck = {
   },
 };
 
-function isExcludedOrTagged(files: TextFile[], manifestFiles: TextFile[], componentName: string): boolean {
-  if (hasStorybookManifestExclusion(files, componentName)) {
+function isExcludedOrTagged(optOutStories: TextFile[], manifests: Manifest[], componentName: string): boolean {
+  if (hasStorybookManifestExclusion(optOutStories, componentName)) {
     return true;
   }
 
-  const records = manifestFiles.flatMap((file) => findManifestRecordsNaming(file.content, componentName));
+  const records = manifests.flatMap((manifest) => findManifestRecordsNaming(manifest, componentName));
   if (records.length === 0) {
     return true;
   }
@@ -67,21 +68,16 @@ function isExcludedOrTagged(files: TextFile[], manifestFiles: TextFile[], compon
   return records.some(recordMarksDeprecatedOrExcluded);
 }
 
-function findManifestRecordsNaming(content: string, componentName: string): Array<Record<string, unknown>> {
-  try {
-    const parsed = JSON.parse(content) as unknown;
-    const records: Array<Record<string, unknown>> = [];
-    walkJson(parsed, (node) => {
-      if (isRecord(node) && recordNamesExport(node, componentName)) {
-        records.push(node);
-      }
+function findManifestRecordsNaming(manifest: Manifest, componentName: string): Array<Record<string, unknown>> {
+  const records: Array<Record<string, unknown>> = [];
+  walkJson(manifest.value, (node) => {
+    if (isRecord(node) && recordNamesExport(node, componentName)) {
+      records.push(node);
+    }
 
-      return true;
-    });
-    return records;
-  } catch {
-    return [];
-  }
+    return true;
+  });
+  return records;
 }
 
 function recordMarksDeprecatedOrExcluded(record: Record<string, unknown>): boolean {
@@ -96,8 +92,6 @@ function recordMarksDeprecatedOrExcluded(record: Record<string, unknown>): boole
   return false;
 }
 
-function hasStorybookManifestExclusion(files: TextFile[], componentName: string): boolean {
-  return files
-    .filter((file) => isExampleCarrier(file.relativePath))
-    .some((file) => new RegExp(`\\b${componentName}\\b`).test(file.content) && /["']!manifest["']/.test(file.content));
+function hasStorybookManifestExclusion(optOutStories: TextFile[], componentName: string): boolean {
+  return optOutStories.some((file) => new RegExp(`\\b${componentName}\\b`).test(file.content));
 }

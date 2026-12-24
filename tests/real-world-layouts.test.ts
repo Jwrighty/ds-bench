@@ -1,0 +1,328 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+import { spawnSync } from "node:child_process";
+import { createAuditContext } from "../src/audit/audit-context.ts";
+import { CHECK_REGISTRY } from "../src/audit/checks/registry.ts";
+import { selectPublicPackage } from "../src/audit/component-inventory.ts";
+import { listTextFiles, type TextFile } from "../src/audit/file-system.ts";
+import type { AuditContext, CheckResult } from "../src/audit/types.ts";
+
+// Each case is a layout met while auditing public design systems, reduced to the smallest
+// tree that once produced a wrong answer.
+
+const PACKAGE = JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.ts" } });
+const BUTTON = "export function Button() { return null; }";
+
+function context(tree: Record<string, string>): AuditContext {
+  return createAuditContext(toFiles(tree), "/repo");
+}
+
+function toFiles(tree: Record<string, string>): TextFile[] {
+  return Object.entries(tree).map(([relativePath, content]) => ({ path: `/repo/${relativePath}`, relativePath, content }));
+}
+
+function run(checkId: string, tree: Record<string, string>): CheckResult {
+  const check = CHECK_REGISTRY.find((candidate) => candidate.id === checkId);
+  assert.ok(check, `unknown check ${checkId}`);
+  return check.run(context(tree)) as CheckResult;
+}
+
+function withTempTree(build: (root: string) => void, use: (root: string) => void): void {
+  const root = mkdtempSync(join(tmpdir(), "ds-bench-"));
+  try {
+    build(root);
+    use(root);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+describe("file discovery", () => {
+  it("survives dangling symlinks and never follows one out of the target", () => {
+    withTempTree(
+      (root) => {
+        const target = join(root, "repo");
+        mkdirSync(target);
+        writeFileSync(join(root, "secret.md"), "outside");
+        writeFileSync(join(target, "AGENTS.md"), "inside");
+        symlinkSync("AGENTS.md", join(target, "CLAUDE.md"));
+        symlinkSync("missing.md", join(target, "dangling.md"));
+        symlinkSync(join(root, "secret.md"), join(target, "escape.md"));
+      },
+      (root) => {
+        const names = listTextFiles(join(root, "repo")).map((file) => file.relativePath);
+        assert.deepEqual(names.sort(), ["AGENTS.md", "CLAUDE.md"]);
+      },
+    );
+  });
+});
+
+describe("component inventory", () => {
+  it("follows default, namespace, and type-only re-exports", () => {
+    const { components } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": [
+        'export { default as Button, type ButtonProps } from "./button";',
+        'export { default as Card } from "./card";',
+        'export * as Dialog from "./dialog";',
+      ].join("\n"),
+      "src/button.tsx": "type ButtonProps = { size?: string };\nconst InternalButton = () => null;\nexport default InternalButton;\nexport type { ButtonProps };",
+      "src/card.tsx": "export default function Card() { return null; }",
+      "src/dialog.tsx": "export function Root() { return null; }",
+    });
+
+    assert.deepEqual(components, ["Button", "Card", "Dialog"]);
+  });
+
+  it("resolves ESM-style .js specifiers to TypeScript sources", () => {
+    const { components } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": 'export * from "./Button.js";',
+      "src/Button.tsx": BUTTON,
+    });
+
+    assert.deepEqual(components, ["Button"]);
+  });
+
+  it("follows re-exports into sibling workspace packages", () => {
+    const { components, publicPackage } = context({
+      "packages/ui/package.json": JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.ts" } }),
+      "packages/ui/src/index.ts": 'export { Button, Card } from "@acme/button";',
+      "packages/button/package.json": JSON.stringify({ name: "@acme/button", private: true, exports: { ".": "./src/index.ts" } }),
+      "packages/button/src/index.ts": `${BUTTON}\nexport function Card() { return null; }`,
+    });
+
+    assert.equal(publicPackage?.name, "@acme/ui");
+    assert.deepEqual(components, ["Button", "Card"]);
+  });
+
+  it("prefers the component library over a larger icon package, and honours an explicit choice", () => {
+    const icons = Array.from({ length: 5 }, (_, index) => `export function Icon${index}() { return null; }`).join("\n");
+    const files = toFiles({
+      "packages/icons/package.json": JSON.stringify({ name: "@acme/icons", exports: { ".": "./src/index.ts" } }),
+      "packages/icons/src/index.ts": icons,
+      "packages/ui/package.json": JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.ts" } }),
+      "packages/ui/src/index.ts": BUTTON,
+    });
+
+    assert.equal(createAuditContext(files, "/repo").publicPackage?.name, "@acme/ui");
+    selectPublicPackage(files, "@acme/icons");
+    assert.equal(createAuditContext(files, "/repo").publicPackage?.name, "@acme/icons");
+    selectPublicPackage(files, "@acme/nope");
+    assert.throws(() => createAuditContext(files, "/repo").components, /@acme\/nope was not found.*@acme\/ui/);
+  });
+
+  it("does not credit one declaration with an earlier declaration's JSDoc", () => {
+    const { exportedSymbols, knownDeprecated } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": [
+        "/** Sizes. */",
+        "type Internal = { /** @deprecated use `size` */ large?: boolean };",
+        "/** A button. */",
+        BUTTON,
+      ].join("\n"),
+    });
+
+    assert.deepEqual(exportedSymbols.map((symbol) => symbol.leadingComment), ["/** A button. */"]);
+    assert.deepEqual(Array.from(knownDeprecated), []);
+  });
+
+  it("reads JSDoc from the default-export statement", () => {
+    const { knownDeprecated } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": 'export { default as Badge } from "./Badge";',
+      "src/Badge.tsx": "const Badge = () => null;\n/** @deprecated Use Label instead. */\nexport default Object.assign(Badge, {});",
+    });
+
+    assert.deepEqual(Array.from(knownDeprecated), ["Badge"]);
+  });
+});
+
+describe("unmeasured checks report N/A instead of passing", () => {
+  it("does not score prop documentation or soundness when no props resolve", () => {
+    const tree = { "package.json": PACKAGE, "src/index.ts": BUTTON };
+    for (const checkId of ["docs.prop-descriptions", "api.prop-type-soundness"]) {
+      assert.equal(run(checkId, tree).outcome, "na", checkId);
+    }
+  });
+
+  it("does not score instruction-manual orientation when metadata has no component code", () => {
+    const result = run("agent.instruction-manual", {
+      "package.json": PACKAGE,
+      "src/index.ts": BUTTON,
+      "AGENTS.md": '# Notes\n\n```sh\ngrep "<code>" docs\n```\n\n```json\n{ "html": "<div class=\\"x\\">" }\n```\n',
+    });
+    assert.equal(result.outcome, "na");
+  });
+
+  it("does not score manifest coverage when Storybook 11 generates the manifest at build time", () => {
+    const tree = {
+      "package.json": JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.ts" }, devDependencies: { storybook: "^11.0.0" } }),
+      "src/index.ts": BUTTON,
+      ".storybook/main.ts": "export default { stories: [] };",
+    };
+    assert.equal(run("agent.manifest-coverage", tree).outcome, "na");
+    assert.equal(
+      run("agent.manifest-coverage", { ...tree, ".storybook/main.ts": "export default { features: { componentsManifest: false } };" }).outcome,
+      "fail",
+    );
+  });
+});
+
+describe("prop documentation", () => {
+  const indexed = { "package.json": PACKAGE, "src/index.ts": 'export { Button } from "./Button";' };
+
+  it("reads forwardRef type arguments, intersections, and imported types", () => {
+    const result = run("docs.prop-descriptions", {
+      ...indexed,
+      "src/Button.tsx": 'import type { SizeProps } from "./types";\ntype Own = { /** Visual weight. */ variant?: string };\nexport const Button = forwardRef<HTMLButtonElement, Own & SizeProps>((props, ref) => null);',
+      "src/types.ts": "export type SizeProps = { size?: string };",
+    });
+    assert.match(result.measure.detail, /^1\/2 own props are described/);
+    assert.deepEqual(result.evidence, ["Button: size"]);
+  });
+
+  it("reads the declaration file beside a JavaScript component", () => {
+    const result = run("docs.prop-descriptions", {
+      "package.json": JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.js" } }),
+      "src/index.js": 'export { default as Alert } from "./Alert";',
+      "src/Alert.js": "export default function Alert(props) { return null; }",
+      "src/Alert.d.ts": "export interface AlertProps {\n  /** How serious it is. */\n  severity?: string;\n}",
+    });
+    assert.equal(result.outcome, "pass");
+  });
+
+  it("ignores platform props and accepts Markdown prop tables", () => {
+    const tree = { ...indexed, "src/Button.tsx": "type ButtonProps = { className?: string; children?: ReactNode; size?: string };\nexport function Button(props: ButtonProps) { return null; }" };
+    assert.deepEqual(run("docs.prop-descriptions", tree).evidence, ["Button: size"]);
+    assert.equal(
+      run("docs.prop-descriptions", {
+        ...tree,
+        "docs/button.md": "# Button\n\n## API\n\n| Property | Description | Type |\n| --- | --- | --- |\n| size | How large the button is | string |\n",
+      }).outcome,
+      "pass",
+    );
+  });
+});
+
+describe("example imports", () => {
+  it("ignores imports from other packages", () => {
+    const result = run("docs.example-imports-real", {
+      "package.json": PACKAGE,
+      "src/index.ts": BUTTON,
+      "src/Button.stories.tsx": 'import { Button } from "@acme/ui";\nimport { Plus } from "some-icons";\nexport const A = () => <Button><Plus /></Button>;',
+    });
+    assert.equal(result.outcome, "pass");
+    assert.match(result.measure.detail, /^1\/1 /);
+  });
+});
+
+describe("usage guidance", () => {
+  it("does not credit a component because it shares a file with guidance about another", () => {
+    const result = run("guidance.when-to-use", {
+      "package.json": PACKAGE,
+      "src/index.ts": `${BUTTON}\nexport function Card() { return null; }`,
+      "docs.md": "## Button\n\nWhen to use Button: primary actions.\n\n## Card\n\nCard groups content.\n",
+    });
+    assert.deepEqual(result.evidence, ["Card"]);
+  });
+});
+
+describe("deprecation evidence", () => {
+  const exportsTabs = { "package.json": PACKAGE, "src/index.ts": "export function Tabs() { return null; }" };
+  const deprecated = (prose: string) => Array.from(context({ ...exportsTabs, "NOTES.md": prose }).knownDeprecated);
+
+  it("accepts statements about the component", () => {
+    assert.deepEqual(deprecated("`Tabs` is deprecated. Use TabList."), ["Tabs"]);
+    assert.deepEqual(deprecated("- Tabs (deprecated)"), ["Tabs"]);
+  });
+
+  it("rejects statements about its members or history", () => {
+    assert.deepEqual(deprecated("The `selected` prop on `Tabs` is deprecated."), []);
+    assert.deepEqual(deprecated("Remove Tabs deprecated API (#123)"), []);
+  });
+});
+
+describe("design tokens", () => {
+  const tokens = (relativePath: string, value: unknown) =>
+    run("tokens.machine-readable", { "package.json": PACKAGE, "src/index.ts": BUTTON, [relativePath]: JSON.stringify(value) });
+
+  it("accepts DTCG 2025.10 dimensions, durations, references, and .tokens files", () => {
+    const result = tokens("src/base.tokens", {
+      space: { $type: "dimension", sm: { $value: { value: 4, unit: "px" } }, md: { $value: "{space.sm}" }, lg: { $ref: "#/space/sm" } },
+      fast: { $type: "duration", $value: { value: 100, unit: "ms" } },
+    });
+    assert.equal(result.outcome, "pass", result.measure.detail);
+  });
+
+  it("rejects a dimension with an unknown unit", () => {
+    assert.equal(tokens("src/tokens.json", { sm: { $type: "dimension", $value: { value: 4, unit: "furlong" } } }).outcome, "fail");
+  });
+
+  it("does not treat every JSON file with a $schema as a token source", () => {
+    const { tokenSources } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": BUTTON,
+      "src/renovate.json": JSON.stringify({ $schema: "https://docs.renovatebot.com/renovate-schema.json", extends: [] }),
+    });
+    assert.deepEqual(tokenSources, []);
+  });
+});
+
+describe("agent metadata carriers", () => {
+  const base = { "package.json": PACKAGE, "src/index.ts": 'export { Button } from "./Button";', "src/Button.tsx": BUTTON };
+
+  it("counts common per-component metadata files as manifests", () => {
+    const carriers: Record<string, string> = {
+      "src/Button.docs.json": JSON.stringify({ name: "Button", props: [] }),
+      "custom-elements.json": JSON.stringify({ modules: [{ declarations: [{ name: "Button" }] }] }),
+      "registry.json": JSON.stringify({ items: [{ name: "button", type: "registry:ui" }] }),
+      "src/Button.doc.mjs": 'export const docs = { name: "Button", description: "Starts an action." };',
+    };
+    for (const [path, content] of Object.entries(carriers)) {
+      assert.equal(run("agent.manifest-coverage", { ...base, [path]: content }).outcome, "pass", path);
+    }
+  });
+
+  it("does not count configuration that only looks like a manifest", () => {
+    const impostors: Record<string, string> = {
+      "components.json": JSON.stringify({ $schema: "https://ui.shadcn.com/schema.json", name: "Button", style: "new-york", aliases: {} }),
+      "public/manifest.json": JSON.stringify({ name: "Button", icons: [], start_url: "/" }),
+    };
+    for (const [path, content] of Object.entries(impostors)) {
+      assert.equal(run("agent.manifest-coverage", { ...base, [path]: content }).outcome, "fail", path);
+    }
+  });
+
+  it("reads shipped skills but not the repository's own contributor tooling", () => {
+    const skill = "Use `Button` from `@acme/ui` for every action.";
+    assert.equal(run("agent.context-file-quality", { ...base, "skills/acme/SKILL.md": skill }).outcome, "pass");
+    assert.equal(run("agent.context-file-quality", { ...base, ".agents/skills/release/SKILL.md": skill }).outcome, "fail");
+  });
+
+  it("fails context files that never name a component, and ignores platform names", () => {
+    assert.equal(run("agent.context-file-quality", { ...base, "AGENTS.md": "Run the tests before pushing." }).outcome, "fail");
+    const result = run("agent.context-file-quality", { ...base, "AGENTS.md": "Wrap `Button` in `Suspense`; name yours `MyButton`. Avoid `GhostButton`." });
+    assert.deepEqual(result.evidence, ["GhostButton"]);
+  });
+});
+
+describe("CLI", () => {
+  const cli = (...args: string[]) => spawnSync(process.execPath, [join(process.cwd(), "dist/src/cli.js"), "audit", ...args], { encoding: "utf8" });
+
+  it("does not present a score as a verdict when it found no components", () => {
+    withTempTree(
+      (root) => writeFileSync(join(root, "README.md"), "# Not a design system"),
+      (root) => assert.match(cli(root).stdout, /Not assessable/),
+    );
+  });
+
+  it("reports an unknown --package in one line, without a stack trace", () => {
+    const result = cli("fixtures/m1/combined-six-pack", "--package", "@acme/nope");
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /^ds-bench: .*@acme\/nope.*\n$/);
+  });
+});

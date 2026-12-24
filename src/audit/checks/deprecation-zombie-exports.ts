@@ -1,4 +1,3 @@
-import { findDocOrExampleCarrier, findIncidentalDocOrExampleCarrier } from "../documentation-evidence.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
 import { formatCarrierCitations, formatNames } from "./support.ts";
 
@@ -14,14 +13,13 @@ export const deprecationZombieExportsCheck: AuditCheck = {
   naBehavior: "Reported but not scored in v0.",
   receipt: "Zombie exports are trap surface for training-data gravity.",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
     const exported = context.exportedSymbols.filter((symbol) => symbol.kind === "value");
     const resolutions = exported.map((symbol) => {
-      const carrierFile = findDocOrExampleCarrier(symbol.name, files);
+      const carrierFile = context.evidence.documentedIn.get(symbol.name) ?? null;
       return {
         symbol,
         carrierFile,
-        incidentalFile: carrierFile ? null : findIncidentalDocOrExampleCarrier(symbol.name, files),
+        incidentalFile: carrierFile ? null : (context.evidence.mentionedIn.get(symbol.name) ?? null),
       };
     });
     const zombies = resolutions.filter((resolution) => resolution.carrierFile === null).map((resolution) => resolution.symbol);

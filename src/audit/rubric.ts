@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { AuditCheck } from "./types.ts";
 
-export const RUBRIC_VERSION = "ARS v0.3";
+export const RUBRIC_VERSION = "ARS v0.4";
 
 export type CheckRegistryMetadata = {
   scoredCheckCount: number;

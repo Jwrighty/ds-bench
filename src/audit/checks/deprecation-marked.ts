@@ -1,6 +1,4 @@
-import { type ExportedSymbol } from "../component-inventory.ts";
-import { escapeRegExp, isRecord, listTextFiles } from "../file-system.ts";
-import { recordNamesExport } from "../manifest-carriers.ts";
+import { hasDeprecatedTag } from "../deprecation-evidence.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
 import { formatNames, naResult, roundRatio } from "./support.ts";
 
@@ -17,9 +15,8 @@ export const deprecationMarkedCheck: AuditCheck = {
   naReason: "clean",
   receipt: "Deprecated patterns dominate training data unless current source clearly marks them as deprecated.",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
     const exports = context.exportedSymbols;
-    const knownDeprecated = exports.filter((symbol) => isKnownDeprecated(symbol, files));
+    const knownDeprecated = exports.filter((symbol) => context.knownDeprecated.has(symbol.name));
 
     if (knownDeprecated.length === 0) {
       return naResult("ratio", "0 known-deprecated exports found; deprecation marks are not applicable.");
@@ -41,70 +38,3 @@ export const deprecationMarkedCheck: AuditCheck = {
     };
   },
 };
-
-export function isKnownDeprecated(symbol: ExportedSymbol, files: ReturnType<typeof listTextFiles>): boolean {
-  if (hasDeprecatedTag(symbol.leadingComment)) {
-    return true;
-  }
-
-  if (/^(?:Legacy|Deprecated|Old)[A-Z]/.test(symbol.name) || /(?:Legacy|Deprecated|Old)$/.test(symbol.name)) {
-    return true;
-  }
-
-  return files.some((file) => {
-    if (/\.json$/.test(file.relativePath)) {
-      return isDeprecatedInJson(file.content, symbol.name);
-    }
-
-    if (!/\.(md|mdx)$/.test(file.relativePath)) {
-      return false;
-    }
-
-    return markdownMarksDeprecated(file.content, symbol.name);
-  });
-}
-
-function markdownMarksDeprecated(content: string, exportName: string): boolean {
-  const text = stripFencedCodeBlocks(content);
-  const name = `(?:\`${escapeRegExp(exportName)}\`|\\b${escapeRegExp(exportName)}\\b|~~${escapeRegExp(exportName)}~~)`;
-  const patterns = [
-    new RegExp(`${name}\\s+(?:is|was|has been|is now)?\\s*[Dd]eprecated\\b`),
-    new RegExp(`${name}\\s*\\([^)]*\\b[Dd]eprecated\\b[^)]*\\)`),
-    new RegExp(`\\b[Dd]eprecated\\s*[:\\-]\\s*${name}`),
-    new RegExp(`~~${escapeRegExp(exportName)}~~\\s*(?:is\\s+)?[Dd]eprecated\\b`),
-  ];
-
-  return patterns.some((pattern) => pattern.test(text));
-}
-
-function stripFencedCodeBlocks(content: string): string {
-  return content.replace(/```[\s\S]*?```/g, "");
-}
-
-function isDeprecatedInJson(content: string, exportName: string): boolean {
-  try {
-    return jsonValueMarksDeprecated(JSON.parse(content) as unknown, exportName);
-  } catch {
-    return false;
-  }
-}
-
-function jsonValueMarksDeprecated(value: unknown, exportName: string): boolean {
-  if (Array.isArray(value)) {
-    return value.some((item) => jsonValueMarksDeprecated(item, exportName));
-  }
-
-  if (!isRecord(value)) {
-    return false;
-  }
-
-  if (recordNamesExport(value, exportName) && (value.deprecated === true || value.status === "deprecated")) {
-    return true;
-  }
-
-  return Object.values(value).some((nested) => jsonValueMarksDeprecated(nested, exportName));
-}
-
-export function hasDeprecatedTag(comment: string): boolean {
-  return /@deprecated\b/i.test(comment);
-}

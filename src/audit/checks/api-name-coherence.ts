@@ -7,7 +7,7 @@ import {
 } from "../component-inventory.ts";
 import { isExampleCarrier } from "../example-carriers.ts";
 import { isRecord, walkJson, type TextFile } from "../file-system.ts";
-import { isManifestCarrier, MANIFEST_NAME_FIELDS } from "../manifest-carriers.ts";
+import { MANIFEST_NAME_FIELDS, type Manifest } from "../manifest-carriers.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
 import { formatNames } from "./support.ts";
 
@@ -28,7 +28,7 @@ export const apiNameCoherenceCheck: AuditCheck = {
     const checks = [
       ...sourceNameChecks(symbols),
       ...storyNameChecks(files, componentNames),
-      ...manifestNameChecks(files, componentNames),
+      ...manifestNameChecks(context.manifests, componentNames),
     ];
     const mismatches = checks.filter((check) => check.mismatch);
     const score = checks.length === 0 ? 1 : (checks.length - mismatches.length) / checks.length;
@@ -106,17 +106,10 @@ function storyNameChecks(files: TextFile[], componentNames: Set<string>): NameCh
   });
 }
 
-function manifestNameChecks(files: TextFile[], componentNames: Set<string>): NameCheck[] {
-  return files.filter((file) => isManifestCarrier(file.relativePath)).flatMap((file) => {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(file.content);
-    } catch {
-      return [];
-    }
-
+function manifestNameChecks(manifests: Manifest[], componentNames: Set<string>): NameCheck[] {
+  return manifests.flatMap((manifest) => {
     const checks: NameCheck[] = [];
-    walkJson(parsed, (node) => {
+    walkJson(manifest.value, (node) => {
       if (isRecord(node)) {
         const componentName = manifestComponentName(node, componentNames);
         const filePath = manifestFilePath(node);
@@ -162,5 +155,6 @@ function isStoryFile(file: TextFile): boolean {
 }
 
 function stripKnownSuffixes(value: string): string {
-  return value.replace(/\.stories?$/i, "");
+  // `Button.stories`, `Button.story`, `Button.features.stories`, and `Button.d` all name Button.
+  return value.replace(/\..*$/, "");
 }

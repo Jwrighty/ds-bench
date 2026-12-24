@@ -8,11 +8,16 @@ export type ExampleCarrierKind = {
 export const EXAMPLE_CARRIER_KINDS: ExampleCarrierKind[] = [
   {
     label: "Storybook stories/MDX",
-    matches: (relativePath) => /\.stories\.[jt]sx?$/.test(relativePath) || relativePath.endsWith(".stories.mdx"),
+    matches: (relativePath) => /\.(?:stories|story)\.(?:[jt]sx?|mdx)$/.test(relativePath),
   },
   {
     label: "examples dir",
-    matches: (relativePath) => relativePath.startsWith("examples/"),
+    matches: (relativePath) =>
+      relativePath.startsWith("examples/") || /(?:^|\/)(?:examples?|demos?|stories)\/.*\.[jt]sx$/.test(relativePath),
+  },
+  {
+    label: "docs-site demos",
+    matches: (relativePath) => /(?:^|\/)docs\/data\/.*\.[jt]sx$/.test(relativePath) || /\.(?:demos?|examples?)\.[jt]sx$/.test(relativePath),
   },
   {
     label: "canonical-examples files",

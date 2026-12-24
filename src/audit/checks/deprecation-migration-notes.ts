@@ -1,5 +1,5 @@
+import { hasDeprecatedTag } from "../deprecation-evidence.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
-import { hasDeprecatedTag, isKnownDeprecated } from "./deprecation-marked.ts";
 import { formatNames, naResult, roundRatio } from "./support.ts";
 
 export const deprecationMigrationNotesCheck: AuditCheck = {
@@ -15,16 +15,14 @@ export const deprecationMigrationNotesCheck: AuditCheck = {
   naReason: "clean",
   receipt: "A bare deprecation mark does not redirect an agent away from deprecated training-data gravity.",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
     const exports = context.exportedSymbols;
     const markedExports = exports.filter((symbol) => hasDeprecatedTag(symbol.leadingComment));
 
     if (markedExports.length === 0) {
-      const knownDeprecated = exports.filter((symbol) => isKnownDeprecated(symbol, files));
       return naResult(
         "ratio",
         "0 @deprecated marks found; migration notes are not applicable (deprecation.marked carries unmarked deprecations).",
-        knownDeprecated.length === 0 ? "clean" : "uncovered",
+        context.knownDeprecated.size === 0 ? "clean" : "uncovered",
       );
     }
 

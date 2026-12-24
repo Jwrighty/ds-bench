@@ -1,26 +1,23 @@
-import { getPropsForComponent } from "../component-props.ts";
-import { COMPONENT_NAME } from "../component-inventory.ts";
 import { isRecord, walkJson, type TextFile } from "../file-system.ts";
+import type { GuidanceSection } from "../guidance-support.ts";
 import { MANIFEST_NAME_FIELDS } from "../manifest-carriers.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
-import { formatNames, hasCommentDescription, roundRatio } from "./support.ts";
+import { formatNames, hasCommentDescription, naResult, roundRatio } from "./support.ts";
 
 export const docsPropDescriptionsCheck: AuditCheck = {
   id: "docs.prop-descriptions",
   category: "docs",
   severity: "warning",
   signal: "prop documentation",
-  carriers: ["JSDoc/TSDoc", "manifest prop docs"],
-  measure: "% exported components whose public props carry descriptions",
+  carriers: ["JSDoc/TSDoc", "manifest prop docs", "Markdown prop tables"],
+  measure: "% own public props that carry a description, across exported components whose props resolve",
   fix: "Add TSDoc descriptions to public props, starting with the most-used components.",
-  naBehavior: "Never N/A; undocumented public props are a scored docs gap.",
-  receipt: "Agents invent props when public prop contracts lack descriptions.",
+  naBehavior: "N/A when no component's props type can be resolved from source or metadata (uncovered); otherwise undocumented public props are a scored docs gap.",
+  naReason: "uncovered",
+  receipt:
+    "Prop descriptions are the contract an agent reads before choosing a value; missing props content was the leading failure in DS ARC's agent runs against design-system docs.",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
-    const filesByPath = new Map(files.map((file) => [file.relativePath, file]));
-    const componentSymbols = context.exportedSymbols.filter((symbol) => symbol.kind === "value" && COMPONENT_NAME.test(symbol.name));
-
-    if (componentSymbols.length === 0) {
+    if (context.componentProps.length === 0) {
       return {
         outcome: "fail",
         score: 0,
@@ -33,24 +30,29 @@ export const docsPropDescriptionsCheck: AuditCheck = {
       };
     }
 
-    const covered = new Set<string>();
-    const evidence: string[] = [];
+    const manifestProps = getManifestProps(context.files, new Set(context.components));
+    const tableProps = getMarkdownTableProps(context.guidanceSections);
+    const measured = context.componentProps.flatMap(({ component, props }) => {
+      const manifest = manifestProps.get(component);
+      const names = (props?.map((prop) => prop.name) ?? Array.from(manifest?.keys() ?? [])).filter((name) => !PLATFORM_PROP.test(name));
+      const commented = new Set(props?.filter((prop) => hasCommentDescription(prop.leadingComment)).map((prop) => prop.name));
+      const undescribed = names.filter((name) => !commented.has(name) && !manifest?.get(name) && !tableProps.get(component)?.has(name));
+      return names.length > 0 ? [{ component, propCount: names.length, undescribed }] : [];
+    });
+    const unmeasuredCount = context.componentProps.length - measured.length;
 
-    for (const symbol of componentSymbols) {
-      const file = filesByPath.get(symbol.relativePath);
-      const props = file ? getPropsForComponent(file.content, symbol.name, filesByPath, symbol.relativePath) : [];
-      const manifestDescriptions = getManifestPropDescriptions(files, symbol.name);
-      const missingProps = props.filter((prop) => !hasCommentDescription(prop.leadingComment) && !manifestDescriptions.has(prop.name));
-
-      if (missingProps.length === 0) {
-        covered.add(symbol.name);
-      } else {
-        evidence.push(`${symbol.name}: ${formatNames(missingProps.map((prop) => prop.name))}`);
-      }
+    if (measured.length === 0) {
+      return naResult(
+        "ratio",
+        `None of ${unmeasuredCount} exported components declare own props the audit could resolve; prop descriptions were not measured.`,
+      );
     }
 
-    const missing = componentSymbols.map((symbol) => symbol.name).filter((component) => !covered.has(component));
-    const ratio = covered.size / componentSymbols.length;
+    const missing = measured.filter(({ undescribed }) => undescribed.length > 0);
+    const propCount = measured.reduce((sum, component) => sum + component.propCount, 0);
+    const describedCount = propCount - missing.reduce((sum, { undescribed }) => sum + undescribed.length, 0);
+    const ratio = describedCount / propCount;
+    const unmeasuredNote = unmeasuredCount > 0 ? ` (${unmeasuredCount} more had no own props the audit could resolve and were not scored)` : "";
 
     return {
       outcome: missing.length === 0 ? "pass" : "fail",
@@ -58,17 +60,61 @@ export const docsPropDescriptionsCheck: AuditCheck = {
       measure: {
         kind: "ratio",
         value: roundRatio(ratio),
-        detail: `${covered.size}/${componentSymbols.length} exported components have documented public props; missing: ${formatNames(missing)}`,
+        detail: `${describedCount}/${propCount} own props are described across ${measured.length} exported components${unmeasuredNote}; missing: ${formatNames(missing.map(({ component }) => component))}`,
       },
-      evidence: evidence.slice(0, 20),
+      evidence: missing.map(({ component, undescribed }) => `${component}: ${formatNames(undescribed)}`).slice(0, 20),
     };
   },
 };
 
-function getManifestPropDescriptions(files: TextFile[], componentName: string): Set<string> {
-  const descriptions = new Set<string>();
+/** Props every React component shares. Their meaning comes from the platform, not from the design system. */
+const PLATFORM_PROP = /^(?:children|className|style|id|key|ref|(?:aria|data)-.+)$/;
 
-  for (const file of files.filter((candidate) => candidate.relativePath.endsWith(".json"))) {
+/** Props given a non-empty description in a Markdown table within a section about the component. */
+function getMarkdownTableProps(sections: GuidanceSection[]): Map<string, Set<string>> {
+  const byComponent = new Map<string, Set<string>>();
+
+  for (const { subject, content } of sections) {
+    if (!subject || !content.includes("|")) {
+      continue;
+    }
+
+    let nameColumn = -1;
+    let descriptionColumn = -1;
+    for (const line of content.split(/\r?\n/)) {
+      // Escaped pipes separate union members inside one cell (`"small" \\| "large"`).
+      const cells = line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((cell) => cell.replace(/[`*~]/g, "").trim());
+      if (cells.length < 2) {
+        nameColumn = -1;
+        continue;
+      }
+      if (nameColumn < 0) {
+        nameColumn = cells.findIndex((cell) => /^(?:props?|property|name|attribute)$/i.test(cell));
+        descriptionColumn = cells.findIndex((cell) => /^description$/i.test(cell));
+        continue;
+      }
+      if (descriptionColumn >= 0 && /[A-Za-z]/.test(cells[descriptionColumn] ?? "")) {
+        const described = byComponent.get(subject) ?? new Set<string>();
+        for (const name of (cells[nameColumn] ?? "").match(/[A-Za-z_$][\w$-]*/g) ?? []) {
+          described.add(name);
+        }
+        byComponent.set(subject, described);
+      }
+    }
+  }
+
+  return byComponent;
+}
+
+/** Props listed per component in structured metadata, and whether each carries a description. */
+function getManifestProps(files: TextFile[], components: Set<string>): Map<string, Map<string, boolean>> {
+  const byComponent = new Map<string, Map<string, boolean>>();
+
+  for (const file of files) {
+    if (!file.relativePath.endsWith(".json") || !/"(?:props|properties)"/.test(file.content)) {
+      continue;
+    }
+
     let parsed: unknown;
     try {
       parsed = JSON.parse(file.content);
@@ -77,41 +123,38 @@ function getManifestPropDescriptions(files: TextFile[], componentName: string): 
     }
 
     walkJson(parsed, (node) => {
-      if (isRecord(node) && recordNamesComponent(node, componentName)) {
-        collectPropDescriptions(node.props, descriptions);
-        collectPropDescriptions(node.properties, descriptions);
+      if (isRecord(node)) {
+        for (const field of MANIFEST_NAME_FIELDS) {
+          const component = node[field];
+          if (typeof component === "string" && components.has(component)) {
+            const props = byComponent.get(component) ?? new Map<string, boolean>();
+            collectProps(node.props, props);
+            collectProps(node.properties, props);
+            // Metadata that never describes a prop is an inventory, not a documentation carrier.
+            if (Array.from(props.values()).some(Boolean)) {
+              byComponent.set(component, props);
+            }
+          }
+        }
       }
 
       return true;
     });
   }
 
-  return descriptions;
+  return byComponent;
 }
 
-function collectPropDescriptions(value: unknown, descriptions: Set<string>): void {
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      if (isRecord(item) && typeof item.name === "string" && typeof item.description === "string" && item.description.trim().length > 0) {
-        descriptions.add(item.name);
-      }
-    }
-    return;
-  }
+function collectProps(value: unknown, props: Map<string, boolean>): void {
+  const entries: Array<[unknown, unknown]> = Array.isArray(value)
+    ? value.filter(isRecord).map((item) => [item.name, item.description])
+    : isRecord(value)
+      ? Object.entries(value).map(([name, prop]) => [name, isRecord(prop) ? prop.description : prop])
+      : [];
 
-  if (!isRecord(value)) {
-    return;
-  }
-
-  for (const [name, prop] of Object.entries(value)) {
-    if (typeof prop === "string" && prop.trim().length > 0) {
-      descriptions.add(name);
-    } else if (isRecord(prop) && typeof prop.description === "string" && prop.description.trim().length > 0) {
-      descriptions.add(name);
+  for (const [name, description] of entries) {
+    if (typeof name === "string") {
+      props.set(name, props.get(name) === true || (typeof description === "string" && description.trim().length > 0));
     }
   }
-}
-
-function recordNamesComponent(record: Record<string, unknown>, componentName: string): boolean {
-  return MANIFEST_NAME_FIELDS.some((field) => record[field] === componentName);
 }
