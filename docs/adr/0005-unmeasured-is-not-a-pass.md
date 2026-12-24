@@ -1,6 +1,6 @@
 # ADR 0005 — A check that measured nothing does not pass
 
-**Status:** proposed (2026-12-24)
+**Status:** accepted (2026-12-24)
 
 ## Context
 
@@ -23,6 +23,17 @@ The rubric was calibrated on four systems. Running the v0.3 binary on current ch
 ## Consequences
 
 - Scores move in both directions, and movement between v0.3 and v0.4 says nothing about the audited system. The before/after table is in the [pilot notes](../pilot/NOTES.md).
-- The evidence used to freeze Usage guidance at 15 is partly void. The weight is unchanged here because the check still separates systems, but it should be reviewed on the wider set.
+- The evidence used to freeze Usage guidance at 15 is partly void. The weight was reviewed again on the wider set and stays at 15; see below.
 - More checks report `uncovered`, so applicability matters more when reading a score.
 - The rubric still rests on judgment. No study found so far validates the weights, and nobody has tested whether the score predicts agent behaviour.
+
+## Usage guidance weight, reviewed on 12 systems
+
+**Decision: keep 15.** The systems are the 12 with a scorable inventory, audited at the repository root under v0.4.
+
+- **The category still separates systems.** Scores run from 0 to 91.1. Its spread (standard deviation 24.5) is the second widest, after Agent metadata (27.9).
+- **The exact number matters little.** Moving 5 points to or from Docs & examples shifts no composite by more than 3.5 and only reorders systems already within about 4 points of each other.
+- **Removing it would hide a real gap.** Rolling the full weight into Docs & examples, the fallback in ADR 0003, raises composites by up to 10.3 points.
+- **Raising it is not justified either.** The check misses guidance that is phrased differently, so a higher weight would amplify a known blind spot.
+
+This shows the weight is stable, not that it is correct. Only a behavioural test can show that. Revisit it when one exists.

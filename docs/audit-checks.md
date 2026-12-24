@@ -23,7 +23,7 @@ Input: local repo checkout (`npx ds-bench audit <path>`). All checks determinist
 
 Usage guidance's provisional flag is resolved: **kept at 15**. `guidance.when-to-use` produced the widest spread in the rubric across the pilot (issue 11 verdict).
 
-> **Correction (2026-12-24):** the Polaris 113/118 behind that verdict was a false credit. It came entirely from `CHANGELOG.md`, which names every component and contains the phrase once. Under v0.4 Polaris scores 0/118 from its package and 36/118 from its repository root. The check still separates systems (radix-themes 0/63, Polaris 36/118, Ant Design 66/72, Cedar 29/30), so the weight stays for now, but the freeze evidence for this category should be treated as reopened.
+> **Correction (2026-12-24):** the Polaris 113/118 behind that verdict was a false credit. It came entirely from `CHANGELOG.md`, which names every component and contains the phrase once. Under v0.4 Polaris scores 0/118 from its package and 36/118 from its repository root. The check still separates systems (radix-themes 0/63, Polaris 36/118, Ant Design 66/72, Cedar 29/30), and the weight was reviewed again on 12 systems and kept at 15. Reasoning: [ADR 0005](adr/0005-unmeasured-is-not-a-pass.md#usage-guidance-weight-reviewed-on-12-systems).
 
 Severity weights within each category: critical 4 · warning 2 · info 1. Rationale: advisory checks carry real signal, but a failing info check should only move its category by its documented share rather than as much as a critical failure.
 
