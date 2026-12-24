@@ -21,7 +21,7 @@ export const agentInstructionManualCheck: AuditCheck = {
   naBehavior:
     "N/A when no agent metadata files exist, or none contain component code examples; agent.context-file-quality carries the absence (uncovered).",
   naReason: "uncovered",
-  receipt: "Rebuilding components the system already ships remains the most persistent agent failure; examples that rebuild them teach it.",
+  receipt: "Agents still rebuild components the system already ships; examples that rebuild them teach the habit.",
   run(context: AuditContext): CheckResult {
     const files = context.files;
     const metadataFiles = getInstructionMetadataFiles(files);

@@ -17,7 +17,7 @@ export const agentContextFileQualityCheck: AuditCheck = {
     "N/A only when a shipped skill points at the package without naming components, leaving nothing to verify (uncovered); absence, contributor-only files, and stale references are scored as agent metadata gaps.",
   naReason: "uncovered",
   receipt:
-    "A context file indexing the system's components is the largest measured lever on reuse in published design-system agent benchmarks, and agents follow stale instructions over the code beside them.",
+    "In two small design-system studies, giving agents a context file that indexes the components sharply raised reuse; agents also tend to follow stale instructions over the code.",
   run(context: AuditContext): CheckResult {
     const files = context.files;
     const contextFiles = getAgentContextFiles(files);

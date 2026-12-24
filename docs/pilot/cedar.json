@@ -1,6 +1,6 @@
 {
-  "rubricVersion": "ARS v0.3",
-  "toolVersion": "0.1.0",
+  "rubricVersion": "ARS v0.4",
+  "toolVersion": "0.2.0",
   "scoredCheckCount": 22,
   "registryFingerprint": "176a3461",
   "target": {
@@ -15,7 +15,10 @@
       "llms.txt",
       "manifests",
       "token files/CSS custom properties"
-    ]
+    ],
+    "package": "@jwrighty/cedar-react",
+    "componentCount": 30,
+    "isSubdirectory": false
   },
   "weights": {
     "source": "default",
@@ -28,30 +31,30 @@
       "agent": 10
     }
   },
-  "composite": 97,
+  "composite": 96.5,
   "applicability": {
-    "applicable": 19,
+    "applicable": 18,
     "total": 19,
     "confidence": "high"
   },
   "categories": [
     {
       "id": "docs",
-      "score": 96.9,
+      "score": 97.5,
       "applicable": 4,
       "total": 4,
       "weightRedistributed": false
     },
     {
       "id": "api",
-      "score": 97.9,
-      "applicable": 4,
+      "score": 95.7,
+      "applicable": 3,
       "total": 4,
       "weightRedistributed": false
     },
     {
       "id": "guidance",
-      "score": 92.2,
+      "score": 91.1,
       "applicable": 3,
       "total": 3,
       "weightRedistributed": false
@@ -111,11 +114,12 @@
       "checkId": "api.types-resolve",
       "category": "api",
       "severity": "critical",
-      "outcome": "pass",
+      "outcome": "na",
+      "naReason": "uncovered",
       "measure": {
         "kind": "ratio",
-        "value": 1,
-        "detail": "30/30 exports typecheck from a synthetic package import; unresolved: none"
+        "value": 0,
+        "detail": "entrypoints point at build output absent from this checkout (unbuilt source clone); types resolution not assessed: packages/react/dist/index.d.ts, packages/react/dist/index.js"
       },
       "evidence": [],
       "fix": "Repair the package types/exports mapping so every public export is importable.",
@@ -148,23 +152,21 @@
       },
       "evidence": [],
       "fix": "Rewrite metadata examples to import the design-system components instead of re-implementing them.",
-      "receipt": "Re-implementation specs cause agents to recreate components instead of using the system."
+      "receipt": "Agents still rebuild components the system already ships; examples that rebuild them teach the habit."
     },
     {
       "checkId": "docs.prop-descriptions",
       "category": "docs",
       "severity": "warning",
-      "outcome": "fail",
+      "outcome": "pass",
       "measure": {
         "kind": "ratio",
-        "value": 0.967,
-        "detail": "29/30 exported components have documented public props; missing: TextField"
+        "value": 1,
+        "detail": "52/52 own props are described across 21 exported components (9 more had no own props the audit could resolve and were not scored); missing: none"
       },
-      "evidence": [
-        "TextField: validation"
-      ],
+      "evidence": [],
       "fix": "Add TSDoc descriptions to public props, starting with the most-used components.",
-      "receipt": "Agents invent props when public prop contracts lack descriptions."
+      "receipt": "Without a description, an agent infers what a prop does from its name and type alone."
     },
     {
       "checkId": "docs.undocumented-exports",
@@ -174,7 +176,7 @@
       "measure": {
         "kind": "count",
         "value": 16,
-        "detail": "16 exported symbols have no documentation evidence: CardSectionProps, compositionTemplates, MetricCardProps, recipe, RecipeConfig, RecipeResult, StatDelta, StatDeltaDirection, StatusPillProps, ToastApi, ToastOptions, ToastProviderProps, ToastRegionProps, ToastVariant, VariantMap, VariantProps; documentation evidence resolved via file: Button via packages/react/src/Button.stories.tsx, formDialogTemplate via packages/react/src/composition-templates.stories.tsx, IconButton via packages/react/src/IconButton.stories.tsx, templateExamples via packages/react/src/canonical-examples.test.tsx, TextField via packages/react/src/TextField.stories.tsx, ToastMessage via packages/react/src/Toast.stories.tsx; incidental mentions ignored: compositionTemplates via docs/ds-bench-audits/cedar-ui-improvement-log.md, recipe via docs/adr/0005-component-api-conventions.md, RecipeConfig via docs/ds-bench-audits/cedar-ui-improvement-log.md, RecipeResult via docs/ds-bench-audits/cedar-ui-improvement-log.md, VariantMap via docs/ds-bench-audits/cedar-ui-improvement-log.md, VariantProps via docs/ds-bench-audits/cedar-ui-improvement-log.md"
+        "detail": "16 exported symbols have no documentation evidence: CardSectionProps, compositionTemplates, MetricCardProps, recipe, RecipeConfig, RecipeResult, StatDelta, StatDeltaDirection, StatusPillProps, ToastApi, ToastOptions, ToastProviderProps, ToastRegionProps, ToastVariant, VariantMap, VariantProps; documentation evidence resolved via file: Button via packages/react/src/Button.stories.tsx, formDialogTemplate via packages/react/src/composition-templates.stories.tsx, IconButton via packages/react/src/IconButton.stories.tsx, templateExamples via packages/react/src/canonical-examples.test.tsx, TextField via packages/react/src/TextField.stories.tsx, ToastMessage via packages/react/src/Toast.stories.tsx; incidental mentions ignored: CardSectionProps via cedar.manifest.json, compositionTemplates via docs/ds-bench-audits/cedar-ui-improvement-log.md, MetricCardProps via cedar.manifest.json, recipe via docs/adr/0005-component-api-conventions.md, RecipeConfig via docs/ds-bench-audits/cedar-ui-improvement-log.md, RecipeResult via docs/ds-bench-audits/cedar-ui-improvement-log.md, StatDelta via cedar.manifest.json, StatDeltaDirection via cedar.manifest.json, StatusPillProps via cedar.manifest.json, ToastApi via cedar.manifest.json, ToastOptions via cedar.manifest.json, ToastProviderProps via cedar.manifest.json, ToastRegionProps via cedar.manifest.json, ToastVariant via cedar.manifest.json, VariantMap via docs/ds-bench-audits/cedar-ui-improvement-log.md, VariantProps via docs/ds-bench-audits/cedar-ui-improvement-log.md"
       },
       "evidence": [
         "CardSectionProps",
@@ -205,7 +207,7 @@
       "measure": {
         "kind": "ratio",
         "value": 0,
-        "detail": "0/28 exported component props use any/unknown; offenders: none"
+        "detail": "0/77 exported component props use any/unknown; offenders: none"
       },
       "evidence": [],
       "fix": "Replace any/unknown props with precise public prop types.",
@@ -233,13 +235,15 @@
       "checkId": "guidance.when-to-use",
       "category": "guidance",
       "severity": "warning",
-      "outcome": "pass",
+      "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 1,
-        "detail": "30/30 exported components include when-to-use guidance; missing: none"
+        "value": 0.967,
+        "detail": "29/30 exported components include when-to-use guidance; missing: Radio"
       },
-      "evidence": [],
+      "evidence": [
+        "Radio"
+      ],
       "fix": "Add when-to-use/when-not sections to component docs.",
       "receipt": "Agents must choose components, not just call them (Atlassian recreation finding)."
     },
@@ -314,7 +318,7 @@
       "measure": {
         "kind": "ratio",
         "value": 1,
-        "detail": "30/30 token sources are present and parseable; invalid: none"
+        "detail": "27/27 token sources are present and parseable; invalid: none"
       },
       "evidence": [],
       "fix": "Publish tokens in a machine-readable format.",
@@ -361,8 +365,8 @@
         "detail": "2/2 agent context component references resolve against exported components; dead references: none"
       },
       "evidence": [],
-      "fix": "Regenerate or correct stale component references in agent context files.",
-      "receipt": "Stale context misleads agents worse than no context."
+      "fix": "Name the system's components in an agent context file (a short index of what to reuse) and correct stale references.",
+      "receipt": "In two small design-system studies, giving agents a context file that indexes the components sharply raised reuse; agents also tend to follow stale instructions over the code."
     },
     {
       "checkId": "agent.manifest-coverage",

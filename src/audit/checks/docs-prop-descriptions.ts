@@ -15,7 +15,7 @@ export const docsPropDescriptionsCheck: AuditCheck = {
   naBehavior: "N/A when no component's props type can be resolved from source or metadata (uncovered); otherwise undocumented public props are a scored docs gap.",
   naReason: "uncovered",
   receipt:
-    "Prop descriptions are the contract an agent reads before choosing a value; missing props content was the leading failure in DS ARC's agent runs against design-system docs.",
+    "Without a description, an agent infers what a prop does from its name and type alone.",
   run(context: AuditContext): CheckResult {
     if (context.componentProps.length === 0) {
       return {

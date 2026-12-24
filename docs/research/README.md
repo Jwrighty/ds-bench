@@ -35,6 +35,7 @@ Every source is logged in the [source index](resources.md). The reading behind t
 
 - [AI-ready design systems](ai-ready-design-systems-southleft.md) — the Southleft / Design Systems Collective corpus, and the "intrinsics dominate" thesis that fixes the category weights.
 - [Task-battery research](task-battery-research.md) — existing benchmarks, documented vendor failure modes, and precedent for mechanical (non-AI) scoring.
+- [December 2026 refresh](2026-12-refresh.md) — what changed in the market, standards, and agent evidence, and how well each check is supported today.
 - [agentic-spec / Clementine](agentic-spec-clementine.md) — a primary-source follow-up that also illustrates the limits of static analysis.
 
 ## How evidence becomes a check
@@ -43,7 +44,7 @@ Each scored check follows the same path, so you can trace any number in a report
 
 **A source or an observed failure → a synthesized principle → a measurable repository signal.**
 
-For example: Astryx publishes a wrong-import-path failure and Atlassian found agents recreate components they cannot see used (*sources*) → examples must import real exports, and every component needs at least one importable example (*principles*) → the `docs.example-imports-real` and `docs.usage-examples` checks measure exactly that against the checkout (*signals*). The rubric is versioned (currently **ARS v0.3**) so these mappings can be discussed and improved without silently changing the meaning of an existing score. The reasoning for why intrinsic understandability outweighs agent-specific tooling is recorded in the [scoring rationale](../adr/0003-intrinsics-dominate-signals-over-tools.md).
+For example: Astryx publishes a wrong-import-path failure and Atlassian found agents recreate components they cannot see used (*sources*) → examples must import real exports, and every component needs at least one importable example (*principles*) → the `docs.example-imports-real` and `docs.usage-examples` checks measure exactly that against the checkout (*signals*). The rubric is versioned (currently **ARS v0.4**) so these mappings can be discussed and improved without silently changing the meaning of an existing score. The reasoning for why intrinsic understandability outweighs agent-specific tooling is recorded in the [scoring rationale](../adr/0003-intrinsics-dominate-signals-over-tools.md).
 
 ## What the score does and does not mean
 

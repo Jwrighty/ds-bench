@@ -1,18 +1,19 @@
 ds-bench audit cedar
 
 DS Bench Audit: cedar
-Score: 97 / 100 - Agent-ready with gaps
-Applicable Checks: 19 / 19
+Score: 96.5 / 100 - Agent-ready with gaps
+Applicable Checks: 18 / 19 (1 N/A)
 Target: cedar-ui
+Inventory: 30 exported components from @jwrighty/cedar-react
 Carriers: CSS files, Storybook stories/MDX, TypeScript exports, agent metadata files, canonical-examples files,
   llms.txt, manifests, token files/CSS custom properties
 
 Category Scores
 Category                Score  Checks           
 ----------------------  -----  -----------------
-Docs & examples          96.9  4/4
-API clarity              97.9  4/4
-Usage guidance           92.2  3/3
+Docs & examples          97.5  4/4
+API clarity              95.7  3/4
+Usage guidance           91.1  3/3
 Token hygiene            98.8  3/3
 Deprecation signalling    N/A  0/3 redistributed
 Agent metadata            100  5/5
@@ -20,12 +21,7 @@ Agent metadata            100  5/5
 Legend: redistributed = N/A category weight moved to applicable categories.
 
 Top Findings
-1. [warning] docs.prop-descriptions
-   29/30 exported components have documented public props
-   Missing: TextField
-   Fix: Add TSDoc descriptions to public props, starting with the most-used components.
-
-2. [warning] docs.undocumented-exports
+1. [warning] docs.undocumented-exports
    16 exported symbols have no documentation evidence: CardSectionProps, compositionTemplates, MetricCardProps,
    recipe, RecipeConfig, RecipeResult, StatDelta, StatDeltaDirection, StatusPillProps, ToastApi, ToastOptions,
    ToastProviderProps, ToastRegionProps, ToastVariant, VariantMap, VariantProps; documentation evidence resolved
@@ -33,18 +29,27 @@ Top Findings
    packages/react/src/composition-templates.stories.tsx, IconButton via
    packages/react/src/IconButton.stories.tsx, templateExamples via
    packages/react/src/canonical-examples.test.tsx, TextField via packages/react/src/TextField.stories.tsx,
-   ToastMessage via packages/react/src/Toast.stories.tsx; incidental mentions ignored: compositionTemplates via
-   docs/ds-bench-audits/cedar-ui-improvement-log.md, recipe via docs/adr/0005-component-api-conventions.md,
-   RecipeConfig via docs/ds-bench-audits/cedar-ui-improvement-log.md, RecipeResult via
-   docs/ds-bench-audits/cedar-ui-improvement-log.md, VariantMap via
+   ToastMessage via packages/react/src/Toast.stories.tsx; incidental mentions ignored: CardSectionProps via
+   cedar.manifest.json, compositionTemplates via docs/ds-bench-audits/cedar-ui-improvement-log.md,
+   MetricCardProps via cedar.manifest.json, recipe via docs/adr/0005-component-api-conventions.md, RecipeConfig
+   via docs/ds-bench-audits/cedar-ui-improvement-log.md, RecipeResult via
+   docs/ds-bench-audits/cedar-ui-improvement-log.md, StatDelta via cedar.manifest.json, StatDeltaDirection via
+   cedar.manifest.json, StatusPillProps via cedar.manifest.json, ToastApi via cedar.manifest.json, ToastOptions
+   via cedar.manifest.json, ToastProviderProps via cedar.manifest.json, ToastRegionProps via
+   cedar.manifest.json, ToastVariant via cedar.manifest.json, VariantMap via
    docs/ds-bench-audits/cedar-ui-improvement-log.md, VariantProps via
    docs/ds-bench-audits/cedar-ui-improvement-log.md
    Fix: Document or un-export undocumented public exports.
 
-3. [warning] api.name-coherence
+2. [warning] api.name-coherence
    3 component name carrier mismatches: MetricCard source file packages/react/src/Stat.tsx, Radio source file
    packages/react/src/RadioGroup.tsx, StatusPill source file packages/react/src/Badge.tsx
    Fix: Align component names across source files, stories, and manifest entries.
+
+3. [warning] guidance.when-to-use
+   29/30 exported components include when-to-use guidance
+   Missing: Radio
+   Fix: Add when-to-use/when-not sections to component docs.
 
 4. [warning] guidance.alternatives-resolve
    56/73 alternatives/instead component references resolve to exported components
@@ -80,8 +85,8 @@ Full Detail
   Run with --json for machine-readable output.
 
 --------------------------------------------
-Result: 97/100 - Agent-ready with gaps
+Result: 96.5/100 - Agent-ready with gaps
 Findings: 0 criticals - 5 warnings - 3 info
-Checks: 19 / 19
+Checks: 18 / 19 (1 N/A)
 Next: run `ds-bench audit cedar-ui --verbose` for full evidence
 --------------------------------------------
