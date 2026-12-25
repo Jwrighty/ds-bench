@@ -2,7 +2,7 @@
 
 Does Cedar UI's agent-facing material change what coding agents build?
 
-**Status:** ready to run, waiting for approval. Two [test runs](dry-run/README.md) have been done, and they don't count as results.
+**Status:** all 36 runs are done. See the [findings](results/FINDINGS.md) and [every run](results/RESULTS.md). Two [test runs](dry-run/README.md) have been done, and they don't count as results.
 
 | | |
 |---|---|
@@ -11,8 +11,6 @@ Does Cedar UI's agent-facing material change what coding agents build?
 | Runs | [36 in a fixed random order](schedule.json): tasks 1–5 in A and B, tasks 4–5 in C, three each |
 | Model and limits | [`config.json`](config.json) |
 | Cedar | commit `7f4a896`, packages 0.4.1 |
-
-**Status: the 36 runs are done.** See the [findings](results/FINDINGS.md) and [every run](results/RESULTS.md).
 
 ## Conditions
 
