@@ -45,7 +45,14 @@ export const docsExampleImportsRealCheck: AuditCheck = {
         }
 
         if (exportedComponents.has(componentImport.importedName)) {
-          importCount += 1;
+          const status = context.classifyImport(componentImport, file.relativePath);
+          // The same name from another library is that library's component, not an import of ours.
+          if (status !== "foreign") {
+            importCount += 1;
+          }
+          if (status === "broken") {
+            unresolved.push(componentImport.importedName);
+          }
         } else if (!otherExports.has(componentImport.importedName) && isDeadSystemImport(componentImport, file, packageName, filesByPath)) {
           importCount += 1;
           unresolved.push(componentImport.importedName);

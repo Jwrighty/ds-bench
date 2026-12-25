@@ -1,5 +1,6 @@
 import { extname } from "node:path";
 import ts from "typescript";
+import type { SystemImport } from "./system-imports.ts";
 
 const DOCUMENTED_EXPORT_COLUMN_NAMES = new Set(["api", "component", "export", "name"]);
 const DOCUMENTATION_COLUMN_NAMES = new Set(["description", "purpose", "summary", "usage", "when to use"]);
@@ -112,12 +113,18 @@ function documentationTableEntryName(headers: string[], cells: string[]): string
     : null;
 }
 
-/** The exports in `names` that `content` imports and whose local binding it then references. */
-export function getUsedImportNames(content: string, names: Set<string>, extension: string): Set<string> {
+/** The exports in `names` that `content` imports in a way `accepts` allows and whose local binding it then references. */
+export function getUsedImportNames(
+  content: string,
+  names: Set<string>,
+  extension: string,
+  accepts: (systemImport: SystemImport) => boolean,
+): Set<string> {
   const used = new Set<string>();
   const importedByLocalName = new Map<string, string>();
 
-  for (const match of content.matchAll(/\bimport\s+(?<clause>[^;]+?)\s+from\s+["'][^"']+["']/g)) {
+  for (const match of content.matchAll(/\bimport\s+(?<clause>[^;]+?)\s+from\s+["'](?<source>[^"']+)["']/g)) {
+    const source = match.groups?.source ?? "";
     // Drop a leading `type` so an `import type { … }` reads as an import, not a default named `type`.
     const clause = (match.groups?.clause ?? "").trim().replace(/^type\s+/, "");
 
@@ -126,13 +133,13 @@ export function getUsedImportNames(content: string, names: Set<string>, extensio
       const parts = specifier.trim().replace(/^type\s+/, "").split(/\s+as\s+/);
       const imported = parts[0]?.trim();
       const localName = (parts[1] ?? parts[0])?.trim();
-      if (imported && localName && names.has(imported)) {
+      if (imported && localName && names.has(imported) && accepts({ importedName: imported, isDefault: false, source })) {
         importedByLocalName.set(localName, imported);
       }
     }
 
     const defaultName = clause.startsWith("{") ? undefined : /^(?<local>[A-Za-z_$][\w$]*)/.exec(clause)?.groups?.local;
-    if (defaultName && names.has(defaultName)) {
+    if (defaultName && names.has(defaultName) && accepts({ importedName: defaultName, isDefault: true, source })) {
       importedByLocalName.set(defaultName, defaultName);
     }
   }

@@ -1,6 +1,7 @@
 import { basename, dirname, extname, join } from "node:path";
 import { isExampleCarrier } from "./example-carriers.ts";
 import { escapeRegExp, isRecord, type TextFile } from "./file-system.ts";
+import { listNamedPackages, owningPackageRoot } from "./package-ownership.ts";
 
 export const COMPONENT_NAME = /^[A-Z][A-Za-z0-9]*$/;
 const SOURCE_MODULE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".d.ts", ".mjs", ".cjs"] as const;
@@ -29,6 +30,8 @@ export type ExportedSymbol = {
 export type ComponentImport = {
   importedName: string;
   localName: string;
+  /** `import Button from`, as opposed to `import { Button } from`. */
+  isDefault: boolean;
   /** Module specifier the component is imported from. */
   source: string;
 };
@@ -59,8 +62,14 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
   }
 
   const symbols = new Map<string, ExportedSymbol>();
+  // Without a readable entry point, every export in the package is a candidate. Sibling and
+  // nested packages are not: their components belong to them.
+  const packages = listNamedPackages(files);
+  const packageFiles = publicPackage
+    ? files.filter((file) => owningPackageRoot(packages, file.relativePath) === publicPackage.rootRelativePath)
+    : files;
 
-  for (const file of files.filter((file) => !isExampleCarrier(file.relativePath))) {
+  for (const file of packageFiles.filter((file) => !isExampleCarrier(file.relativePath))) {
     const declarationPattern =
       /(?<comment>\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*(?:\/\/[^\n]*\n\s*)*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
 
@@ -114,6 +123,9 @@ export function getPublicPackage(files: TextFile[], packageName = selectedPackag
     if (!selected) {
       const available = candidates.filter((candidate) => candidate.componentCount > 0).map((candidate) => candidate.name);
       throw new Error(`Package ${packageName} was not found. Packages exporting components: ${available.join(", ") || "none"}`);
+    }
+    if (selected.sourceEntryRelativePaths.length === 0) {
+      throw new Error(`The entry point of ${packageName} does not resolve to source in this checkout, so its exports cannot be listed.`);
     }
     return toPublicPackage(selected);
   }
@@ -429,11 +441,16 @@ function findDeclaredSymbol(file: TextFile, name: string, resolution: SymbolReso
 }
 
 /** Follows `export default X` (and wrappers such as `export default forwardRef(X)`) to X's declaration. */
-function findDefaultExport(file: TextFile, resolution: SymbolResolution): ExportedSymbol | null {
+function findDefaultExport(file: TextFile, resolution: SymbolResolution, visited = new Set<TextFile>()): ExportedSymbol | null {
+  if (visited.has(file)) {
+    return null;
+  }
+  visited.add(file);
+
   const reExport = /\bexport\s*\{\s*default\s*\}\s*from\s*["']([^"']+)["']/.exec(file.content)?.[1];
   if (reExport) {
     const sourceFile = resolveSourceFile(file.relativePath, reExport, resolution);
-    return sourceFile && sourceFile !== file ? findDefaultExport(sourceFile, resolution) : null;
+    return sourceFile ? findDefaultExport(sourceFile, resolution, visited) : null;
   }
 
   const inline = /\bexport\s+default\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_$][\w$]*)/.exec(file.content)?.[1];
@@ -453,8 +470,8 @@ function findDefaultExport(file: TextFile, resolution: SymbolResolution): Export
     const importPattern = new RegExp(`\\bimport\\s+${escapeRegExp(identifier)}\\b[^;]*?from\\s*["']([^"']+)["']`);
     const source = importPattern.exec(file.content)?.[1];
     const sourceFile = source ? resolveSourceFile(file.relativePath, source, resolution) : null;
-    if (sourceFile && sourceFile !== file) {
-      return findDefaultExport(sourceFile, resolution);
+    if (sourceFile) {
+      return findDefaultExport(sourceFile, resolution, visited);
     }
   }
 
@@ -483,7 +500,7 @@ export function getComponentImports(content: string): ComponentImport[] {
     const defaultMatch = clause.match(/^([A-Z][A-Za-z0-9]*)\b/);
 
     if (defaultMatch) {
-      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1], source });
+      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1], isDefault: true, source });
     }
 
     if (!namedMatch) {
@@ -495,7 +512,7 @@ export function getComponentImports(content: string): ComponentImport[] {
       const importedName = parts[0]?.trim();
       const localName = (parts[1] ?? parts[0])?.trim();
       if (importedName && localName && COMPONENT_NAME.test(importedName) && COMPONENT_NAME.test(localName)) {
-        imports.push({ importedName, localName, source });
+        imports.push({ importedName, localName, isDefault: false, source });
       }
     }
   }
@@ -512,7 +529,7 @@ const DOC_COMMENT = String.raw`/\*\*(?:(?!\*/)[\s\S])*\*/\s*(?://[^\n]*\n\s*)*`;
 function findLeadingCommentForName(content: string, name: string): string {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `${DOC_COMMENT}(?:export\\s+)?(?:declare\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `${DOC_COMMENT}(?:export\\s+(?:default\\s+)?)?(?:declare\\s+)?(?:async\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   return declaration.exec(content)?.[0] ?? "";
 }
@@ -520,7 +537,7 @@ function findLeadingCommentForName(content: string, name: string): string {
 function findLocalDeclaration(file: TextFile, name: string): ExportedSymbol | null {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `(?<comment>${DOC_COMMENT})?\\b(?:export\\s+)?(?:declare\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `(?<comment>${DOC_COMMENT})?\\b(?:export\\s+(?:default\\s+)?)?(?:declare\\s+)?(?:async\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   const match = declaration.exec(file.content);
   if (!match) {
@@ -653,7 +670,7 @@ function rootExportValue(exportsValue: unknown): unknown {
   return hasSubpathKeys ? exportsValue["."] : exportsValue;
 }
 
-function collectEntryTargets(value: unknown): string[] {
+export function collectEntryTargets(value: unknown): string[] {
   if (typeof value === "string") {
     return value.includes("*") ? [] : [value];
   }
@@ -694,7 +711,7 @@ function getSourceEntryRelativePaths(
   return Array.from(entries).sort();
 }
 
-function sourceEntryCandidates(rootRelativePath: string, declaredEntry: string): string[] {
+export function sourceEntryCandidates(rootRelativePath: string, declaredEntry: string): string[] {
   const candidates = new Set<string>();
   const normalized = normalizeRelativePath(declaredEntry);
   candidates.add(normalized);

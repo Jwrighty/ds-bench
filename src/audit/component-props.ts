@@ -239,11 +239,17 @@ function membersToProps(members: ts.NodeArray<ts.TypeElement>, source: ts.Source
     return [
       {
         name: member.name.getText(source).replace(/^["']|["']$/g, ""),
-        type: member.type?.getText(source) ?? "",
+        type: typeText(member, source),
         leadingComment: leadingDocComment(member, source),
       },
     ];
   });
+}
+
+/** A method signature is written out as the function type it is shorthand for, parameters included. */
+function typeText(member: ts.PropertySignature | ts.MethodSignature, source: ts.SourceFile): string {
+  const type = member.type?.getText(source) ?? "";
+  return ts.isMethodSignature(member) ? `(${member.parameters.map((parameter) => parameter.getText(source)).join(", ")}) => ${type}` : type;
 }
 
 function leadingDocComment(member: ts.Node, source: ts.SourceFile): string {

@@ -11,7 +11,8 @@ const DATA_EXTENSIONS = new Set([".json"]);
 // `.tokens` is one of the two file extensions the DTCG format module recommends.
 const TEXT_EXTENSIONS = new Set([".txt", ".tokens"]);
 const SPECIAL_TEXT_FILES = new Set([".cursorrules"]);
-const IGNORED_DIRECTORIES = new Set([
+/** Build output, caches, and tooling folders that discovery never reads. */
+export const IGNORED_DIRECTORIES = new Set([
   ".cache",
   ".claude",
   ".git",

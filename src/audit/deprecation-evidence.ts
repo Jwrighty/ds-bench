@@ -52,7 +52,8 @@ function getNamesDeprecatedInMarkdown(content: string, names: Set<string>): Set<
   const patterns = [
     // "`Tabs` is deprecated", not "Remove Tabs deprecated API".
     new RegExp(`${notMember}${quoted}\\s+(?:(?:is now|has been|is|was)\\s+[Dd]eprecated\\b|[Dd]eprecated\\s*(?:[.;,!)]|\\n|$))`, "g"),
-    new RegExp(`${notMember}${quoted}\\s*\\([^)]*\\b[Dd]eprecated\\b[^)]*\\)`, "g"),
+    // "`Tabs` (deprecated since v4)", not "Tabs (the old variant is deprecated)" or "(deprecated props removed)".
+    new RegExp(`${notMember}${quoted}\\s*\\([_*]*[Dd]eprecated[_*]*\\s*(?:(?:[,;:.\u2013\u2014-]|since\\b|as of\\b|in fav|in v?\\d)[^)]*)?\\)`, "g"),
     new RegExp(`\\b[Dd]eprecated[ \\t]*[:\\-][ \\t]*${quoted}`, "g"),
   ];
 
