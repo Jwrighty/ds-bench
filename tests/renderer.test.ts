@@ -186,6 +186,9 @@ function baseReport(overrides: Partial<AuditReport> = {}): AuditReport {
     target: {
       name: "missing-usage-examples",
       path: "/fixtures/missing-usage-examples",
+      package: "example",
+      componentCount: 1,
+      isSubdirectory: false,
       detectedCarriers: ["Storybook stories/MDX", "TypeScript exports", "package.json exports/types"],
     },
     weights: {

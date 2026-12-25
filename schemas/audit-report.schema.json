@@ -38,13 +38,26 @@
     "target": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "path", "detectedCarriers"],
+      "required": ["name", "path", "detectedCarriers", "package", "componentCount", "isSubdirectory"],
       "properties": {
         "name": { "type": "string" },
         "path": { "type": "string" },
         "detectedCarriers": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "package": {
+          "type": ["string", "null"],
+          "description": "Public package whose exports were audited, or null when none was found."
+        },
+        "componentCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Exported components found. When 0, the composite says nothing about the system."
+        },
+        "isSubdirectory": {
+          "type": "boolean",
+          "description": "True when the target sits inside a larger repository, so repository-level files were not read."
         }
       }
     },

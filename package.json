@@ -37,8 +37,10 @@
   "scripts": {
     "test": "tsc && node --test dist/tests/*.test.js",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json && mkdir -p dist/audit/checks dist/src/audit/checks && cp src/audit/checks/guidance-confusable-pairs.json dist/audit/checks/guidance-confusable-pairs.json && cp src/audit/checks/guidance-confusable-pairs.json dist/src/audit/checks/guidance-confusable-pairs.json && chmod +x dist/src/cli.js",
-    "prepack": "npm run build"
+    "build": "npm run clean && tsc -p tsconfig.build.json && npm run copy-data && chmod +x dist/src/cli.js",
+    "prepack": "npm run build",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "copy-data": "cp src/audit/checks/guidance-confusable-pairs.json dist/src/audit/checks/"
   },
   "dependencies": {
     "typescript": "^5.8.0"

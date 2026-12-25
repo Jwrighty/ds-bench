@@ -14,6 +14,7 @@ export type TokenSource = {
 };
 
 const TOKEN_FILE_NAME = /(?:^|[-_.])(?:tokens?|theme)(?:[-_.]|$)/i;
+const DTCG_SCHEMA = /\b(?:design-?tokens|dtcg|tokens)\b/i;
 const DTCG_TYPES = new Set([
   "border",
   "color",
@@ -39,7 +40,7 @@ export function getTokenSources(files: TextFile[]): TokenSource[] {
   for (const file of scopedFiles) {
     const extension = extname(file.relativePath);
 
-    if (extension === ".json" && file.relativePath.endsWith("package.json") === false && isTokenJsonCandidate(file)) {
+    if (isTokenDataFile(file)) {
       sources.push(readJsonTokenSource(file));
       continue;
     }
@@ -90,7 +91,7 @@ function getTokenPackageRootsWithDataSources(files: TextFile[], tokenPackageRoot
     }
 
     if (
-      (extension === ".json" && file.relativePath.endsWith("package.json") === false && isTokenJsonCandidate(file)) ||
+      isTokenDataFile(file) ||
       (STYLE_EXTENSIONS.has(extension) && getCssCustomPropertyNames(file.content).length > 0)
     ) {
       roots.add(root);
@@ -130,8 +131,24 @@ function getContainingTokenPackageRoot(relativePath: string, roots: string[]): s
   return matchingRoots.sort((left, right) => right.length - left.length)[0];
 }
 
-function isTokenJsonCandidate(file: TextFile): boolean {
-  return TOKEN_FILE_NAME.test(basename(file.relativePath)) || /"\$(?:value|type|schema)"\s*:/.test(file.content);
+/**
+ * JSON that carries tokens: a token/theme file name, the DTCG `.tokens`/`.tokens.json` extensions,
+ * or DTCG content. A bare `$schema` is not a signal — every tsconfig and tool config has one.
+ */
+function isTokenDataFile(file: TextFile): boolean {
+  const extension = extname(file.relativePath);
+  if (extension === ".tokens") {
+    return true;
+  }
+  if (extension !== ".json" || file.relativePath.endsWith("package.json")) {
+    return false;
+  }
+
+  return (
+    TOKEN_FILE_NAME.test(basename(file.relativePath)) ||
+    /"\$(?:value|ref)"\s*:/.test(file.content) && /"\$(?:value|type)"\s*:/.test(file.content) ||
+    DTCG_SCHEMA.test(/"\$schema"\s*:\s*"([^"]+)"/.exec(file.content)?.[1] ?? "")
+  );
 }
 
 function readJsonTokenSource(file: TextFile): TokenSource {
@@ -166,7 +183,7 @@ function claimsDtcg(value: unknown): boolean {
     if (isRecord(node)) {
       claims =
         claims ||
-        (typeof node.$schema === "string" && /\b(?:design-tokens|dtcg|tokens)\b/i.test(node.$schema)) ||
+        (typeof node.$schema === "string" && DTCG_SCHEMA.test(node.$schema)) ||
         Object.hasOwn(node, "$value") ||
         Object.hasOwn(node, "$type");
     }
@@ -208,6 +225,11 @@ function validateDtcgValue(value: unknown, path: string[], inheritedType: string
 
   const type = typeof value.$type === "string" ? value.$type : inheritedType;
   if (Object.hasOwn(value, "$value")) {
+    // An alias takes the type of the token it points at, so it need not declare one.
+    if (isAliasValue(value.$value)) {
+      return [];
+    }
+
     if (!type) {
       return [`DTCG token ${path.join(".") || "(root)"} is missing $type`];
     }
@@ -241,6 +263,16 @@ function validateDtcgTokenValue(value: unknown, type: string, name: string): str
     return `DTCG token ${name} has non-color $value`;
   }
 
+  // DTCG 2025.10, the stable format: `{ "value": 16, "unit": "px" }`. String and number
+  // dimensions predate it and stay accepted, because most published token files still use them.
+  if (type === "dimension" && isQuantity(value, ["px", "rem"])) {
+    return null;
+  }
+
+  if (type === "duration" && isRecord(value) && !isQuantity(value, ["ms", "s"])) {
+    return `DTCG token ${name} has non-duration $value`;
+  }
+
   if (type === "dimension" && typeof value !== "number" && !(typeof value === "string" && /^-?\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms)$/.test(value))) {
     return `DTCG token ${name} has non-dimension $value`;
   }
@@ -252,8 +284,17 @@ function validateDtcgTokenValue(value: unknown, type: string, name: string): str
   return null;
 }
 
+function isQuantity(value: unknown, units: string[]): boolean {
+  return (
+    isRecord(value) &&
+    (typeof value.value === "number" || isAliasValue(value.value)) &&
+    ((typeof value.unit === "string" && units.includes(value.unit)) || isAliasValue(value.unit))
+  );
+}
+
+/** A curly-brace alias (`{color.brand}`) or a JSON Pointer reference (`{ "$ref": "#/color/brand" }`). */
 function isAliasValue(value: unknown): boolean {
-  return typeof value === "string" && /^\{[^}]+\}$/.test(value);
+  return (typeof value === "string" && /^\{[^}]+\}$/.test(value)) || (isRecord(value) && typeof value.$ref === "string");
 }
 
 function getCssCustomPropertyNames(content: string): string[] {

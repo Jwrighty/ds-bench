@@ -1,8 +1,49 @@
 # Pilot notes
 
+## ARS v0.4 rerun on 13 systems (2026-12-24)
+
+Rubric: **ARS v0.4** (22 scored checks, registry `176a3461`) · run 2026-12-24. The `<system>.{json,txt}` artifacts in this directory are now ARS v0.4 reports. They audit each repository's **root**; earlier versions audited one package folder and are in git history.
+
+**What changed:** how checks measure and when they report N/A. The check list and weights did not change. See [ADR 0005](../adr/0005-unmeasured-is-not-a-pass.md).
+
+Both binaries ran on the same checkouts, so **every difference below comes from the audit, not from the systems**. Do not read it as systems improving or getting worse.
+
+| System | Commit | v0.3 → v0.4, repository root | v0.3 → v0.4, package folder | Components v0.4 |
+| --- | --- | --- | --- | --- |
+| Cedar UI | `7f4a896` | 96.5 → 96.5 | n/a | 30 |
+| Ant Design | `5079399` | 33.8 → 81.9 | n/a | 72 |
+| Astryx (core) | `5493a46` | timeout → 76.9 | 62.2 → 58.4 | 225 |
+| Primer | `4dca8fd` | 66.9 → 74 | 62.7 → 69.6 | 74 |
+| Mantine (core) | `25622f3` | crash → 71 | 42.7 → 58.1 | 326 |
+| Shopify Polaris (archived) | `3f7954a` | 70.2 → 69.8 | 68.2 → 61.9 | 118 |
+| MUI | `41c2e3b` | 63.3 → 69.8 | 46.3 → 45.6 | 148 |
+| Spectrum 2 | `5b5b089` | 68.9 → 68.3 | 56.6 → 57 | 211 |
+| Carbon | `ea5518f` | 69.9 → 67.9 | 71.6 → 64.5 | 292 |
+| Fluent UI v9 | `2a7b620` | timeout → 66.9 | 54.2 → 23.4 | 256 |
+| Radix Themes | `1faff10` | 39.8 → 44.9 | 35.1 → 29 | 63 |
+| Chakra UI | `da2c108` | timeout → 43.9 | 36.9 → 34.7 | 896 |
+| shadcn/ui | `3f0c4ac` | not supported | not supported | — |
+
+"Timeout" means over 100 seconds. With v0.4, all 24 runs finish in under 30 seconds in total, running four at a time. For Astryx, Fluent, and Spectrum, the v0.4 root run used `--package`.
+
+### What the wider set showed
+
+- **Audit the root.** Package-folder scores are 8 to 44 points lower for every system except Carbon (3.4) and Primer (4.4), because docs, examples, and agent files live elsewhere in the repository. The report now says so.
+- **Usage guidance is the most common gap.** Only Cedar (29/30) and Ant Design (66/72) say when to use most of their components. Polaris (36/118) and Astryx (69/225) follow; the other systems are at 17% or lower. Guidance phrased differently is not detected, so the true figures are higher.
+- **Manifests are rare in source checkouts.** Cedar, Primer (68/74), and Astryx have one. Everyone else is at or near zero.
+- **`api.types-resolve` almost never runs.** It was N/A for 11 of the 12 supported systems because source checkouts have no build output. It is a critical check, so this is the largest hole in the rubric.
+- **Ordering changed.** v0.3 had Cedar > Polaris > MUI > Chakra. v0.4 at the root has Polaris and MUI level.
+
+### Known limits
+
+- Copy-in registries (shadcn/ui) have no package entry point, so there is nothing to inventory.
+- Systems that export each compound part separately (Chakra: 896 components) are marked down on usage examples and guidance for every part.
+- `agent.context-file-quality` passes on a single live reference. It does not measure how much of the inventory the file covers.
+- Cedar and the rubric share an author. Its lead is partly by construction.
+
 ## ARS v0.3 documentation-evidence rerun (2026-07-23)
 
-Rubric: **ARS v0.3** (22 scored checks — unchanged surface, registry `176a3461`) · tool `0.1.0` · run 2026-07-23. The `<system>.{json,txt}` artifacts in this directory are now the **canonical ARS v0.3 reports**; the ARS v0.2 versions remain in git history and self-identify via their `rubricVersion` field.
+Rubric: **ARS v0.3** (22 scored checks — unchanged surface, registry `176a3461`) · tool `0.1.0` · run 2026-07-23. The `<system>.{json,txt}` artifacts in this directory were the **canonical ARS v0.3 reports** at the time (replaced by ARS v0.4 on 2026-12-24); the ARS v0.2 versions remain in git history and self-identify via their `rubricVersion` field.
 
 ARS v0.3 changes the meaning of one scored check: `docs.undocumented-exports` (and the mechanical recognition reused by `deprecation.zombie-exports`) no longer credits a bare export-name occurrence in prose. Documentation coverage now requires a directly detectable carrier — meaningful JSDoc/TSDoc, a dedicated Markdown section or API-table entry, an importable usage example, or a manifest record that names *and* describes the export. See ADR 0004 and the check catalogue.
 

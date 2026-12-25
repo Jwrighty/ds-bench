@@ -13,10 +13,10 @@ const m1FixturePath = (name: string) => join(repoRoot, "fixtures/m1", name);
 const agentMetadataFixturePath = (name: string) => join(repoRoot, "fixtures/agent-metadata", name);
 
 describe("audit seam", () => {
-  it("returns the ARS v0.3 report contract for a missing usage examples fixture", async () => {
+  it("returns the ARS v0.4 report contract for a missing usage examples fixture", async () => {
     const report = await audit(fixturePath);
 
-    assert.equal(report.rubricVersion, "ARS v0.3");
+    assert.equal(report.rubricVersion, "ARS v0.4");
     const packageVersion = (JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")) as { version: string }).version;
     assert.equal(report.toolVersion, packageVersion);
     assert.equal(report.scoredCheckCount, 22);
@@ -146,7 +146,9 @@ describe("audit seam", () => {
     const report = await audit(join(repoRoot, "fixtures/missing-vs-na/adopted-carrier-without-signal"));
 
     assert.equal(finding(report, "docs.usage-examples").outcome, "fail");
-    assert.equal(finding(report, "docs.example-imports-real").outcome, "fail");
+    // A story that imports nothing from the system has no import to verify; docs.usage-examples carries the gap.
+    assert.equal(finding(report, "docs.example-imports-real").outcome, "na");
+    assert.equal(finding(report, "docs.example-imports-real").naReason, "uncovered");
   });
 
   it("treats no usage-example carrier anywhere as a missing signal, not N/A", async () => {
@@ -165,7 +167,7 @@ describe("audit seam", () => {
     assert.equal(report.categories.find((category) => category.id === "deprecation")?.weightRedistributed, true);
   });
 
-  it("applies custom weights from config without mutating default ARS v0.3 weights", async () => {
+  it("applies custom weights from config without mutating default ARS v0.4 weights", async () => {
     const targetPath = join(repoRoot, "fixtures/scoring/deprecation-without-migration");
 
     const defaultReport = await audit(targetPath);
@@ -550,7 +552,7 @@ describe("audit seam", () => {
     assert.deepEqual(finding(failing, "docs.prop-descriptions").measure, {
       kind: "ratio",
       value: 0.5,
-      detail: "1/2 exported components have documented public props; missing: Card",
+      detail: "1/2 own props are described across 2 exported components; missing: Card",
     });
     assert.equal(finding(failing, "docs.prop-descriptions").outcome, "fail");
     assert.deepEqual(finding(failing, "docs.prop-descriptions").evidence, ["Card: title"]);
@@ -1174,9 +1176,12 @@ describe("audit seam", () => {
   it("produces six real scored categories on the combined M1 fixture", async () => {
     const report = await audit(m1FixturePath("combined-six-pack"));
 
-    assert.equal(report.applicability.applicable, 19);
+    // The components declare no props, so the two prop checks are unmeasured rather than vacuous passes.
+    assert.equal(report.applicability.applicable, 17);
+    assert.equal(finding(report, "docs.prop-descriptions").naReason, "uncovered");
+    assert.equal(finding(report, "api.prop-type-soundness").naReason, "uncovered");
     assert.equal(report.applicability.total, 21);
-    assert.equal(report.applicability.confidence, "high");
+    assert.equal(report.applicability.confidence, "medium");
     assert.ok(report.composite > 0);
     assert.equal(finding(report, "deprecation.marked").outcome, "pass");
     assert.equal(finding(report, "deprecation.marked").measure.detail, "1/1 known-deprecated exports carry @deprecated; missing: none");

@@ -1,16 +1,18 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, extname, join, relative } from "node:path";
+import { lstatSync, readdirSync, readFileSync, realpathSync, statSync, type Stats } from "node:fs";
+import { basename, extname, isAbsolute, join, relative } from "node:path";
 import { EXAMPLE_CARRIER_KINDS } from "./example-carriers.ts";
 import { isManifestCarrier } from "./manifest-carriers.ts";
 import { isAgentMetadataFile, isLlmsTxtFile } from "./agent-metadata-paths.ts";
 
-export const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts"]);
+export const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"]);
 const EXAMPLE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".md", ".mdx"]);
 export const STYLE_EXTENSIONS = new Set([".css", ".scss", ".sass", ".less"]);
 const DATA_EXTENSIONS = new Set([".json"]);
-const TEXT_EXTENSIONS = new Set([".txt"]);
+// `.tokens` is one of the two file extensions the DTCG format module recommends.
+const TEXT_EXTENSIONS = new Set([".txt", ".tokens"]);
 const SPECIAL_TEXT_FILES = new Set([".cursorrules"]);
-const IGNORED_DIRECTORIES = new Set([
+/** Build output, caches, and tooling folders that discovery never reads. */
+export const IGNORED_DIRECTORIES = new Set([
   ".cache",
   ".claude",
   ".git",
@@ -178,7 +180,10 @@ function walk(root: string, baseRoot: string, excludeMatchers: RegExp[]): string
       return [];
     }
 
-    const stat = statSync(path);
+    const stat = statWithinRoot(path, baseRoot);
+    if (!stat) {
+      return [];
+    }
 
     if (stat.isDirectory()) {
       return walk(path, baseRoot, excludeMatchers);
@@ -186,6 +191,27 @@ function walk(root: string, baseRoot: string, excludeMatchers: RegExp[]): string
 
     return stat.isFile() ? [path] : [];
   });
+}
+
+/**
+ * Stats an entry without letting symlinks break or escape the audit. Dangling links are
+ * skipped, linked directories are skipped (their contents are either audited in place or
+ * form a cycle), and linked files are followed only while they stay inside the checkout —
+ * `CLAUDE.md -> AGENTS.md` is a common, legitimate layout.
+ */
+function statWithinRoot(path: string, baseRoot: string): Stats | null {
+  try {
+    const stat = lstatSync(path);
+    if (!stat.isSymbolicLink()) {
+      return stat;
+    }
+
+    const target = statSync(path);
+    const fromRoot = relative(realpathSync(baseRoot), realpathSync(path));
+    return target.isFile() && !fromRoot.startsWith("..") && !isAbsolute(fromRoot) ? target : null;
+  } catch {
+    return null;
+  }
 }
 
 function matchesExclude(relativePath: string, excludeMatchers: RegExp[]): boolean {

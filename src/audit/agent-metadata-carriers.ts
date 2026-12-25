@@ -1,7 +1,7 @@
 import { dirname, extname, join, normalize } from "node:path";
 import { getComponentImports, getPublicPackage, getRenderedComponentNames, COMPONENT_NAME } from "./component-inventory.ts";
 import { isRecord, walkJson, type TextFile } from "./file-system.ts";
-import { AGENT_CONTEXT_FILE_PATTERN, AGENT_INSTRUCTION_FILE_PATTERN, LLMS_TXT_FILE_PATTERN } from "./agent-metadata-paths.ts";
+import { isAgentContextFile, isAgentMetadataFile, LLMS_TXT_FILE_PATTERN } from "./agent-metadata-paths.ts";
 
 const COMMON_NON_COMPONENT_WORDS = new Set([
   "AGENTS",
@@ -18,12 +18,24 @@ const COMMON_NON_COMPONENT_WORDS = new Set([
   "MCP",
   "MDX",
   "React",
+  "TanStack",
   "TypeScript",
   "URL",
   "URLs",
 ]);
-const COMPONENTISH_SUFFIX_PATTERN =
-  /(?:Accordion|Alert|Avatar|Badge|Banner|Box|Button|Calendar|Card|Checkbox|Combobox|Dialog|Field|Form|Grid|Heading|Icon|Input|Link|Menu|Modal|Popover|Radio|Select|Slider|Stack|Switch|Table|Tabs|Text|Toast|Tooltip)$/;
+/** Fence languages that can show component code; `""` is an unlabelled fence. */
+const COMPONENT_CODE_LANGUAGES = new Set(["", "tsx", "jsx", "ts", "js", "typescript", "javascript", "html", "vue", "svelte", "mdx"]);
+
+/** Platform and React names that read like components but never belong to a design system. */
+const PLATFORM_NAMES = new Set([
+  ...["Array", "Boolean", "Date", "Element", "Error", "Event", "Function", "Infinity", "Intl", "Map", "Math", "Node", "Number"],
+  ...["Object", "Promise", "Proxy", "Record", "RegExp", "Set", "String", "Symbol", "TypeError", "WeakMap", "WeakSet"],
+  ...["Component", "Fragment", "Profiler", "PropsWithChildren", "ReactElement", "ReactNode", "StrictMode", "Suspense"],
+  ...["Omit", "Partial", "Pick", "Readonly", "Required"],
+]);
+
+/** Stand-ins a guide uses for the reader's own code (`MyCard`, `ComponentName`). */
+const PLACEHOLDER_NAME = /^(?:(?:My|Your|Custom|Example)[A-Z]\w*|ComponentName\w*|Foo|Bar|Baz|NewComponent)$/;
 
 export type MetadataCodeExample = {
   file: TextFile;
@@ -32,11 +44,11 @@ export type MetadataCodeExample = {
 };
 
 export function getAgentContextFiles(files: TextFile[]): TextFile[] {
-  return files.filter((file) => AGENT_CONTEXT_FILE_PATTERN.test(file.relativePath)).sort(byRelativePath);
+  return files.filter((file) => isAgentContextFile(file.relativePath)).sort(byRelativePath);
 }
 
 export function getInstructionMetadataFiles(files: TextFile[]): TextFile[] {
-  return files.filter((file) => AGENT_INSTRUCTION_FILE_PATTERN.test(file.relativePath)).sort(byRelativePath);
+  return files.filter((file) => isAgentMetadataFile(file.relativePath)).sort(byRelativePath);
 }
 
 export function getLlmsTxtFiles(files: TextFile[]): TextFile[] {
@@ -47,32 +59,40 @@ export function getMetadataCodeExamples(files: TextFile[]): MetadataCodeExample[
   return getInstructionMetadataFiles(files).flatMap((file) => extractCodeFences(file));
 }
 
-export function getReferencedComponentNames(content: string): Set<string> {
-  const names = new Set<string>();
+export type ComponentReferences = {
+  /** Every component-shaped name the file mentions, in code or prose. */
+  mentioned: Set<string>;
+  /** The subset mentioned outside code fences, where sample apps define components of their own. */
+  mentionedInProse: Set<string>;
+  /** Names presented as system components: system imports, code spans, and `<Component>` tags outside examples. */
+  claimed: Set<string>;
+};
 
-  for (const name of getRenderedComponentNames(content)) {
-    names.add(name);
-  }
+export function getComponentReferences(content: string, packageNames: string[]): ComponentReferences {
+  const prose = content.replace(/```[\s\S]*?```/g, "");
+  const mentioned = new Set(content.match(/\b[A-Z][A-Za-z0-9]*\b/g) ?? []);
+  const mentionedInProse = new Set(prose.match(/\b[A-Z][A-Za-z0-9]*\b/g) ?? []);
+  const claimed = new Set<string>();
 
   for (const componentImport of getComponentImports(content)) {
-    names.add(componentImport.importedName);
-  }
-
-  for (const match of content.matchAll(/`([A-Z][A-Za-z0-9]*)`/g)) {
-    const name = match[1];
-    if (COMPONENT_NAME.test(name)) {
-      names.add(name);
+    if (isPackageImport(componentImport.source, packageNames)) {
+      claimed.add(componentImport.importedName);
     }
   }
 
-  for (const match of content.matchAll(/\b([A-Z][A-Za-z0-9]*)\b/g)) {
-    const name = match[1];
-    if (isLikelyComponentReference(name)) {
-      names.add(name);
+  for (const match of prose.matchAll(/`<?([A-Z][A-Za-z0-9]*)(?:\s*\/?>)?`/g)) {
+    // Acronyms and constants (`URL`, `TODO`) are code spans too, but never components.
+    if (COMPONENT_NAME.test(match[1]) && /[a-z]/.test(match[1]) && !isNonComponentName(match[1])) {
+      claimed.add(match[1]);
     }
   }
 
-  return names;
+  return { mentioned, mentionedInProse, claimed };
+}
+
+/** Names that look like components but belong to the platform, the toolchain, or the reader's own app. */
+export function isNonComponentName(name: string): boolean {
+  return COMMON_NON_COMPONENT_WORDS.has(name) || PLATFORM_NAMES.has(name) || PLACEHOLDER_NAME.test(name);
 }
 
 export function getPackageImportNames(files: TextFile[]): string[] {
@@ -137,9 +157,20 @@ export function declaresSystemComponent(code: string, components: Set<string>): 
   return false;
 }
 
+/** App wiring that renders something it imports is composing, not rebuilding, whatever markup surrounds it. */
+export function rendersImportedComponent(code: string): boolean {
+  const rendered = getRenderedComponentNames(code);
+  return getComponentImports(code).some((componentImport) => rendered.has(componentImport.localName));
+}
+
 export function isRebuildStyleExample(code: string, components: Set<string>): boolean {
   if (declaresSystemComponent(code, components)) {
     return true;
+  }
+
+  // A template for authoring a new component (`export const ComponentName = …`) rebuilds nothing.
+  if (/\b(?:function|class|const|let|var)\s+ComponentName\b/.test(code)) {
+    return false;
   }
 
   return (
@@ -193,20 +224,19 @@ export function detectMcpCarriers(files: TextFile[]): string[] {
   return Array.from(detections).sort();
 }
 
-function isLikelyComponentReference(name: string): boolean {
-  return !COMMON_NON_COMPONENT_WORDS.has(name) && COMPONENTISH_SUFFIX_PATTERN.test(name);
-}
-
 function extractCodeFences(file: TextFile): MetadataCodeExample[] {
   const examples: MetadataCodeExample[] = [];
   let index = 1;
 
-  for (const match of file.content.matchAll(/```[^\n`]*\n([\s\S]*?)```/g)) {
-    examples.push({
-      file,
-      index,
-      content: match[1],
-    });
+  for (const match of file.content.matchAll(/```([^\n`]*)\n([\s\S]*?)```/g)) {
+    const language = match[1].trim().split(/[\s{:]/)[0].toLowerCase();
+    if (COMPONENT_CODE_LANGUAGES.has(language)) {
+      examples.push({
+        file,
+        index,
+        content: match[2],
+      });
+    }
     index += 1;
   }
 

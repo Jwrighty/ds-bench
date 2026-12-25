@@ -1,5 +1,4 @@
-import { hasImportableUsage } from "../component-inventory.ts";
-import { EXAMPLE_CARRIER_LABELS, isExampleCarrier } from "../example-carriers.ts";
+import { EXAMPLE_CARRIER_LABELS } from "../example-carriers.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
 import { formatNames, roundRatio } from "./support.ts";
 
@@ -14,16 +13,8 @@ export const docsUsageExamplesCheck: AuditCheck = {
   naBehavior: "Never N/A; usage examples are a universal design-system signal, so absence fails.",
   receipt: "Agents recreate components they can't see used (Atlassian DESIGN.md experiment).",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
     const inventory = { components: context.components };
-    const exampleFiles = files.filter((file) => isExampleCarrier(file.relativePath));
-    const covered = new Set<string>();
-
-    for (const component of inventory.components) {
-      if (exampleFiles.some((file) => hasImportableUsage(file.content, component))) {
-        covered.add(component);
-      }
-    }
+    const covered = new Set(inventory.components.filter((component) => context.evidence.demonstrated.has(component)));
 
     const missing = inventory.components.filter((component) => !covered.has(component));
     const total = inventory.components.length;

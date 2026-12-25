@@ -1,6 +1,6 @@
-import { basename, extname } from "node:path";
+import { basename, dirname, extname } from "node:path";
 import { COMPONENT_NAME } from "./component-inventory.ts";
-import { isManifestCarrier, MANIFEST_NAME_FIELDS } from "./manifest-carriers.ts";
+import { isManifestCarrier, isMetadataModule, MANIFEST_NAME_FIELDS } from "./manifest-carriers.ts";
 import { escapeRegExp, isRecord, walkJson, type TextFile } from "./file-system.ts";
 
 export type GuidanceSection = {
@@ -13,8 +13,17 @@ export type GuidanceSection = {
 };
 
 const GUIDANCE_EXTENSIONS = new Set([".md", ".mdx", ".json"]);
-const COMPOUND_SUFFIXES = [".meta", ".stories", ".test", ".spec"] as const;
-const STRUCTURED_GUIDANCE_FIELDS = new Set(["useInstead", "alternatives", "relatedComponents", "whenToUse"]);
+const COMPOUND_SUFFIXES = [".meta", ".docs", ".doc", ".stories", ".test", ".spec"] as const;
+const STRUCTURED_GUIDANCE_FIELDS = new Set([
+  "useInstead",
+  "alternatives",
+  "relatedComponents",
+  "whenToUse",
+  "whenNotToUse",
+  "useWhen",
+  "avoidWhen",
+  "usageGuidance",
+]);
 const STRUCTURED_REFERENCE_FIELDS = new Set(["useInstead", "alternatives", "relatedComponents"]);
 const EXACT_COMPONENT_REFERENCE = /^[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)?$/;
 const LIST_SEPARATOR = /\s*(?:,|\/|\bor\b|\band\b|\bwith\b)\s*/i;
@@ -141,7 +150,16 @@ function subjectFromPath(relativePath: string, components: string[]): string | n
     }
   }
 
-  return components.find((component) => component === filename) ?? null;
+  const exact = components.find((component) => component === filename);
+  if (exact) {
+    return exact;
+  }
+
+  // Docs trees name pages after the component in kebab-case, as a page (`date-picker.mdx`) or as a
+  // directory holding an index (`date-picker/index.en-US.md`).
+  const pageName = /^(?:index|readme)(?:\.|$)/i.test(filename) ? basename(dirname(relativePath)) : filename;
+  const normalized = pageName.replace(/-/g, "").toLowerCase();
+  return components.find((component) => component.toLowerCase() === normalized) ?? null;
 }
 
 function subjectFromText(text: string, components: string[]): string | null {
@@ -149,19 +167,19 @@ function subjectFromText(text: string, components: string[]): string | null {
 }
 
 function splitStructuredSections(file: TextFile, components: string[]): GuidanceSection[] {
-  if (isManifestCarrier(file.relativePath)) {
-    return splitManifestSections(file, components);
-  }
-
   if (isMetaCarrier(file.relativePath)) {
     return splitMetaSections(file, components);
+  }
+
+  if (isManifestCarrier(file.relativePath)) {
+    return splitManifestSections(file, components);
   }
 
   return [];
 }
 
 function isMetaCarrier(relativePath: string): boolean {
-  return /\.meta\.[cm]?[jt]sx?$/.test(relativePath);
+  return isMetadataModule(relativePath) || /\.meta\.[jt]sx$/.test(relativePath);
 }
 
 function splitManifestSections(file: TextFile, components: string[]): GuidanceSection[] {

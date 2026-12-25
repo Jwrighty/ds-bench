@@ -4,6 +4,8 @@
 # Node
 node_modules/
 dist/
+# Fixtures stand in for built packages, so their output is part of the test
+!fixtures/**/dist/
 
 # Claude Code — personal/local config
 .claude/settings.local.json

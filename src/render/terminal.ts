@@ -111,12 +111,36 @@ function renderHeader(report: AuditReport, style: Style): string[] {
     `Score: ${style.score(`${formatScore(report.composite)} / 100`, report)} - ${verdictFor(report)}`,
     `Applicable Checks: ${formatApplicability(report.applicability)}`,
     `Target: ${report.target.path}`,
+    `Inventory: ${report.target.componentCount} exported components${report.target.package ? ` from ${report.target.package}` : ""}`,
     ...wrapText(
       `Carriers: ${report.target.detectedCarriers.length === 0 ? "none" : report.target.detectedCarriers.join(", ")}`,
       "",
       "  ",
     ),
+    ...renderScopeNotes(report),
   ];
+}
+
+/** What the reader must know before trusting the score: an empty inventory, or a narrowed scope. */
+function renderScopeNotes(report: AuditReport): string[] {
+  const notes: string[] = [];
+  if (report.target.componentCount === 0) {
+    notes.push(
+      "Warning: no exported components were found, so this score says nothing about the system. Point the audit at the component package or the repository root; registry-distributed and non-JavaScript systems are not supported yet.",
+    );
+  }
+  if (report.target.componentCount > 0 && report.target.package === null) {
+    notes.push(
+      "Warning: no package entry point was found, so every PascalCase export in the tree was treated as a public component. Point the audit at the published package.",
+    );
+  }
+  if (report.target.isSubdirectory) {
+    notes.push(
+      "Note: this target is part of a larger repository. Agent files, docs, and examples outside it were not read; audit the repository root to include them.",
+    );
+  }
+
+  return notes.flatMap((note) => wrapText(note, "", "  "));
 }
 
 function formatApplicability(applicability: AuditReport["applicability"]): string {
@@ -341,6 +365,10 @@ function severityRank(severity: AuditFinding["severity"]): number {
 }
 
 function verdictFor(report: AuditReport): string {
+  if (report.target.componentCount === 0) {
+    return "Not assessable";
+  }
+
   const hasFailures = report.findings.some((finding) => finding.outcome === "fail");
 
   if (report.composite >= 90) {

@@ -33,7 +33,15 @@ To audit the current repository:
 npx ds-bench audit .
 ```
 
-Most audits finish in a few seconds. Nothing needs to be installed globally and no credentials are required.
+Audits finish in seconds, including on large monorepos. Nothing needs to be installed globally and no credentials are required.
+
+In a monorepo, audit the repository root rather than one package folder. Documentation, examples, and agent files often live outside the package, and the audit only sees what is under the path you give it. The report names the package it chose; use `--package` if you meant another one:
+
+```sh
+npx ds-bench audit . --package @acme/react
+```
+
+DS Bench reads React libraries that export components from a package entry point. Copy-in registries (shadcn/ui style) and non-React libraries are not supported yet. If the audit finds no exported components, it says so instead of giving a verdict.
 
 ## What the report tells you
 
@@ -124,11 +132,13 @@ DS Bench turns those learnings into versioned, repeatable checks. Each check nam
 
 ## How the rubric was built
 
-The current rubric, **ARS v0.3**, contains 22 scored checks. Category scores are weighted by finding severity, then combined using the category weights above. Checks that genuinely do not apply are handled separately rather than automatically counted as failures.
+The current rubric, **ARS v0.4**, contains 22 scored checks. Category scores are weighted by finding severity, then combined using the category weights above. Checks that genuinely do not apply are handled separately rather than automatically counted as failures.
 
-**Documentation coverage requires real evidence (ARS v0.3).** An export counts as documented only when the audit directly detects meaningful JSDoc/TSDoc on it, a Markdown heading dedicated to it, a documentation-oriented API-table entry, an example that imports and references it, or a manifest record that names it and supplies an explicit descriptive field. Simply naming an export in prose — an audit log, task brief, changelog, or ADR — is treated as an incidental mention and does not earn coverage; rejected incidental carriers remain cited for inspection. The audit stays deterministic and local: it detects these mechanical signals and leaves deeper semantic interpretation to the human or AI reading the report. This changed the meaning of a scored check, so it ships as ARS v0.3; v0.2 reports remain valid historical artifacts and should not be compared composite-to-composite with v0.3.
+**A check that measured nothing does not pass (ARS v0.4).** If no props can be resolved, or an agent file contains no component code, the check reports N/A and counts as a coverage gap. Earlier versions passed some of these cases. The change also corrected how components, deprecations, tokens, and manifests are detected, so v0.3 and v0.4 composites should not be compared. See [ADR 0005](docs/adr/0005-unmeasured-is-not-a-pass.md).
 
-The weights and checks were calibrated against four different design-system checkouts: Cedar UI, MUI, Chakra UI, and Shopify Polaris. The public-system findings are presented as ecosystem patterns, not judgments about the teams that maintain them.
+**Documentation coverage requires real evidence (since ARS v0.3).** An export counts as documented only when the audit directly detects meaningful JSDoc/TSDoc on it, a Markdown heading dedicated to it, a documentation-oriented API-table entry, an example that imports and references it, or a manifest record that names it and supplies an explicit descriptive field. Simply naming an export in prose — an audit log, task brief, changelog, or ADR — is treated as an incidental mention and does not earn coverage; rejected incidental carriers remain cited for inspection. The audit stays deterministic and local: it detects these mechanical signals and leaves deeper semantic interpretation to the human or AI reading the report. This changed the meaning of a scored check, so it ships as ARS v0.3; v0.2 reports remain valid historical artifacts and should not be compared composite-to-composite with later versions.
+
+The weights and checks were calibrated against four different design-system checkouts: Cedar UI, MUI, Chakra UI, and Shopify Polaris (whose React repository has since been archived). ARS v0.4 was checked against 13 systems. The public-system findings are presented as ecosystem patterns, not judgments about the teams that maintain them.
 
 - [See the research and methodology behind the rubric](docs/research/README.md) for what makes a design system usable by agents and how the evidence became checks.
 - [Read the full check catalogue](docs/audit-checks.md) for every measure, fix, and receipt.
@@ -179,6 +189,7 @@ Pass a JSON config with `--config`:
 
 ```json
 {
+  "package": "@acme/react",
   "exclude": ["storybook-static/**"],
   "weights": {
     "docs": 25,
@@ -191,7 +202,7 @@ Pass a JSON config with `--config`:
 }
 ```
 
-`exclude` entries are glob patterns applied during file discovery. You can override category weights for private analysis; published DS Bench reports use the versioned defaults so their scores remain comparable.
+`package` does the same as `--package`. `exclude` entries are glob patterns applied during file discovery. You can override category weights for private analysis; published DS Bench reports use the versioned defaults so their scores remain comparable.
 
 ## Design and project docs
 

@@ -42,6 +42,12 @@ export type AuditReport = {
     name: string;
     path: string;
     detectedCarriers: string[];
+    /** Public package whose exports were audited, or null when none was found. */
+    package: string | null;
+    /** Exported components found. Zero means the composite says nothing about the system. */
+    componentCount: number;
+    /** True when the target sits inside a larger repository, so repository-level files were not read. */
+    isSubdirectory: boolean;
   };
   weights: {
     source: "default" | "custom";
@@ -64,6 +70,8 @@ export type AuditReport = {
 };
 
 export type AuditConfig = {
+  /** Name of the package to audit when a repository publishes several. */
+  package?: string;
   exclude?: string[];
   weights?: Partial<Record<CategoryId, number>>;
 };

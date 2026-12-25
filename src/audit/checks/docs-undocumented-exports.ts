@@ -1,6 +1,4 @@
-import { findDocOrExampleCarrier, findIncidentalDocOrExampleCarrier } from "../documentation-evidence.ts";
-import type { TextFile } from "../file-system.ts";
-import { isManifestCarrier, manifestDescribesExport, manifestNamesExport } from "../manifest-carriers.ts";
+import { getCoveredNames, getDescribedNames, type Manifest } from "../manifest-carriers.ts";
 import type { AuditCheck, AuditContext, CheckResult } from "../types.ts";
 import { formatCarrierCitations, formatNames, hasCommentDescription } from "./support.ts";
 
@@ -15,13 +13,25 @@ export const docsUndocumentedExportsCheck: AuditCheck = {
   naBehavior: "Never N/A; undocumented exports are a scored docs gap.",
   receipt: "Undocumented public exports are trap surface for agents choosing from the design system.",
   run(context: AuditContext): CheckResult {
-    const files = context.files;
     const symbols = context.exportedSymbols;
-    const manifestFiles = files.filter((file) => isManifestCarrier(file.relativePath));
-    const resolutions = symbols.map((symbol) => ({
-      symbol,
-      ...resolveDocsPresence(symbol.name, symbol.leadingComment, files, manifestFiles),
-    }));
+    const names = new Set(symbols.map((symbol) => symbol.name));
+    const describedIn = firstManifestByName(context, (manifest) => getDescribedNames(manifest, names));
+    const listedIn = firstManifestByName(context, (manifest) => getCoveredNames(manifest, names));
+    const resolutions = symbols.map((symbol) => {
+      // Documentation evidence is one of: meaningful JSDoc/TSDoc on the export, an importable
+      // usage example or dedicated Markdown section/API-table entry, or a described manifest
+      // record. `carrierFile` stays null when the export's own JSDoc is the evidence.
+      const documentedByComment = hasCommentDescription(symbol.leadingComment);
+      const carrierFile = documentedByComment
+        ? null
+        : (context.evidence.documentedIn.get(symbol.name) ?? describedIn.get(symbol.name) ?? null);
+      return {
+        symbol,
+        documented: documentedByComment || carrierFile !== null,
+        carrierFile,
+        incidentalFile: context.evidence.mentionedIn.get(symbol.name) ?? listedIn.get(symbol.name) ?? null,
+      };
+    });
     const undocumented = resolutions.filter((resolution) => !resolution.documented).map((resolution) => resolution.symbol);
     const citations = resolutions
       .filter((resolution) => resolution.carrierFile !== null)
@@ -54,33 +64,14 @@ export const docsUndocumentedExportsCheck: AuditCheck = {
   },
 };
 
-// Documentation evidence is one of: meaningful JSDoc/TSDoc on the export, an
-// importable usage example or dedicated Markdown section/API-table entry, or a
-// described manifest record. `carrierFile` is set only when a file satisfied the
-// match (not the symbol's own JSDoc), so the caller can cite which file did.
-function resolveDocsPresence(
-  name: string,
-  leadingComment: string,
-  files: TextFile[],
-  manifestFiles: TextFile[],
-): { documented: boolean; carrierFile: string | null; incidentalFile: string | null } {
-  if (hasCommentDescription(leadingComment)) {
-    return { documented: true, carrierFile: null, incidentalFile: null };
+function firstManifestByName(context: AuditContext, namesIn: (manifest: Manifest) => Set<string>): Map<string, string> {
+  const paths = new Map<string, string>();
+  for (const manifest of context.manifests) {
+    for (const name of namesIn(manifest)) {
+      if (!paths.has(name)) {
+        paths.set(name, manifest.relativePath);
+      }
+    }
   }
-
-  const docCarrier = findDocOrExampleCarrier(name, files);
-  if (docCarrier) {
-    return { documented: true, carrierFile: docCarrier, incidentalFile: null };
-  }
-
-  const manifestCarrier = manifestFiles.find((file) => manifestDescribesExport(file.content, name));
-  if (manifestCarrier) {
-    return { documented: true, carrierFile: manifestCarrier.relativePath, incidentalFile: null };
-  }
-
-  const incidentalFile =
-    findIncidentalDocOrExampleCarrier(name, files) ??
-    manifestFiles.find((file) => manifestNamesExport(file.content, name))?.relativePath ??
-    null;
-  return { documented: false, carrierFile: null, incidentalFile };
+  return paths;
 }

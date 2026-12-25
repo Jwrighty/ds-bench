@@ -30,6 +30,14 @@ export function loadAuditConfig(configPath: string): AuditConfig {
     }
   }
 
+  if (parsed.package !== undefined) {
+    if (typeof parsed.package !== "string" || parsed.package.length === 0) {
+      throw new Error("Audit config package must be a package name.");
+    }
+
+    config.package = parsed.package;
+  }
+
   if (parsed.exclude !== undefined) {
     if (!Array.isArray(parsed.exclude) || !parsed.exclude.every((value) => typeof value === "string")) {
       throw new Error("Audit config exclude must be an array of glob strings.");

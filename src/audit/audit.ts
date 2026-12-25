@@ -2,6 +2,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, readFileSync } from "node:fs";
 import { CHECK_REGISTRY } from "./checks/registry.ts";
+import { selectPublicPackage } from "./component-inventory.ts";
 import { createAuditContext } from "./audit-context.ts";
 import { detectCarriers, getPackageName, isRecord, listTextFiles } from "./file-system.ts";
 import { getCheckRegistryMetadata, RUBRIC_VERSION } from "./rubric.ts";
@@ -11,6 +12,9 @@ import type { AuditConfig, AuditFinding, AuditReport } from "./types.ts";
 export async function audit(targetPath: string, config: AuditConfig = {}): Promise<AuditReport> {
   const resolvedTarget = resolve(targetPath);
   const files = listTextFiles(resolvedTarget, { exclude: config.exclude });
+  if (config.package) {
+    selectPublicPackage(files, config.package);
+  }
   const context = createAuditContext(files, resolvedTarget);
   const findingsForScoring: FindingScoreInput[] = [];
 
@@ -45,6 +49,9 @@ export async function audit(targetPath: string, config: AuditConfig = {}): Promi
       name: getPackageName(resolvedTarget),
       path: toPortableTargetPath(resolvedTarget),
       detectedCarriers: detectCarriers(resolvedTarget, files),
+      package: context.publicPackage?.name ?? null,
+      componentCount: context.components.length,
+      isSubdirectory: findRepositoryRoot(resolvedTarget) !== null && findRepositoryRoot(resolvedTarget) !== resolvedTarget,
     },
     ...scoreFindings(CHECK_REGISTRY, findingsForScoring, config),
     findings,
@@ -56,16 +63,21 @@ export async function audit(targetPath: string, config: AuditConfig = {}): Promi
  * (or just the directory name outside a git checkout), never an absolute machine path.
  */
 function toPortableTargetPath(resolvedTarget: string): string {
-  let currentPath = resolvedTarget;
+  const repositoryRoot = findRepositoryRoot(resolvedTarget);
+  return repositoryRoot === null || repositoryRoot === resolvedTarget
+    ? basename(resolvedTarget)
+    : join(basename(repositoryRoot), relative(repositoryRoot, resolvedTarget));
+}
+
+function findRepositoryRoot(startPath: string): string | null {
+  let currentPath = startPath;
   while (currentPath !== dirname(currentPath)) {
     if (existsSync(join(currentPath, ".git"))) {
-      return currentPath === resolvedTarget
-        ? basename(currentPath)
-        : join(basename(currentPath), relative(currentPath, resolvedTarget));
+      return currentPath;
     }
     currentPath = dirname(currentPath);
   }
-  return basename(resolvedTarget);
+  return null;
 }
 
 const SEVERITY_RANK: Record<AuditFinding["severity"], number> = {

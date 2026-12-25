@@ -1,16 +1,23 @@
 {
-  "rubricVersion": "ARS v0.3",
-  "toolVersion": "0.1.0",
+  "rubricVersion": "ARS v0.4",
+  "toolVersion": "0.2.0",
   "scoredCheckCount": 22,
   "registryFingerprint": "176a3461",
   "target": {
-    "name": "@mui/material",
-    "path": "mui/packages/mui-material",
+    "name": "mui",
+    "path": "mui",
     "detectedCarriers": [
+      "CSS files",
       "TypeScript exports",
-      "package.json exports/types",
+      "agent metadata files",
+      "docs-site demos",
+      "examples dir",
+      "manifests",
       "token files/CSS custom properties"
-    ]
+    ],
+    "package": "@mui/material",
+    "componentCount": 148,
+    "isSubdirectory": false
   },
   "weights": {
     "source": "default",
@@ -23,31 +30,31 @@
       "agent": 10
     }
   },
-  "composite": 45.9,
+  "composite": 69.8,
   "applicability": {
-    "applicable": 17,
+    "applicable": 20,
     "total": 22,
-    "confidence": "medium"
+    "confidence": "high"
   },
   "categories": [
     {
       "id": "docs",
-      "score": 25,
-      "applicable": 3,
+      "score": 80.2,
+      "applicable": 4,
       "total": 4,
       "weightRedistributed": false
     },
     {
       "id": "api",
-      "score": 89.2,
+      "score": 93.4,
       "applicable": 4,
       "total": 4,
       "weightRedistributed": false
     },
     {
       "id": "guidance",
-      "score": 4.4,
-      "applicable": 2,
+      "score": 26.2,
+      "applicable": 3,
       "total": 3,
       "weightRedistributed": false
     },
@@ -67,8 +74,8 @@
     },
     {
       "id": "agent",
-      "score": 0,
-      "applicable": 4,
+      "score": 60,
+      "applicable": 5,
       "total": 5,
       "weightRedistributed": false
     }
@@ -81,30 +88,30 @@
       "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "0/148 exported components have importable usage examples; missing: Accordion, AccordionActions, AccordionDetails, AccordionSummary, Alert, AlertTitle, AppBar, Autocomplete, Avatar, AvatarGroup, Backdrop, Badge, BottomNavigation, BottomNavigationAction, Box, Breadcrumbs, Button, ButtonBase, ButtonGroup, ButtonGroupButtonContext, ButtonGroupContext, Card, CardActionArea, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress, ClickAwayListener, Collapse, Container, CssBaseline, CssVarsProvider, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, Drawer, Fab, Fade, FilledInput, FormControl, FormControlLabel, FormGroup, FormHelperText, FormLabel, FormLabelRoot, GlobalStyles, Grid, Grow, Icon, IconButton, ImageList, ImageListItem, ImageListItemBar, InitColorSchemeScript, Input, InputAdornment, InputBase, InputLabel, LinearProgress, Link, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, Menu, MenuItem, MenuList, MobileStepper, Modal, ModalManager, NativeSelect, NoSsr, OutlinedInput, Pagination, PaginationItem, Paper, Popover, PopoverPaper, PopoverRoot, Popper, Portal, Radio, RadioGroup, Rating, ScopedCssBaseline, Select, SelectFocusSourceProvider, Skeleton, Slide, Slider, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderThumb, SliderTrack, SliderValueLabel, Snackbar, SnackbarContent, SpeedDial, SpeedDialAction, SpeedDialIcon, Stack, Step, StepButton, StepConnector, StepContent, StepContext, StepIcon, StepLabel, Stepper, StepperContext, StyledEngineProvider, SvgIcon, SwipeableDrawer, Switch, Tab, TabScrollButton, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TablePaginationActions, TableRow, TableSortLabel, Tabs, TextField, TextareaAutosize, ThemeProvider, ToggleButton, ToggleButtonGroup, Toolbar, Tooltip, Typography, Zoom"
+        "value": 0.845,
+        "detail": "125/148 exported components have importable usage examples; missing: ButtonGroupButtonContext, ButtonGroupContext, CssVarsProvider, FormLabelRoot, ListItemSecondaryAction, ModalManager, PopoverPaper, PopoverRoot, ScopedCssBaseline, SelectFocusSourceProvider, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderTrack, SliderValueLabel, StepConnector, StepContext, StepIcon, StepperContext, StyledEngineProvider, TabScrollButton, TablePaginationActions"
       },
       "evidence": [
-        "Accordion",
-        "AccordionActions",
-        "AccordionDetails",
-        "AccordionSummary",
-        "Alert",
-        "AlertTitle",
-        "AppBar",
-        "Autocomplete",
-        "Avatar",
-        "AvatarGroup",
-        "Backdrop",
-        "Badge",
-        "BottomNavigation",
-        "BottomNavigationAction",
-        "Box",
-        "Breadcrumbs",
-        "Button",
-        "ButtonBase",
-        "ButtonGroup",
-        "ButtonGroupButtonContext"
+        "ButtonGroupButtonContext",
+        "ButtonGroupContext",
+        "CssVarsProvider",
+        "FormLabelRoot",
+        "ListItemSecondaryAction",
+        "ModalManager",
+        "PopoverPaper",
+        "PopoverRoot",
+        "ScopedCssBaseline",
+        "SelectFocusSourceProvider",
+        "SliderMark",
+        "SliderMarkLabel",
+        "SliderRail",
+        "SliderRoot",
+        "SliderTrack",
+        "SliderValueLabel",
+        "StepConnector",
+        "StepContext",
+        "StepIcon",
+        "StepperContext"
       ],
       "fix": "Add one canonical story/example per component.",
       "receipt": "Agents recreate components they can't see used (Atlassian DESIGN.md experiment)."
@@ -113,12 +120,11 @@
       "checkId": "docs.example-imports-real",
       "category": "docs",
       "severity": "critical",
-      "outcome": "na",
-      "naReason": "uncovered",
+      "outcome": "pass",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "No examples exist; docs.usage-examples carries the absence."
+        "value": 1,
+        "detail": "3134/3134 example component imports resolve against exported components; unresolved: none"
       },
       "evidence": [],
       "fix": "Correct or delete examples with dead imports.",
@@ -161,16 +167,15 @@
       "checkId": "agent.instruction-manual",
       "category": "agent",
       "severity": "critical",
-      "outcome": "na",
-      "naReason": "uncovered",
+      "outcome": "pass",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "0 agent metadata files found; instruction-manual orientation is not applicable."
+        "value": 1,
+        "detail": "1/1 metadata code examples import system components; rebuild examples: none"
       },
       "evidence": [],
       "fix": "Rewrite metadata examples to import the design-system components instead of re-implementing them.",
-      "receipt": "Re-implementation specs cause agents to recreate components instead of using the system."
+      "receipt": "Agents still rebuild components the system already ships; examples that rebuild them teach the habit."
     },
     {
       "checkId": "docs.prop-descriptions",
@@ -179,14 +184,33 @@
       "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0.993,
-        "detail": "147/148 exported components have documented public props; missing: ClickAwayListener"
+        "value": 0.843,
+        "detail": "430/510 own props are described across 129 exported components (19 more had no own props the audit could resolve and were not scored); missing: Accordion, AccordionSummary, AppBar, Avatar, AvatarGroup, Backdrop, Badge, BottomNavigation, BottomNavigationAction, Box, Breadcrumbs, Button, ButtonBase, ButtonGroup, Card, CardActionArea, CardContent, CardMedia, Chip, Container, DialogContentText, DialogTitle, Divider, Fab, FilledInput, FormControl, FormHelperText, FormLabel, Icon, IconButton, ImageList, ImageListItem, Input, InputAdornment, InputBase, InputLabel, Link, List, ListItem, ListItemButton, ListItemSecondaryAction, ListSubheader, MenuItem, MenuList, Modal, PaginationItem, Paper, Popover, Rating, ScopedCssBaseline, Skeleton, Slider, SliderValueLabel, Stack, Step, StepButton, Stepper, StyledEngineProvider, SvgIcon, Tab, Table, TableBody, TableContainer, TableFooter, TableHead, TablePagination, TableRow, TableSortLabel, Tabs, ThemeProvider, ToggleButton, Toolbar, Typography"
       },
       "evidence": [
-        "ClickAwayListener: event"
+        "Accordion: component",
+        "AccordionSummary: component",
+        "AppBar: component",
+        "Avatar: component",
+        "AvatarGroup: component",
+        "Backdrop: component",
+        "Badge: component",
+        "BottomNavigation: component",
+        "BottomNavigationAction: component",
+        "Box: component",
+        "Breadcrumbs: component",
+        "Button: component",
+        "ButtonBase: component",
+        "ButtonGroup: component",
+        "Card: component",
+        "CardActionArea: component",
+        "CardContent: component",
+        "CardMedia: component",
+        "Chip: component",
+        "Container: component"
       ],
       "fix": "Add TSDoc descriptions to public props, starting with the most-used components.",
-      "receipt": "Agents invent props when public prop contracts lack descriptions."
+      "receipt": "Without a description, an agent infers what a prop does from its name and type alone."
     },
     {
       "checkId": "docs.undocumented-exports",
@@ -195,30 +219,30 @@
       "outcome": "fail",
       "measure": {
         "kind": "count",
-        "value": 707,
-        "detail": "707 exported symbols have no documentation evidence: Accordion, AccordionActions, accordionActionsClasses, AccordionActionsClasses, AccordionActionsClassKey, accordionClasses, AccordionClasses, AccordionClassKey, AccordionDetails, accordionDetailsClasses, AccordionDetailsClasses, AccordionDetailsClassKey, AccordionSummary, accordionSummaryClasses, AccordionSummaryClasses, AccordionSummaryClassKey, adaptV4Theme, Alert, alertClasses, AlertClasses, AlertClassKey, AlertTitle, alertTitleClasses, AlertTitleClasses, AlertTitleClassKey, alpha, AppBar, appBarClasses, AppBarClasses, AppBarClassKey, areEqualValues, Autocomplete, autocompleteClasses, AutocompleteClasses, AutocompleteClassKey, Avatar, avatarClasses, AvatarClasses, AvatarClassKey, AvatarGroup, avatarGroupClasses, AvatarGroupClasses, AvatarGroupClassKey, Backdrop, backdropClasses, BackdropClasses, BackdropClassKey, Badge, badgeClasses, BadgeClasses, BadgeClassKey, BottomNavigation, BottomNavigationAction, bottomNavigationActionClasses, BottomNavigationActionClasses, BottomNavigationActionClassKey, bottomNavigationClasses, BottomNavigationClasses, BottomNavigationClassKey, Box, boxClasses, BoxClasses, BoxClassKey, Breadcrumbs, breadcrumbsClasses, BreadcrumbsClasses, BreadcrumbsClassKey, Button, ButtonBase, buttonBaseClasses, ButtonBaseClasses, ButtonBaseClassKey, buttonClasses, ButtonClasses, ButtonClassKey, ButtonGroup, ButtonGroupButtonContext, buttonGroupClasses, ButtonGroupClasses, ButtonGroupClassKey, ButtonGroupContext, capitalize, Card, CardActionArea, cardActionAreaClasses, CardActionAreaClasses, CardActionAreaClassKey, CardActions, cardActionsClasses, CardActionsClasses, CardActionsClassKey, cardClasses, CardClasses, CardClassKey, CardContent, cardContentClasses, CardContentClasses, CardContentClassKey, CardHeader, cardHeaderClasses, CardHeaderClasses, CardHeaderClassKey, CardMedia, cardMediaClasses, CardMediaClasses, CardMediaClassKey, Checkbox, checkboxClasses, CheckboxClasses, CheckboxClassKey, Chip, chipClasses, ChipClasses, ChipClassKey, CircularProgress, circularProgressClasses, CircularProgressClasses, CircularProgressClassKey, ClickAwayListenerProps, Collapse, collapseClasses, CollapseClasses, CollapseClassKey, colors, Container, containerClasses, ContainerClasses, ContainerClassKey, createChainedFunction, createColorScheme, createFilterOptions, createStyles, createSvgIcon, createTheme, createTransitions, css, CssBaseline, darken, darkScrollbar, debounce, decomposeColor, default, deprecatedPropType, Dialog, DialogActions, dialogActionsClasses, DialogActionsClasses, DialogActionsClassKey, dialogClasses, DialogClasses, DialogClassKey, DialogContent, dialogContentClasses, DialogContentClasses, DialogContentClassKey, DialogContentText, dialogContentTextClasses, DialogContentTextClasses, DialogContentTextClassKey, DialogTitle, dialogTitleClasses, DialogTitleClasses, DialogTitleClassKey, Divider, dividerClasses, DividerClasses, DividerClassKey, Drawer, drawerClasses, DrawerClasses, DrawerClassKey, duration, easing, emphasize, enhanceHighContrast, Experimental_CssVarsProvider, experimental_extendTheme, experimental_sx, extendTheme, Fab, fabClasses, FabClasses, FabClassKey, Fade, FilledInput, filledInputClasses, FilledInputClasses, FilledInputClassKey, FormControl, formControlClasses, FormControlClasses, FormControlClassKey, FormControlLabel, formControlLabelClasses, FormControlLabelClasses, FormControlLabelClassKey, FormGroup, formGroupClasses, FormGroupClasses, FormGroupClassKey, FormHelperText, formHelperTextClasses, FormHelperTextClasses, FormHelperTextClassKey, FormLabel, formLabelClasses, FormLabelClasses, FormLabelClassKey, FormLabelRoot, generateUtilityClass, generateUtilityClasses, getAccordionActionsUtilityClass, getAccordionDetailsUtilityClass, getAccordionSummaryUtilityClass, getAccordionUtilityClass, getActiveElement, getAlertTitleUtilityClass, getAlertUtilityClass, getAppBarUtilityClass, getAutocompleteUtilityClass, getAvatarGroupUtilityClass, getAvatarUtilityClass, getBackdropUtilityClass, getBadgeUtilityClass, getBottomNavigationActionUtilityClass, getBottomNavigationUtilityClass, getBreadcrumbsUtilityClass, getButtonBaseUtilityClass, getButtonGroupUtilityClass, getButtonUtilityClass, getCardActionAreaUtilityClass, getCardActionsUtilityClass, getCardContentUtilityClass, getCardHeaderUtilityClass, getCardMediaUtilityClass, getCardUtilityClass, getCheckboxUtilityClass, getChipUtilityClass, getCircularProgressUtilityClass, getCollapseUtilityClass, getContainerUtilityClass, getContrastRatio, getDialogActionsUtilityClass, getDialogContentTextUtilityClass, getDialogContentUtilityClass, getDialogTitleUtilityClass, getDialogUtilityClass, getDividerUtilityClass, getDrawerUtilityClass, getFabUtilityClass, getFilledInputUtilityClass, getFormControlLabelUtilityClasses, getFormControlUtilityClasses, getFormGroupUtilityClass, getFormHelperTextUtilityClasses, getFormLabelUtilityClasses, getGridUtilityClass, getIconButtonUtilityClass, getIconUtilityClass, getImageListItemBarUtilityClass, getImageListItemUtilityClass, getImageListUtilityClass, getInitColorSchemeScript, getInputAdornmentUtilityClass, getInputBaseUtilityClass, getInputLabelUtilityClasses, getInputUtilityClass, getLinearProgressUtilityClass, getLinkUtilityClass, getListItemAvatarUtilityClass, getListItemButtonUtilityClass, getListItemIconUtilityClass, getListItemSecondaryActionClassesUtilityClass, getListItemTextUtilityClass, getListItemUtilityClass, getListSubheaderUtilityClass, getListUtilityClass, getLuminance, getMenuItemUtilityClass, getMenuUtilityClass, getMobileStepperUtilityClass, getModalUtilityClass, getNativeSelectUtilityClasses, getOffsetLeft, getOffsetTop, getOpenInteractionType, getOutlinedInputUtilityClass, getOverlayAlpha, getPaginationItemUtilityClass, getPaginationUtilityClass, getPaperUtilityClass, getPopoverUtilityClass, getPopperUtilityClass, getRadioGroupUtilityClass, getRadioUtilityClass, getRatingUtilityClass, getScopedCssBaselineUtilityClass, getSelectUtilityClasses, getSkeletonUtilityClass, getSliderUtilityClass, getSnackbarContentUtilityClass, getSnackbarUtilityClass, getSpeedDialActionUtilityClass, getSpeedDialIconUtilityClass, getSpeedDialUtilityClass, getStepButtonUtilityClass, getStepConnectorUtilityClass, getStepContentUtilityClass, getStepIconUtilityClass, getStepLabelUtilityClass, getStepperUtilityClass, getStepUtilityClass, getSvgIconUtilityClass, getSwitchUtilityClass, getTableBodyUtilityClass, getTableCellUtilityClass, getTableContainerUtilityClass, getTableFooterUtilityClass, getTableHeadUtilityClass, getTablePaginationUtilityClass, getTableRowUtilityClass, getTableSortLabelUtilityClass, getTableUtilityClass, getTabScrollButtonUtilityClass, getTabsUtilityClass, getTabUtilityClass, getTextFieldUtilityClass, getToggleButtonGroupUtilityClass, getToggleButtonUtilityClass, getToolbarUtilityClass, getTooltipUtilityClass, getTouchRippleUtilityClass, getTypographyUtilityClass, GlobalStateSlot, GlobalStyles, Grid, GridBaseProps, gridClasses, GridClasses, GridClassKey, GridDirection, GridOffset, GridProps, GridSize, GridSpacing, GridTypeMap, GridWrap, Grow, hexToRgb, hslToRgb, Icon, IconButton, iconButtonClasses, IconButtonClasses, IconButtonClassKey, iconClasses, IconClasses, IconClassKey, ImageList, imageListClasses, ImageListClasses, ImageListClassKey, ImageListItem, ImageListItemBar, imageListItemBarClasses, ImageListItemBarClasses, ImageListItemBarClassKey, imageListItemClasses, ImageListItemClasses, ImageListItemClassKey, InitColorSchemeScript, Input, InputAdornment, inputAdornmentClasses, InputAdornmentClasses, InputAdornmentClassKey, InputBase, inputBaseClasses, InputBaseClasses, InputBaseClassKey, inputClasses, InputClasses, InputClassKey, InputLabel, inputLabelClasses, InputLabelClasses, InputLabelClassKey, isEmpty, isMuiElement, keyframes, lighten, LinearProgress, linearProgressClasses, LinearProgressClasses, LinearProgressClassKey, Link, linkClasses, LinkClasses, LinkClassKey, List, listClasses, ListClasses, ListClassKey, ListItem, ListItemAvatar, listItemAvatarClasses, ListItemAvatarClasses, ListItemAvatarClassKey, ListItemButton, listItemButtonClasses, ListItemButtonClasses, ListItemButtonClassKey, listItemClasses, ListItemClasses, ListItemClassKey, ListItemIcon, listItemIconClasses, ListItemIconClasses, ListItemIconClassKey, ListItemSecondaryAction, listItemSecondaryActionClasses, ListItemSecondaryActionClasses, ListItemSecondaryActionClassKey, ListItemText, listItemTextClasses, ListItemTextClasses, ListItemTextClassKey, ListSubheader, listSubheaderClasses, ListSubheaderClasses, ListSubheaderClassKey, major, makeStyles, Menu, menuClasses, MenuClasses, MenuClassKey, MenuItem, menuItemClasses, MenuItemClasses, MenuItemClassKey, MenuList, mergeSlotProps, minor, MobileStepper, mobileStepperClasses, MobileStepperClasses, MobileStepperClassKey, Modal, modalClasses, ModalClasses, ModalClassKey, NativeSelect, nativeSelectClasses, NativeSelectClasses, NativeSelectClassKey, NoSsr, OutlinedInput, outlinedInputClasses, OutlinedInputClasses, OutlinedInputClassKey, ownerDocument, ownerWindow, Pagination, paginationClasses, PaginationClasses, PaginationClassKey, PaginationItem, paginationItemClasses, PaginationItemClasses, PaginationItemClassKey, Paper, paperClasses, PaperClasses, PaperClassKey, patch, Popover, popoverClasses, PopoverClasses, PopoverClassKey, PopoverPaper, PopoverRoot, Popper, popperClasses, PopperClasses, PopperClassKey, Portal, prerelease, private_createMixins, private_createTypography, private_excludeVariablesFromRoot, Radio, radioClasses, RadioClasses, RadioClassKey, RadioGroup, radioGroupClasses, RadioGroupClasses, RadioGroupClassKey, Rating, ratingClasses, RatingClasses, RatingClassKey, recomposeColor, requirePropFactory, responsiveFontSizes, rgbToHex, ScopedCssBaseline, scopedCssBaselineClasses, ScopedCssBaselineClasses, ScopedCssBaselineClassKey, Select, selectClasses, SelectClasses, SelectClassKey, SelectFocusSourceProvider, setRef, shouldSkipGeneratingVar, Skeleton, skeletonClasses, SkeletonClasses, SkeletonClassKey, Slide, Slider, sliderClasses, SliderClasses, SliderClassKey, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderThumb, SliderTrack, SliderValueLabel, Snackbar, snackbarClasses, SnackbarClasses, SnackbarClassKey, SnackbarContent, snackbarContentClasses, SnackbarContentClasses, SnackbarContentClassKey, SpeedDial, SpeedDialAction, speedDialActionClasses, SpeedDialActionClasses, SpeedDialActionClassKey, speedDialClasses, SpeedDialClasses, SpeedDialClassKey, SpeedDialIcon, speedDialIconClasses, SpeedDialIconClasses, SpeedDialIconClassKey, Stack, stackClasses, Step, StepButton, stepButtonClasses, StepButtonClasses, StepButtonClassKey, stepClasses, StepClasses, StepClassKey, StepConnector, stepConnectorClasses, StepConnectorClasses, StepConnectorClassKey, StepContent, stepContentClasses, StepContentClasses, StepContentClassKey, StepContext, StepContextType, StepIcon, stepIconClasses, StepIconClasses, StepIconClassKey, StepLabel, stepLabelClasses, StepLabelClasses, StepLabelClassKey, Stepper, stepperClasses, StepperClasses, StepperClassKey, StepperContext, StepperContextType, styled, StyledEngineProvider, SvgIcon, svgIconClasses, SvgIconClasses, SvgIconClassKey, SwipeableDrawer, Switch, switchClasses, SwitchClasses, SwitchClassKey, Tab, tabClasses, TabClasses, TabClassKey, Table, TableBody, tableBodyClasses, TableBodyClasses, TableBodyClassKey, TableCell, tableCellClasses, TableCellClasses, TableCellClassKey, tableClasses, TableClasses, TableClassKey, TableContainer, tableContainerClasses, TableContainerClasses, TableContainerClassKey, TableFooter, tableFooterClasses, TableFooterClasses, TableFooterClassKey, TableHead, tableHeadClasses, TableHeadClasses, TableHeadClassKey, TablePagination, TablePaginationActions, tablePaginationActionsClasses, tablePaginationClasses, TablePaginationClasses, TablePaginationClassKey, TableRow, tableRowClasses, TableRowClasses, TableRowClassKey, TableSortLabel, tableSortLabelClasses, TableSortLabelClasses, TableSortLabelClassKey, Tabs, tabsClasses, TabsClasses, TabsClassKey, TabScrollButton, tabScrollButtonClasses, TabScrollButtonClasses, TabScrollButtonClassKey, TextareaAutosize, TextField, textFieldClasses, TextFieldClasses, TextFieldClassKey, THEME_ID, ThemeProvider, ToggleButton, toggleButtonClasses, ToggleButtonClasses, ToggleButtonClassKey, ToggleButtonGroup, toggleButtonGroupClasses, ToggleButtonGroupClasses, ToggleButtonGroupClassKey, Toolbar, toolbarClasses, ToolbarClasses, ToolbarClassKey, Tooltip, tooltipClasses, TooltipClasses, TooltipClassKey, touchRippleClasses, TouchRippleClasses, TouchRippleClassKey, Typography, typographyClasses, TypographyClasses, TypographyClassKey, unstable_ClassNameGenerator, unstable_composeClasses, unstable_createBreakpoints, unstable_createMuiStrictModeTheme, unstable_getUnit, unstable_memoTheme, unstable_toUnitless, Unstable_TrapFocus, unstable_useEnhancedEffect, unstable_useId, unsupportedProp, useAutocomplete, useColorScheme, useControlled, useEventCallback, useForkRef, useFormControl, useMediaQuery, usePagination, useRadioGroup, useScrollTrigger, useSelectFocusSource, useTheme, useThemeProps, version, withStyles, withTheme, Zoom; incidental mentions ignored: Stack via README.md, styled via README.md"
+        "value": 531,
+        "detail": "531 exported symbols have no documentation evidence: accordionActionsClasses, AccordionActionsClasses, AccordionActionsClassKey, AccordionClasses, AccordionClassKey, AccordionDetailsClasses, AccordionDetailsClassKey, AccordionSummaryClasses, AccordionSummaryClassKey, adaptV4Theme, alertClasses, AlertClasses, AlertClassKey, alertTitleClasses, AlertTitleClasses, AlertTitleClassKey, appBarClasses, AppBarClasses, AppBarClassKey, areEqualValues, AutocompleteClasses, AutocompleteClassKey, avatarClasses, AvatarClasses, AvatarClassKey, avatarGroupClasses, AvatarGroupClasses, AvatarGroupClassKey, backdropClasses, BackdropClasses, BackdropClassKey, BadgeClasses, BadgeClassKey, bottomNavigationActionClasses, BottomNavigationActionClasses, BottomNavigationActionClassKey, bottomNavigationClasses, BottomNavigationClasses, BottomNavigationClassKey, boxClasses, BoxClasses, BoxClassKey, BreadcrumbsClasses, BreadcrumbsClassKey, ButtonBaseClasses, ButtonBaseClassKey, buttonClasses, ButtonClasses, ButtonClassKey, ButtonGroupButtonContext, buttonGroupClasses, ButtonGroupClasses, ButtonGroupClassKey, ButtonGroupContext, cardActionAreaClasses, CardActionAreaClasses, CardActionAreaClassKey, cardActionsClasses, CardActionsClasses, CardActionsClassKey, cardClasses, CardClasses, CardClassKey, cardContentClasses, CardContentClasses, CardContentClassKey, cardHeaderClasses, CardHeaderClasses, CardHeaderClassKey, cardMediaClasses, CardMediaClasses, CardMediaClassKey, checkboxClasses, CheckboxClasses, CheckboxClassKey, ChipClasses, ChipClassKey, CircularProgressClasses, CircularProgressClassKey, ClickAwayListenerProps, collapseClasses, CollapseClasses, CollapseClassKey, colors, containerClasses, ContainerClasses, ContainerClassKey, createChainedFunction, createColorScheme, createStyles, createTransitions, css, darkScrollbar, DataAttributesOverrides, default, deprecatedPropType, dialogActionsClasses, DialogActionsClasses, DialogActionsClassKey, dialogClasses, DialogClasses, DialogClassKey, dialogContentClasses, DialogContentClasses, DialogContentClassKey, dialogContentTextClasses, DialogContentTextClasses, DialogContentTextClassKey, dialogTitleClasses, DialogTitleClasses, DialogTitleClassKey, DividerClasses, DividerClassKey, DrawerClasses, DrawerClassKey, duration, easing, EasingProps, EventHandlers, Experimental_CssVarsProvider, experimental_extendTheme, experimental_sx, fabClasses, FabClasses, FabClassKey, FilledInputClasses, FilledInputClassKey, formControlClasses, FormControlClasses, FormControlClassKey, formControlLabelClasses, FormControlLabelClasses, FormControlLabelClassKey, formGroupClasses, FormGroupClasses, FormGroupClassKey, FormHelperTextClasses, FormHelperTextClassKey, formLabelClasses, FormLabelClasses, FormLabelClassKey, FormLabelRoot, generateUtilityClass, generateUtilityClasses, getAccordionActionsUtilityClass, getAccordionDetailsUtilityClass, getAccordionSummaryUtilityClass, getAccordionUtilityClass, getActiveElement, getAlertTitleUtilityClass, getAlertUtilityClass, getAppBarUtilityClass, getAutocompleteUtilityClass, getAvatarGroupUtilityClass, getAvatarUtilityClass, getBackdropUtilityClass, getBadgeUtilityClass, getBottomNavigationActionUtilityClass, getBottomNavigationUtilityClass, getBreadcrumbsUtilityClass, getButtonBaseUtilityClass, getButtonGroupUtilityClass, getButtonUtilityClass, getCardActionAreaUtilityClass, getCardActionsUtilityClass, getCardContentUtilityClass, getCardHeaderUtilityClass, getCardMediaUtilityClass, getCardUtilityClass, getCheckboxUtilityClass, getChipUtilityClass, getCircularProgressUtilityClass, getCollapseUtilityClass, getContainerUtilityClass, getDialogActionsUtilityClass, getDialogContentTextUtilityClass, getDialogContentUtilityClass, getDialogTitleUtilityClass, getDialogUtilityClass, getDividerUtilityClass, getDrawerUtilityClass, getFabUtilityClass, getFilledInputUtilityClass, getFormControlLabelUtilityClasses, getFormControlUtilityClasses, getFormGroupUtilityClass, getFormHelperTextUtilityClasses, getFormLabelUtilityClasses, getGridUtilityClass, getIconButtonUtilityClass, getIconUtilityClass, getImageListItemBarUtilityClass, getImageListItemUtilityClass, getImageListUtilityClass, getInitColorSchemeScript, getInputAdornmentUtilityClass, getInputBaseUtilityClass, getInputLabelUtilityClasses, getInputUtilityClass, getLinearProgressUtilityClass, getLinkUtilityClass, getListItemAvatarUtilityClass, getListItemButtonUtilityClass, getListItemIconUtilityClass, getListItemSecondaryActionClassesUtilityClass, getListItemTextUtilityClass, getListItemUtilityClass, getListSubheaderUtilityClass, getListUtilityClass, getMenuItemUtilityClass, getMenuUtilityClass, getMobileStepperUtilityClass, getModalUtilityClass, getNativeSelectUtilityClasses, getOffsetLeft, getOffsetTop, getOpenInteractionType, getOutlinedInputUtilityClass, getOverlayAlpha, getPaginationItemUtilityClass, getPaginationUtilityClass, getPaperUtilityClass, getPopoverUtilityClass, getPopperUtilityClass, getRadioGroupUtilityClass, getRadioUtilityClass, getRatingUtilityClass, getScopedCssBaselineUtilityClass, getSelectUtilityClasses, getSkeletonUtilityClass, getSliderUtilityClass, getSnackbarContentUtilityClass, getSnackbarUtilityClass, getSpeedDialActionUtilityClass, getSpeedDialIconUtilityClass, getSpeedDialUtilityClass, getStackUtilityClass, getStepButtonUtilityClass, getStepConnectorUtilityClass, getStepContentUtilityClass, getStepIconUtilityClass, getStepLabelUtilityClass, getStepperUtilityClass, getStepUtilityClass, getSvgIconUtilityClass, getSwitchUtilityClass, getTableBodyUtilityClass, getTableCellUtilityClass, getTableContainerUtilityClass, getTableFooterUtilityClass, getTableHeadUtilityClass, getTablePaginationActionsUtilityClass, getTablePaginationUtilityClass, getTableRowUtilityClass, getTableSortLabelUtilityClass, getTableUtilityClass, getTabScrollButtonUtilityClass, getTabsUtilityClass, getTabUtilityClass, getTextFieldUtilityClass, getToggleButtonGroupUtilityClass, getToggleButtonUtilityClass, getToolbarUtilityClass, getTooltipUtilityClass, getTouchRippleUtilityClass, getTypographyUtilityClass, GlobalStateSlot, GridBaseProps, gridClasses, GridClasses, GridClassKey, GridOffset, GridProps, GridSize, GridSpacing, GridTypeMap, GridWrap, IconButtonClasses, IconButtonClassKey, iconClasses, IconClasses, IconClassKey, imageListClasses, ImageListClasses, ImageListClassKey, imageListItemBarClasses, ImageListItemBarClasses, ImageListItemBarClassKey, imageListItemClasses, ImageListItemClasses, ImageListItemClassKey, inputAdornmentClasses, InputAdornmentClasses, InputAdornmentClassKey, InputBaseClasses, InputBaseClassKey, inputClasses, InputClasses, InputClassKey, InputLabelClasses, InputLabelClassKey, isEmpty, isMuiElement, keyframes, LinearProgressClasses, LinearProgressClassKey, linkClasses, LinkClasses, LinkClassKey, ListClasses, ListClassKey, listItemAvatarClasses, ListItemAvatarClasses, ListItemAvatarClassKey, ListItemButtonClasses, ListItemButtonClassKey, listItemClasses, ListItemClasses, ListItemClassKey, ListItemIconClasses, ListItemIconClassKey, listItemSecondaryActionClasses, ListItemSecondaryActionClasses, ListItemSecondaryActionClassKey, listItemTextClasses, ListItemTextClasses, ListItemTextClassKey, ListSubheaderClasses, ListSubheaderClassKey, major, makeStyles, menuClasses, MenuClasses, MenuClassKey, MenuItemClasses, MenuItemClassKey, mergeSlotProps, minor, mobileStepperClasses, MobileStepperClasses, MobileStepperClassKey, modalClasses, ModalClasses, ModalClassKey, nativeSelectClasses, NativeSelectClasses, NativeSelectClassKey, OutlinedInputClasses, OutlinedInputClassKey, ownerDocument, ownerWindow, paginationClasses, PaginationClasses, PaginationClassKey, paginationItemClasses, PaginationItemClasses, PaginationItemClassKey, PaperClasses, PaperClassKey, patch, popoverClasses, PopoverClasses, PopoverClassKey, PopoverPaper, PopoverRoot, popperClasses, PopperClasses, PopperClassKey, prerelease, private_applyChildrenFocusVisible, private_createMixins, private_createTypography, private_excludeVariablesFromRoot, radioClasses, RadioClasses, RadioClassKey, radioGroupClasses, RadioGroupClasses, RadioGroupClassKey, ratingClasses, RatingClasses, RatingClassKey, requirePropFactory, ScopedCssBaseline, scopedCssBaselineClasses, ScopedCssBaselineClasses, ScopedCssBaselineClassKey, SelectClasses, SelectClassKey, SelectFocusSourceProvider, setRef, shouldSkipGeneratingVar, skeletonClasses, SkeletonClasses, SkeletonClassKey, sliderClasses, SliderClasses, SliderClassKey, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderTrack, SliderValueLabel, SlotCommonProps, SlotComponentProps, SlotComponentPropsWithSlotState, SlotProps, snackbarClasses, SnackbarClasses, SnackbarClassKey, snackbarContentClasses, SnackbarContentClasses, SnackbarContentClassKey, speedDialActionClasses, SpeedDialActionClasses, SpeedDialActionClassKey, speedDialClasses, SpeedDialClasses, SpeedDialClassKey, speedDialIconClasses, SpeedDialIconClasses, SpeedDialIconClassKey, stackClasses, StackClasses, StackClassKey, stepButtonClasses, StepButtonClasses, StepButtonClassKey, stepClasses, StepClasses, StepClassKey, StepConnectorClasses, StepConnectorClassKey, stepContentClasses, StepContentClasses, StepContentClassKey, StepContextType, StepIcon, stepIconClasses, StepIconClasses, StepIconClassKey, stepLabelClasses, StepLabelClasses, StepLabelClassKey, stepperClasses, StepperClasses, StepperClassKey, StepperContextType, StyledEngineProvider, SvgIconClasses, SvgIconClassKey, switchClasses, SwitchClasses, SwitchClassKey, TabClasses, TabClassKey, tableBodyClasses, TableBodyClasses, TableBodyClassKey, TableCellClasses, TableCellClassKey, tableClasses, TableClasses, TableClassKey, tableContainerClasses, TableContainerClasses, TableContainerClassKey, tableFooterClasses, TableFooterClasses, TableFooterClassKey, tableHeadClasses, TableHeadClasses, TableHeadClassKey, TablePaginationActions, tablePaginationActionsClasses, TablePaginationActionsClasses, TablePaginationActionsClassKey, tablePaginationClasses, TablePaginationClasses, TablePaginationClassKey, tableRowClasses, TableRowClasses, TableRowClassKey, tableSortLabelClasses, TableSortLabelClasses, TableSortLabelClassKey, TabsClasses, TabsClassKey, TabScrollButton, tabScrollButtonClasses, TabScrollButtonClasses, TabScrollButtonClassKey, textFieldClasses, TextFieldClasses, TextFieldClassKey, THEME_ID, ToggleButtonClasses, ToggleButtonClassKey, ToggleButtonGroupClasses, ToggleButtonGroupClassKey, toolbarClasses, ToolbarClasses, ToolbarClassKey, TooltipClassKey, touchRippleClasses, TouchRippleClasses, TouchRippleClassKey, TransitionHandlerKeys, TransitionHandlerProps, TransitionKeys, TrapFocusProps, TypographyClasses, TypographyClassKey, unstable_ClassNameGenerator, unstable_composeClasses, unstable_createBreakpoints, unstable_createMuiStrictModeTheme, unstable_getUnit, unstable_memoTheme, unstable_toUnitless, Unstable_TrapFocus, unstable_useId, unsupportedProp, useControlled, useSelectFocusSource, version, WithDataAttributes, WithOptionalOwnerState, withStyles, withTheme; documentation evidence resolved via file: Accordion via docs/data/material/components/accordion/accordion.md, AccordionActions via docs/data/material/components/accordion/demos/usage/AccordionUsage.tsx, accordionClasses via docs/data/material/components/accordion/demos/transition/AccordionTransition.tsx, AccordionDetails via docs/data/material/components/accordion/demos/controlled/ControlledAccordions.tsx, accordionDetailsClasses via docs/data/material/components/accordion/demos/transition/AccordionTransition.tsx, AccordionSummary via docs/data/material/components/accordion/demos/controlled/ControlledAccordions.tsx, accordionSummaryClasses via docs/data/material/components/accordion/demos/customized/CustomizedAccordions.tsx, Alert via docs/data/material/components/alert/alert.md, AlertTitle via docs/data/material/components/alert/demos/description/DescriptionAlerts.tsx, AppBar via docs/data/material/components/app-bar/demos/back-to-top/BackToTop.tsx, Autocomplete via docs/data/material/components/autocomplete/autocomplete.md, autocompleteClasses via docs/data/material/components/autocomplete/demos/customized-hook/CustomizedHook.tsx, Avatar via docs/data/material/components/app-bar/demos/bottom/BottomAppBar.tsx, AvatarGroup via docs/data/material/components/avatars/demos/custom-surplus/CustomSurplusAvatars.tsx, Backdrop via docs/data/material/components/backdrop/backdrop.md, Badge via docs/data/material/components/app-bar/demos/primary-search/PrimarySearchAppBar.tsx, badgeClasses via docs/data/material/components/buttons/demos/icon-with-badge/IconButtonWithBadge.tsx, BottomNavigation via docs/data/material/components/bottom-navigation/demos/fixed/FixedBottomNavigation.tsx, BottomNavigationAction via docs/data/material/components/bottom-navigation/demos/fixed/FixedBottomNavigation.tsx, Box via docs/data/material/components/alert/demos/transition/TransitionAlerts.tsx (+127 more); incidental mentions ignored: adaptV4Theme via CHANGELOG.old.md, alertClasses via docs/data/material/migration/migrating-from-deprecated-apis/migrating-from-deprecated-apis.md, AutocompleteClasses via CHANGELOG.old.md, AvatarClassKey via CHANGELOG.old.md, boxClasses via CHANGELOG.old.md, BreadcrumbsClassKey via CHANGELOG.old.md, buttonClasses via AGENTS.md, ButtonClasses via CHANGELOG.old.md, ButtonClassKey via CHANGELOG.old.md, buttonGroupClasses via docs/data/material/migration/migrating-from-deprecated-apis/migrating-from-deprecated-apis.md, ButtonGroupContext via CHANGELOG.old.md, ChipClassKey via CHANGELOG.old.md, ClickAwayListenerProps via CHANGELOG.old.md, colors via CHANGELOG.md, createChainedFunction via CHANGELOG.old.md, createStyles via CHANGELOG.old.md, createTransitions via packages/mui-codemod/README.md, css via CHANGELOG.old.md, darkScrollbar via CHANGELOG.old.md, DataAttributesOverrides via CHANGELOG.md (+72 more)"
       },
       "evidence": [
-        "Accordion",
-        "AccordionActions",
         "accordionActionsClasses",
         "AccordionActionsClasses",
         "AccordionActionsClassKey",
-        "accordionClasses",
         "AccordionClasses",
         "AccordionClassKey",
-        "AccordionDetails",
-        "accordionDetailsClasses",
         "AccordionDetailsClasses",
         "AccordionDetailsClassKey",
-        "AccordionSummary",
-        "accordionSummaryClasses",
         "AccordionSummaryClasses",
         "AccordionSummaryClassKey",
         "adaptV4Theme",
-        "Alert",
         "alertClasses",
-        "AlertClasses"
+        "AlertClasses",
+        "AlertClassKey",
+        "alertTitleClasses",
+        "AlertTitleClasses",
+        "AlertTitleClassKey",
+        "appBarClasses",
+        "AppBarClasses",
+        "AppBarClassKey",
+        "areEqualValues"
       ],
       "fix": "Document or un-export undocumented public exports.",
       "receipt": "Undocumented public exports are trap surface for agents choosing from the design system."
@@ -230,11 +254,30 @@
       "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0.167,
-        "detail": "1/6 exported component props use any/unknown; offenders: ClickAwayListener.children (any)"
+        "value": 0.039,
+        "detail": "27/693 exported component props use any/unknown; offenders: ClickAwayListener.children (any), Fade.children (any), Fade.ref (unknown), FormControlLabel.control (any), FormControlLabel.value (unknown), Grow.children (any), Grow.ref (unknown), InputBase.defaultValue (unknown), InputBase.inputRef (any), InputBase.value (unknown), NativeSelect.input (any), NativeSelect.value (unknown), RadioGroup.defaultValue (any), RadioGroup.value (any), Select.input (any), Slide.children (any), Slide.ref (unknown), SliderValueLabel.children (unknown), Snackbar.children (any), Snackbar.key (any), Snackbar.onClose (any), Switch.value (unknown), ToggleButtonGroup.onChange (any), ToggleButtonGroup.value (any), Tooltip.children (any), Zoom.children (any), Zoom.ref (unknown)"
       },
       "evidence": [
-        "ClickAwayListener.children (any)"
+        "ClickAwayListener.children (any)",
+        "Fade.children (any)",
+        "Fade.ref (unknown)",
+        "FormControlLabel.control (any)",
+        "FormControlLabel.value (unknown)",
+        "Grow.children (any)",
+        "Grow.ref (unknown)",
+        "InputBase.defaultValue (unknown)",
+        "InputBase.inputRef (any)",
+        "InputBase.value (unknown)",
+        "NativeSelect.input (any)",
+        "NativeSelect.value (unknown)",
+        "RadioGroup.defaultValue (any)",
+        "RadioGroup.value (any)",
+        "Select.input (any)",
+        "Slide.children (any)",
+        "Slide.ref (unknown)",
+        "SliderValueLabel.children (unknown)",
+        "Snackbar.children (any)",
+        "Snackbar.key (any)"
       ],
       "fix": "Replace any/unknown props with precise public prop types.",
       "receipt": "Hallucinated-prop detection depends on sound public prop types."
@@ -246,22 +289,12 @@
       "outcome": "fail",
       "measure": {
         "kind": "count",
-        "value": 12,
-        "detail": "12 component name carrier mismatches: CssVarsProvider source file src/styles/ThemeProviderWithVars.tsx, FormLabelRoot source file src/FormLabel/FormLabel.js, PopoverPaper source file src/Popover/Popover.js, PopoverRoot source file src/Popover/Popover.js, SelectFocusSourceProvider source file src/Select/utils/SelectFocusSourceContext.ts, SliderMark source file src/Slider/Slider.js, SliderMarkLabel source file src/Slider/Slider.js, SliderRail source file src/Slider/Slider.js, SliderRoot source file src/Slider/Slider.js, SliderThumb source file src/Slider/Slider.js, SliderTrack source file src/Slider/Slider.js, SliderValueLabel source file src/Slider/Slider.js"
+        "value": 2,
+        "detail": "2 component name carrier mismatches: CssVarsProvider source file packages/mui-material/src/styles/ThemeProviderWithVars.tsx, SelectFocusSourceProvider source file packages/mui-material/src/Select/utils/SelectFocusSourceContext.ts"
       },
       "evidence": [
-        "CssVarsProvider source file src/styles/ThemeProviderWithVars.tsx",
-        "FormLabelRoot source file src/FormLabel/FormLabel.js",
-        "PopoverPaper source file src/Popover/Popover.js",
-        "PopoverRoot source file src/Popover/Popover.js",
-        "SelectFocusSourceProvider source file src/Select/utils/SelectFocusSourceContext.ts",
-        "SliderMark source file src/Slider/Slider.js",
-        "SliderMarkLabel source file src/Slider/Slider.js",
-        "SliderRail source file src/Slider/Slider.js",
-        "SliderRoot source file src/Slider/Slider.js",
-        "SliderThumb source file src/Slider/Slider.js",
-        "SliderTrack source file src/Slider/Slider.js",
-        "SliderValueLabel source file src/Slider/Slider.js"
+        "CssVarsProvider source file packages/mui-material/src/styles/ThemeProviderWithVars.tsx",
+        "SelectFocusSourceProvider source file packages/mui-material/src/Select/utils/SelectFocusSourceContext.ts"
       ],
       "fix": "Align component names across source files, stories, and manifest entries.",
       "receipt": "Name mismatch drives discovery-driven component recreation."
@@ -273,8 +306,8 @@
       "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0.088,
-        "detail": "13/148 exported components include when-to-use guidance; missing: Accordion, AccordionActions, AccordionDetails, AccordionSummary, Alert, AlertTitle, AppBar, Avatar, AvatarGroup, Backdrop, Badge, BottomNavigation, BottomNavigationAction, Box, Breadcrumbs, Button, ButtonBase, ButtonGroup, ButtonGroupButtonContext, ButtonGroupContext, Card, CardActionArea, CardActions, CardContent, CardHeader, CardMedia, Checkbox, CircularProgress, ClickAwayListener, Collapse, Container, CssBaseline, CssVarsProvider, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, Drawer, Fab, Fade, FilledInput, FormControl, FormControlLabel, FormGroup, FormHelperText, FormLabel, FormLabelRoot, GlobalStyles, Grid, Grow, Icon, ImageList, ImageListItem, ImageListItemBar, InitColorSchemeScript, Input, InputAdornment, InputBase, InputLabel, LinearProgress, Link, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, Menu, MenuItem, MenuList, MobileStepper, NativeSelect, NoSsr, OutlinedInput, Pagination, PaginationItem, Popover, PopoverPaper, PopoverRoot, Portal, Radio, RadioGroup, Rating, ScopedCssBaseline, SelectFocusSourceProvider, Skeleton, Slide, Slider, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderThumb, SliderTrack, SliderValueLabel, Snackbar, SnackbarContent, SpeedDial, SpeedDialAction, SpeedDialIcon, Stack, Step, StepButton, StepConnector, StepContent, StepContext, StepIcon, StepLabel, Stepper, StepperContext, StyledEngineProvider, SwipeableDrawer, Switch, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TablePaginationActions, TableRow, TableSortLabel, TextareaAutosize, ThemeProvider, ToggleButton, ToggleButtonGroup, Toolbar, Tooltip, Typography, Zoom"
+        "value": 0.169,
+        "detail": "25/148 exported components include when-to-use guidance; missing: Accordion, AccordionActions, AccordionDetails, AccordionSummary, Alert, AlertTitle, AppBar, Avatar, AvatarGroup, Backdrop, Badge, BottomNavigation, BottomNavigationAction, Box, Breadcrumbs, ButtonBase, ButtonGroup, ButtonGroupButtonContext, ButtonGroupContext, Card, CardActionArea, CardActions, CardContent, CardHeader, CardMedia, Chip, CircularProgress, ClickAwayListener, Collapse, Container, CssVarsProvider, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, Drawer, Fab, Fade, FormControl, FormControlLabel, FormHelperText, FormLabel, FormLabelRoot, Grow, Icon, IconButton, ImageList, ImageListItem, ImageListItemBar, InitColorSchemeScript, InputAdornment, InputLabel, LinearProgress, Link, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText, ListSubheader, Menu, MenuItem, MenuList, MobileStepper, Modal, ModalManager, NativeSelect, NoSsr, Pagination, PaginationItem, Paper, Popover, PopoverPaper, PopoverRoot, Popper, Portal, Radio, ScopedCssBaseline, SelectFocusSourceProvider, Skeleton, Slide, Snackbar, SnackbarContent, SpeedDial, SpeedDialAction, SpeedDialIcon, Stack, Step, StepButton, StepConnector, StepContent, StepContext, StepIcon, StepLabel, Stepper, StepperContext, StyledEngineProvider, SvgIcon, SwipeableDrawer, Tab, TabScrollButton, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TablePaginationActions, TableRow, TableSortLabel, Tabs, TextareaAutosize, ToggleButton, ToggleButtonGroup, Toolbar, Tooltip, Typography, Zoom"
       },
       "evidence": [
         "Accordion",
@@ -292,11 +325,11 @@
         "BottomNavigationAction",
         "Box",
         "Breadcrumbs",
-        "Button",
         "ButtonBase",
         "ButtonGroup",
         "ButtonGroupButtonContext",
-        "ButtonGroupContext"
+        "ButtonGroupContext",
+        "Card"
       ],
       "fix": "Add when-to-use/when-not sections to component docs.",
       "receipt": "Agents must choose components, not just call them (Atlassian recreation finding)."
@@ -305,14 +338,33 @@
       "checkId": "guidance.alternatives-resolve",
       "category": "guidance",
       "severity": "warning",
-      "outcome": "na",
-      "naReason": "uncovered",
+      "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "No alternatives/instead component references found; alternatives resolution is not applicable."
+        "value": 0.367,
+        "detail": "11/30 alternatives/instead component references resolve to exported components; unresolved: TransitionComponent, ContainerComponent, ContainerProps, MenuListProps, PaperProps, TransitionProps, LinearProgressProps, BackdropComponent, BackdropProps, IconContainerComponent, ClickAwayListenerProps, ContentProps, StepIconComponent, StepIconProps, SelectProps, ScrollButtonComponent, TabIndicatorProps, TabScrollButtonProps, ModalProps"
       },
-      "evidence": [],
+      "evidence": [
+        "TransitionComponent",
+        "ContainerComponent",
+        "ContainerProps",
+        "MenuListProps",
+        "PaperProps",
+        "TransitionProps",
+        "LinearProgressProps",
+        "BackdropComponent",
+        "BackdropProps",
+        "IconContainerComponent",
+        "ClickAwayListenerProps",
+        "ContentProps",
+        "StepIconComponent",
+        "StepIconProps",
+        "SelectProps",
+        "ScrollButtonComponent",
+        "TabIndicatorProps",
+        "TabScrollButtonProps",
+        "ModalProps"
+      ],
       "fix": "Reference real components in alternatives guidance.",
       "receipt": "Resolvable cross-references can't be faked by boilerplate."
     },
@@ -323,11 +375,10 @@
       "outcome": "fail",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "0/4 detected confusable pairs reference each other; missing: Button/Link, Checkbox/Switch, Dialog/Popover, RadioGroup/Select"
+        "value": 0.25,
+        "detail": "1/4 detected confusable pairs reference each other; missing: Checkbox/Switch, Dialog/Popover, RadioGroup/Select"
       },
       "evidence": [
-        "Button/Link",
         "Checkbox/Switch",
         "Dialog/Popover",
         "RadioGroup/Select"
@@ -342,12 +393,12 @@
       "outcome": "fail",
       "measure": {
         "kind": "count",
-        "value": 0.885,
-        "detail": "2 magic values across 226 style LOC (0.885 per 100 LOC); token references: 9; offenders: #fff in src/Paper/Paper.js:10, #fff in src/Paper/Paper.js:12"
+        "value": 0.862,
+        "detail": "2 magic values across 232 style LOC (0.862 per 100 LOC); token references: 9; offenders: #fff in packages/mui-material/src/Paper/Paper.js:10, #fff in packages/mui-material/src/Paper/Paper.js:12"
       },
       "evidence": [
-        "#fff in src/Paper/Paper.js:10",
-        "#fff in src/Paper/Paper.js:12"
+        "#fff in packages/mui-material/src/Paper/Paper.js:10",
+        "#fff in packages/mui-material/src/Paper/Paper.js:12"
       ],
       "fix": "Replace named hardcoded colors, spacing, and z-index values with token references.",
       "receipt": "Agents imitate the system's own styling habits; hardcoded source values become copied output."
@@ -401,15 +452,15 @@
       "checkId": "agent.context-file-quality",
       "category": "agent",
       "severity": "warning",
-      "outcome": "fail",
+      "outcome": "pass",
       "measure": {
         "kind": "ratio",
-        "value": 0,
-        "detail": "0 agent context files found; dead references: no context file"
+        "value": 1,
+        "detail": "21/21 agent context component references resolve against exported components; dead references: none"
       },
       "evidence": [],
-      "fix": "Regenerate or correct stale component references in agent context files.",
-      "receipt": "Stale context misleads agents worse than no context."
+      "fix": "Name the system's components in an agent context file (a short index of what to reuse) and correct stale references.",
+      "receipt": "In two small design-system studies, giving agents a context file that indexes the components sharply raised reuse; agents also tend to follow stale instructions over the code."
     },
     {
       "checkId": "agent.manifest-coverage",
@@ -453,14 +504,15 @@
       "outcome": "fail",
       "measure": {
         "kind": "count",
-        "value": 85,
-        "detail": "85 components are deep-import-only and missing from the root barrel: AutocompleteChangeDetails, AutocompleteChangeReason, AutocompleteCloseReason, AutocompleteInputChangeReason, AutocompleteValue, BackdropRoot, BadgeMark, BadgeRoot, Breakpoint, BreakpointOverrides, Breakpoints, BreakpointsOptions, ButtonBaseRoot, CSSInterpolation, CSSObject, CSSProperties, Color, ColorFormat, ColorObject, CommonColors, ComponentNameToClassKey, Components, ComponentsOverrides, ComponentsProps, ComponentsPropsList, ComponentsVariants, CreateMUIStyled, CssThemeVariables, CustomTooltip, CustomTooltip2, DeprecatedThemeOptions, Direction, Duration, Easing, FormControlLabelRoot, FormControlState, HighContrastTokens, Identity, InputBaseInput, InputBaseRoot, Interpolation, LazyRipple, ListItemRoot, MenuListContext, MenuPaper, Mixins, MixinsOptions, ModalRoot, Motion, MotionOptions, Palette, PaletteColor, PaletteColorOptions, PaletteMode, PaletteOptions, PopperPlacementType, RadioGroupState, ReducedMotionMode, RovingTabIndexContext, SelectChangeEvent, Shadows, SimplePaletteColorOptions, StyledSelectIcon, StyledSelectSelect, SxProps, Theme, ThemeOptions, ThemeProviderProps, TouchRippleActions, TouchRippleClassKey, TouchRippleProps, TouchRippleRipple, TouchRippleRoot, Transitions, TransitionsOptions, TrapFocusProps, TypeAction, TypeBackground, TypeText, TypographyRoot, TypographyStyle, TypographyVariant, TypographyVariants, TypographyVariantsOptions, ZIndex"
+        "value": 92,
+        "detail": "92 components are deep-import-only and missing from the root barrel: AutocompleteChangeDetails, AutocompleteChangeReason, AutocompleteCloseReason, AutocompleteInputChangeReason, AutocompleteMappedValue, AutocompleteValue, BackdropRoot, BadgeMark, BadgeRoot, Breakpoint, BreakpointOverrides, Breakpoints, BreakpointsOptions, ButtonBaseRoot, CSSInterpolation, CSSObject, CSSProperties, Color, ColorFormat, ColorObject, CommonColors, ComponentNameToClassKey, Components, ComponentsOverrides, ComponentsProps, ComponentsPropsList, ComponentsVariants, CreateMUIStyled, CssThemeVariables, CustomTooltip, CustomTooltip2, DENSITIES, DeprecatedThemeOptions, Direction, Duration, Easing, FIELDS, FocusVisible, FocusVisibleOptions, FormControlLabelRoot, FormControlState, HighContrastTokens, Identity, InputBaseInput, InputBaseRoot, Interpolation, LazyRipple, ListItemRoot, MEDIUM, MenuListContext, MenuPaper, Mixins, MixinsOptions, ModalRoot, Motion, MotionOptions, Palette, PaletteColor, PaletteColorOptions, PaletteMode, PaletteOptions, RadioGroupState, ReducedMotionMode, RovingTabIndexContext, SIZES, SelectChangeEvent, Shadows, SimplePaletteColorOptions, StyledSelectIcon, StyledSelectSelect, SxProps, THEMES, Theme, ThemeOptions, ThemeProviderProps, TouchRippleActions, TouchRippleClassKey, TouchRippleProps, TouchRippleRipple, TouchRippleRoot, Transitions, TransitionsOptions, TypeAction, TypeBackground, TypeText, TypographyRoot, TypographyStyle, TypographyVariant, TypographyVariants, TypographyVariantsOptions, VARIANTS, ZIndex"
       },
       "evidence": [
         "AutocompleteChangeDetails",
         "AutocompleteChangeReason",
         "AutocompleteCloseReason",
         "AutocompleteInputChangeReason",
+        "AutocompleteMappedValue",
         "AutocompleteValue",
         "BackdropRoot",
         "BadgeMark",
@@ -475,8 +527,7 @@
         "CSSProperties",
         "Color",
         "ColorFormat",
-        "ColorObject",
-        "CommonColors"
+        "ColorObject"
       ],
       "fix": "Re-export deep-only components from the root barrel or document deep paths in agent metadata.",
       "receipt": "Agents guess deep paths when components are not reachable from the root package import."
@@ -503,30 +554,30 @@
       "outcome": "fail",
       "measure": {
         "kind": "count",
-        "value": 470,
-        "detail": "470 barrel exports are absent from docs/stories: Accordion, AccordionActions, accordionActionsClasses, accordionClasses, AccordionDetails, accordionDetailsClasses, AccordionSummary, accordionSummaryClasses, adaptV4Theme, Alert, alertClasses, AlertTitle, alertTitleClasses, alpha, AppBar, appBarClasses, areEqualValues, Autocomplete, autocompleteClasses, Avatar, avatarClasses, AvatarGroup, avatarGroupClasses, Backdrop, backdropClasses, Badge, badgeClasses, BottomNavigation, BottomNavigationAction, bottomNavigationActionClasses, bottomNavigationClasses, Box, boxClasses, Breadcrumbs, breadcrumbsClasses, Button, ButtonBase, buttonBaseClasses, buttonClasses, ButtonGroup, ButtonGroupButtonContext, buttonGroupClasses, ButtonGroupContext, capitalize, Card, CardActionArea, cardActionAreaClasses, CardActions, cardActionsClasses, cardClasses, CardContent, cardContentClasses, CardHeader, cardHeaderClasses, CardMedia, cardMediaClasses, Checkbox, checkboxClasses, Chip, chipClasses, CircularProgress, circularProgressClasses, ClickAwayListener, Collapse, collapseClasses, colors, Container, containerClasses, createChainedFunction, createColorScheme, createFilterOptions, createStyles, createSvgIcon, createTheme, createTransitions, css, CssBaseline, CssVarsProvider, darken, darkScrollbar, debounce, decomposeColor, default, deprecatedPropType, Dialog, DialogActions, dialogActionsClasses, dialogClasses, DialogContent, dialogContentClasses, DialogContentText, dialogContentTextClasses, DialogTitle, dialogTitleClasses, Divider, dividerClasses, Drawer, drawerClasses, duration, easing, emphasize, enhanceHighContrast, Experimental_CssVarsProvider, experimental_extendTheme, experimental_sx, extendTheme, Fab, fabClasses, Fade, FilledInput, filledInputClasses, FormControl, formControlClasses, FormControlLabel, formControlLabelClasses, FormGroup, formGroupClasses, FormHelperText, formHelperTextClasses, FormLabel, formLabelClasses, FormLabelRoot, generateUtilityClass, generateUtilityClasses, getAccordionActionsUtilityClass, getAccordionDetailsUtilityClass, getAccordionSummaryUtilityClass, getAccordionUtilityClass, getActiveElement, getAlertTitleUtilityClass, getAlertUtilityClass, getAppBarUtilityClass, getAutocompleteUtilityClass, getAvatarGroupUtilityClass, getAvatarUtilityClass, getBackdropUtilityClass, getBadgeUtilityClass, getBottomNavigationActionUtilityClass, getBottomNavigationUtilityClass, getBreadcrumbsUtilityClass, getButtonBaseUtilityClass, getButtonGroupUtilityClass, getButtonUtilityClass, getCardActionAreaUtilityClass, getCardActionsUtilityClass, getCardContentUtilityClass, getCardHeaderUtilityClass, getCardMediaUtilityClass, getCardUtilityClass, getCheckboxUtilityClass, getChipUtilityClass, getCircularProgressUtilityClass, getCollapseUtilityClass, getContainerUtilityClass, getContrastRatio, getDialogActionsUtilityClass, getDialogContentTextUtilityClass, getDialogContentUtilityClass, getDialogTitleUtilityClass, getDialogUtilityClass, getDividerUtilityClass, getDrawerUtilityClass, getFabUtilityClass, getFilledInputUtilityClass, getFormControlLabelUtilityClasses, getFormControlUtilityClasses, getFormGroupUtilityClass, getFormHelperTextUtilityClasses, getFormLabelUtilityClasses, getGridUtilityClass, getIconButtonUtilityClass, getIconUtilityClass, getImageListItemBarUtilityClass, getImageListItemUtilityClass, getImageListUtilityClass, getInitColorSchemeScript, getInputAdornmentUtilityClass, getInputBaseUtilityClass, getInputLabelUtilityClasses, getInputUtilityClass, getLinearProgressUtilityClass, getLinkUtilityClass, getListItemAvatarUtilityClass, getListItemButtonUtilityClass, getListItemIconUtilityClass, getListItemSecondaryActionClassesUtilityClass, getListItemTextUtilityClass, getListItemUtilityClass, getListSubheaderUtilityClass, getListUtilityClass, getLuminance, getMenuItemUtilityClass, getMenuUtilityClass, getMobileStepperUtilityClass, getModalUtilityClass, getNativeSelectUtilityClasses, getOffsetLeft, getOffsetTop, getOpenInteractionType, getOutlinedInputUtilityClass, getOverlayAlpha, getPaginationItemUtilityClass, getPaginationUtilityClass, getPaperUtilityClass, getPopoverUtilityClass, getPopperUtilityClass, getRadioGroupUtilityClass, getRadioUtilityClass, getRatingUtilityClass, getScopedCssBaselineUtilityClass, getSelectUtilityClasses, getSkeletonUtilityClass, getSliderUtilityClass, getSnackbarContentUtilityClass, getSnackbarUtilityClass, getSpeedDialActionUtilityClass, getSpeedDialIconUtilityClass, getSpeedDialUtilityClass, getStepButtonUtilityClass, getStepConnectorUtilityClass, getStepContentUtilityClass, getStepIconUtilityClass, getStepLabelUtilityClass, getStepperUtilityClass, getStepUtilityClass, getSvgIconUtilityClass, getSwitchUtilityClass, getTableBodyUtilityClass, getTableCellUtilityClass, getTableContainerUtilityClass, getTableFooterUtilityClass, getTableHeadUtilityClass, getTablePaginationUtilityClass, getTableRowUtilityClass, getTableSortLabelUtilityClass, getTableUtilityClass, getTabScrollButtonUtilityClass, getTabsUtilityClass, getTabUtilityClass, getTextFieldUtilityClass, getToggleButtonGroupUtilityClass, getToggleButtonUtilityClass, getToolbarUtilityClass, getTooltipUtilityClass, getTouchRippleUtilityClass, getTypographyUtilityClass, GlobalStyles, Grid, gridClasses, Grow, hexToRgb, hslToRgb, Icon, IconButton, iconButtonClasses, iconClasses, ImageList, imageListClasses, ImageListItem, ImageListItemBar, imageListItemBarClasses, imageListItemClasses, InitColorSchemeScript, Input, InputAdornment, inputAdornmentClasses, InputBase, inputBaseClasses, inputClasses, InputLabel, inputLabelClasses, isEmpty, isMuiElement, keyframes, lighten, LinearProgress, linearProgressClasses, Link, linkClasses, List, listClasses, ListItem, ListItemAvatar, listItemAvatarClasses, ListItemButton, listItemButtonClasses, listItemClasses, ListItemIcon, listItemIconClasses, ListItemSecondaryAction, listItemSecondaryActionClasses, ListItemText, listItemTextClasses, ListSubheader, listSubheaderClasses, major, makeStyles, Menu, menuClasses, MenuItem, menuItemClasses, MenuList, mergeSlotProps, minor, MobileStepper, mobileStepperClasses, Modal, modalClasses, ModalManager, NativeSelect, nativeSelectClasses, NoSsr, OutlinedInput, outlinedInputClasses, ownerDocument, ownerWindow, Pagination, paginationClasses, PaginationItem, paginationItemClasses, Paper, paperClasses, patch, Popover, popoverClasses, PopoverPaper, PopoverRoot, Popper, popperClasses, Portal, prerelease, private_createMixins, private_createTypography, private_excludeVariablesFromRoot, Radio, radioClasses, RadioGroup, radioGroupClasses, Rating, ratingClasses, recomposeColor, requirePropFactory, responsiveFontSizes, rgbToHex, ScopedCssBaseline, scopedCssBaselineClasses, Select, selectClasses, SelectFocusSourceProvider, setRef, shouldSkipGeneratingVar, Skeleton, skeletonClasses, Slide, Slider, sliderClasses, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderThumb, SliderTrack, SliderValueLabel, Snackbar, snackbarClasses, SnackbarContent, snackbarContentClasses, SpeedDial, SpeedDialAction, speedDialActionClasses, speedDialClasses, SpeedDialIcon, speedDialIconClasses, Stack, stackClasses, Step, StepButton, stepButtonClasses, stepClasses, StepConnector, stepConnectorClasses, StepContent, stepContentClasses, StepContext, StepIcon, stepIconClasses, StepLabel, stepLabelClasses, Stepper, stepperClasses, StepperContext, styled, StyledEngineProvider, SvgIcon, svgIconClasses, SwipeableDrawer, Switch, switchClasses, Tab, tabClasses, Table, TableBody, tableBodyClasses, TableCell, tableCellClasses, tableClasses, TableContainer, tableContainerClasses, TableFooter, tableFooterClasses, TableHead, tableHeadClasses, TablePagination, TablePaginationActions, tablePaginationActionsClasses, tablePaginationClasses, TableRow, tableRowClasses, TableSortLabel, tableSortLabelClasses, Tabs, tabsClasses, TabScrollButton, tabScrollButtonClasses, TextareaAutosize, TextField, textFieldClasses, THEME_ID, ThemeProvider, ToggleButton, toggleButtonClasses, ToggleButtonGroup, toggleButtonGroupClasses, Toolbar, toolbarClasses, Tooltip, tooltipClasses, touchRippleClasses, Typography, typographyClasses, unstable_ClassNameGenerator, unstable_composeClasses, unstable_createBreakpoints, unstable_createMuiStrictModeTheme, unstable_getUnit, unstable_memoTheme, unstable_toUnitless, Unstable_TrapFocus, unstable_useEnhancedEffect, unstable_useId, unsupportedProp, useAutocomplete, useColorScheme, useControlled, useEventCallback, useForkRef, useFormControl, useMediaQuery, usePagination, useRadioGroup, useScrollTrigger, useSelectFocusSource, useStepContext, useStepperContext, useTheme, useThemeProps, version, withStyles, withTheme, Zoom; incidental mentions ignored: Stack via README.md, styled via README.md"
+        "value": 287,
+        "detail": "287 barrel exports are absent from docs/stories: accordionActionsClasses, adaptV4Theme, alertClasses, alertTitleClasses, appBarClasses, areEqualValues, avatarClasses, avatarGroupClasses, backdropClasses, bottomNavigationActionClasses, bottomNavigationClasses, boxClasses, buttonClasses, ButtonGroupButtonContext, buttonGroupClasses, ButtonGroupContext, cardActionAreaClasses, cardActionsClasses, cardClasses, cardContentClasses, cardHeaderClasses, cardMediaClasses, checkboxClasses, collapseClasses, colors, containerClasses, createChainedFunction, createColorScheme, createStyles, createTransitions, css, CssVarsProvider, darkScrollbar, decomposeColor, default, deprecatedPropType, dialogActionsClasses, dialogClasses, dialogContentClasses, dialogContentTextClasses, dialogTitleClasses, duration, easing, enhanceHighContrast, Experimental_CssVarsProvider, experimental_extendTheme, experimental_sx, extendTheme, fabClasses, formControlClasses, formControlLabelClasses, formGroupClasses, formLabelClasses, FormLabelRoot, generateUtilityClass, generateUtilityClasses, getAccordionActionsUtilityClass, getAccordionDetailsUtilityClass, getAccordionSummaryUtilityClass, getAccordionUtilityClass, getActiveElement, getAlertTitleUtilityClass, getAlertUtilityClass, getAppBarUtilityClass, getAutocompleteUtilityClass, getAvatarGroupUtilityClass, getAvatarUtilityClass, getBackdropUtilityClass, getBadgeUtilityClass, getBottomNavigationActionUtilityClass, getBottomNavigationUtilityClass, getBreadcrumbsUtilityClass, getButtonBaseUtilityClass, getButtonGroupUtilityClass, getButtonUtilityClass, getCardActionAreaUtilityClass, getCardActionsUtilityClass, getCardContentUtilityClass, getCardHeaderUtilityClass, getCardMediaUtilityClass, getCardUtilityClass, getCheckboxUtilityClass, getChipUtilityClass, getCircularProgressUtilityClass, getCollapseUtilityClass, getContainerUtilityClass, getDialogActionsUtilityClass, getDialogContentTextUtilityClass, getDialogContentUtilityClass, getDialogTitleUtilityClass, getDialogUtilityClass, getDividerUtilityClass, getDrawerUtilityClass, getFabUtilityClass, getFilledInputUtilityClass, getFormControlLabelUtilityClasses, getFormControlUtilityClasses, getFormGroupUtilityClass, getFormHelperTextUtilityClasses, getFormLabelUtilityClasses, getGridUtilityClass, getIconButtonUtilityClass, getIconUtilityClass, getImageListItemBarUtilityClass, getImageListItemUtilityClass, getImageListUtilityClass, getInitColorSchemeScript, getInputAdornmentUtilityClass, getInputBaseUtilityClass, getInputLabelUtilityClasses, getInputUtilityClass, getLinearProgressUtilityClass, getLinkUtilityClass, getListItemAvatarUtilityClass, getListItemButtonUtilityClass, getListItemIconUtilityClass, getListItemSecondaryActionClassesUtilityClass, getListItemTextUtilityClass, getListItemUtilityClass, getListSubheaderUtilityClass, getListUtilityClass, getLuminance, getMenuItemUtilityClass, getMenuUtilityClass, getMobileStepperUtilityClass, getModalUtilityClass, getNativeSelectUtilityClasses, getOffsetLeft, getOffsetTop, getOpenInteractionType, getOutlinedInputUtilityClass, getOverlayAlpha, getPaginationItemUtilityClass, getPaginationUtilityClass, getPaperUtilityClass, getPopoverUtilityClass, getPopperUtilityClass, getRadioGroupUtilityClass, getRadioUtilityClass, getRatingUtilityClass, getScopedCssBaselineUtilityClass, getSelectUtilityClasses, getSkeletonUtilityClass, getSliderUtilityClass, getSnackbarContentUtilityClass, getSnackbarUtilityClass, getSpeedDialActionUtilityClass, getSpeedDialIconUtilityClass, getSpeedDialUtilityClass, getStackUtilityClass, getStepButtonUtilityClass, getStepConnectorUtilityClass, getStepContentUtilityClass, getStepIconUtilityClass, getStepLabelUtilityClass, getStepperUtilityClass, getStepUtilityClass, getSvgIconUtilityClass, getSwitchUtilityClass, getTableBodyUtilityClass, getTableCellUtilityClass, getTableContainerUtilityClass, getTableFooterUtilityClass, getTableHeadUtilityClass, getTablePaginationActionsUtilityClass, getTablePaginationUtilityClass, getTableRowUtilityClass, getTableSortLabelUtilityClass, getTableUtilityClass, getTabScrollButtonUtilityClass, getTabsUtilityClass, getTabUtilityClass, getTextFieldUtilityClass, getToggleButtonGroupUtilityClass, getToggleButtonUtilityClass, getToolbarUtilityClass, getTooltipUtilityClass, getTouchRippleUtilityClass, getTypographyUtilityClass, gridClasses, hexToRgb, hslToRgb, iconClasses, imageListClasses, imageListItemBarClasses, imageListItemClasses, inputAdornmentClasses, inputClasses, isEmpty, isMuiElement, keyframes, linkClasses, listItemAvatarClasses, listItemClasses, listItemSecondaryActionClasses, listItemTextClasses, major, makeStyles, menuClasses, mergeSlotProps, minor, mobileStepperClasses, modalClasses, ModalManager, nativeSelectClasses, ownerDocument, ownerWindow, paginationClasses, paginationItemClasses, patch, popoverClasses, PopoverPaper, PopoverRoot, popperClasses, prerelease, private_applyChildrenFocusVisible, private_createMixins, private_createTypography, private_excludeVariablesFromRoot, radioClasses, radioGroupClasses, ratingClasses, recomposeColor, requirePropFactory, ScopedCssBaseline, scopedCssBaselineClasses, SelectFocusSourceProvider, setRef, shouldSkipGeneratingVar, skeletonClasses, sliderClasses, SliderMark, SliderMarkLabel, SliderRail, SliderRoot, SliderTrack, SliderValueLabel, snackbarClasses, snackbarContentClasses, speedDialActionClasses, speedDialClasses, speedDialIconClasses, stackClasses, stepButtonClasses, stepClasses, stepContentClasses, StepContext, StepIcon, stepIconClasses, stepLabelClasses, stepperClasses, StepperContext, StyledEngineProvider, switchClasses, tableBodyClasses, tableClasses, tableContainerClasses, tableFooterClasses, tableHeadClasses, TablePaginationActions, tablePaginationActionsClasses, tablePaginationClasses, tableRowClasses, tableSortLabelClasses, TabScrollButton, tabScrollButtonClasses, textFieldClasses, THEME_ID, toolbarClasses, touchRippleClasses, unstable_ClassNameGenerator, unstable_composeClasses, unstable_createBreakpoints, unstable_createMuiStrictModeTheme, unstable_getUnit, unstable_memoTheme, unstable_toUnitless, Unstable_TrapFocus, unstable_useId, unsupportedProp, useControlled, useSelectFocusSource, useStepContext, useStepperContext, version, withStyles, withTheme; docs/story presence resolved via file: Accordion via docs/data/material/components/accordion/accordion.md, AccordionActions via docs/data/material/components/accordion/demos/usage/AccordionUsage.tsx, accordionClasses via docs/data/material/components/accordion/demos/transition/AccordionTransition.tsx, AccordionDetails via docs/data/material/components/accordion/demos/controlled/ControlledAccordions.tsx, accordionDetailsClasses via docs/data/material/components/accordion/demos/transition/AccordionTransition.tsx, AccordionSummary via docs/data/material/components/accordion/demos/controlled/ControlledAccordions.tsx, accordionSummaryClasses via docs/data/material/components/accordion/demos/customized/CustomizedAccordions.tsx, Alert via docs/data/material/components/alert/alert.md, AlertTitle via docs/data/material/components/alert/demos/description/DescriptionAlerts.tsx, alpha via docs/data/material/components/app-bar/demos/primary-search/PrimarySearchAppBar.tsx, AppBar via docs/data/material/components/app-bar/demos/back-to-top/BackToTop.tsx, Autocomplete via docs/data/material/components/autocomplete/autocomplete.md, autocompleteClasses via docs/data/material/components/autocomplete/demos/customized-hook/CustomizedHook.tsx, Avatar via docs/data/material/components/app-bar/demos/bottom/BottomAppBar.tsx, AvatarGroup via docs/data/material/components/avatars/demos/custom-surplus/CustomSurplusAvatars.tsx, Backdrop via docs/data/material/components/backdrop/backdrop.md, Badge via docs/data/material/components/app-bar/demos/primary-search/PrimarySearchAppBar.tsx, badgeClasses via docs/data/material/components/buttons/demos/icon-with-badge/IconButtonWithBadge.tsx, BottomNavigation via docs/data/material/components/bottom-navigation/demos/fixed/FixedBottomNavigation.tsx, BottomNavigationAction via docs/data/material/components/bottom-navigation/demos/fixed/FixedBottomNavigation.tsx (+167 more); incidental mentions ignored: adaptV4Theme via CHANGELOG.old.md, alertClasses via docs/data/material/migration/migrating-from-deprecated-apis/migrating-from-deprecated-apis.md, boxClasses via CHANGELOG.old.md, buttonClasses via AGENTS.md, buttonGroupClasses via docs/data/material/migration/migrating-from-deprecated-apis/migrating-from-deprecated-apis.md, ButtonGroupContext via CHANGELOG.old.md, colors via CHANGELOG.md, createChainedFunction via CHANGELOG.old.md, createStyles via CHANGELOG.old.md, createTransitions via packages/mui-codemod/README.md, css via CHANGELOG.old.md, CssVarsProvider via CHANGELOG.old.md, darkScrollbar via CHANGELOG.old.md, default via .agents/skills/material-ui-review/SKILL.md, deprecatedPropType via CHANGELOG.old.md, dialogClasses via docs/data/material/migration/migrating-from-deprecated-apis/migrating-from-deprecated-apis.md, duration via CHANGELOG.old.md, easing via CHANGELOG.old.md, enhanceHighContrast via CHANGELOG.md, Experimental_CssVarsProvider via docs/data/material/migration/upgrade-to-v6/upgrade-to-v6.md (+51 more)"
       },
       "evidence": [
-        "Accordion",
-        "AccordionActions",
         "accordionActionsClasses",
-        "accordionClasses",
-        "AccordionDetails",
-        "accordionDetailsClasses",
-        "AccordionSummary",
-        "accordionSummaryClasses",
         "adaptV4Theme",
-        "Alert",
         "alertClasses",
-        "AlertTitle",
         "alertTitleClasses",
-        "alpha",
-        "AppBar",
         "appBarClasses",
         "areEqualValues",
-        "Autocomplete",
-        "autocompleteClasses",
-        "Avatar"
+        "avatarClasses",
+        "avatarGroupClasses",
+        "backdropClasses",
+        "bottomNavigationActionClasses",
+        "bottomNavigationClasses",
+        "boxClasses",
+        "buttonClasses",
+        "ButtonGroupButtonContext",
+        "buttonGroupClasses",
+        "ButtonGroupContext",
+        "cardActionAreaClasses",
+        "cardActionsClasses",
+        "cardClasses",
+        "cardContentClasses"
       ],
       "fix": "Document, deprecate, or remove zombie exports.",
       "receipt": "Zombie exports are trap surface for training-data gravity."
