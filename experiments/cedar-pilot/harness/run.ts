@@ -5,6 +5,9 @@
  *   node harness/run.ts --work <dir> --condition B --probe --id probe-B --out probes
  *   node harness/run.ts --work <dir> --scheduled run-01 --out results --approved
  *
+ * --study studies/<name> reads that folder's config.json and schedule.json, and
+ * writes --out inside it. Without it, the first study's files are used.
+ *
  * --probe launches the same way but asks what instructions the agent was given.
  */
 import { spawn } from "node:child_process";
@@ -18,23 +21,24 @@ import { score } from "../scorer/score.ts";
 
 const { values: args } = parseArgs({ options: {
   work: { type: "string" }, condition: { type: "string" }, task: { type: "string" }, id: { type: "string" },
-  out: { type: "string" }, scheduled: { type: "string" }, approved: { type: "boolean" }, probe: { type: "boolean" },
+  out: { type: "string" }, scheduled: { type: "string" }, approved: { type: "boolean" }, study: { type: "string", default: "." }, probe: { type: "boolean" },
 } });
 const here = path.resolve(import.meta.dirname, "..");
 const repo = path.resolve(here, "../..");
 const read = (name: string) => readFileSync(path.join(here, name), "utf8");
-const config = JSON.parse(read("config.json"));
+const study = path.join(here, args.study);
+const config = JSON.parse(readFileSync(path.join(study, "config.json"), "utf8"));
 if (args.scheduled) {
   if (!args.approved) throw new Error("Scheduled runs need --approved: the full set starts only after sign-off.");
-  const run = JSON.parse(read("schedule.json")).find((r: any) => r.id === args.scheduled);
-  if (!run) throw new Error(`No ${args.scheduled} in schedule.json`);
+  const run = JSON.parse(readFileSync(path.join(study, "schedule.json"), "utf8")).find((r: any) => r.id === args.scheduled);
+  if (!run) throw new Error(`No ${args.scheduled} in ${args.study}/schedule.json`);
   Object.assign(args, { condition: run.condition, task: run.task, id: run.id });
 }
 if (args.probe) args.task = "probe";
 const { condition, task, id } = args;
 if (!args.work || !condition || !task || !id || !args.out) throw new Error("missing arguments; see the top of this file");
 const work = realpathSync(args.work);
-const out = path.join(here, args.out, id);
+const out = path.join(study, args.out, id);
 if (existsSync(out)) throw new Error(`${out} exists. Runs are never overwritten.`);
 
 /** Session settings that would bring this machine's context into the tested agent. */

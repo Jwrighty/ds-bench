@@ -1,0 +1,12 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "claudeCode": "2.1.358",
+  "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+  "tasks": ["t1-settings", "t2-destructive", "t3-name-mismatch", "t4-overlay", "t5-binary-control"],
+  "cells": { "A": ["t1-settings", "t2-destructive", "t3-name-mismatch", "t4-overlay", "t5-binary-control"], "B": ["t1-settings", "t2-destructive", "t3-name-mismatch", "t4-overlay", "t5-binary-control"], "C": ["t4-overlay", "t5-binary-control"] },
+  "repeats": 3,
+  "seed": 20261224,
+  "timeoutMinutes": 20,
+  "maxBudgetUsd": 3
+}

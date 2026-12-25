@@ -1,8 +1,8 @@
-/** Write the randomised run order. Same seed, same order. */
+/** Write the randomised run order. Same seed, same order. Usage: schedule.ts [studies/<name>] */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const here = path.resolve(import.meta.dirname, "..");
+const here = path.resolve(import.meta.dirname, "..", process.argv[2] ?? ".");
 const config = JSON.parse(readFileSync(path.join(here, "config.json"), "utf8"));
 
 /** mulberry32 */

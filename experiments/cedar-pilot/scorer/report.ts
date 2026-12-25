@@ -2,6 +2,7 @@
  * Print every run, then the comparisons fixed in SCORING.md.
  *
  *   node scorer/report.ts results > results/RESULTS.md
+ *   node scorer/report.ts studies/<name>/results > studies/<name>/results/RESULTS.md
  */
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import path from "node:path";
@@ -66,7 +67,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === import.meta.filename) {
   const load = (file: string) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined);
   const runs = readdirSync(root).filter((d) => existsSync(path.join(root, d, "run.json"))).map((d) => ({ run: load(path.join(root, d, "run.json")), score: load(path.join(root, d, "score.json")), behaviour: load(path.join(root, d, "behaviour.json")) }));
   if (path.basename(root) === "results") {
-    const missing = JSON.parse(readFileSync(path.join(import.meta.dirname, "../schedule.json"), "utf8")).filter((s: any) => !runs.some((r) => r.run.id === s.id));
+    const missing = JSON.parse(readFileSync(path.join(root, "../schedule.json"), "utf8")).filter((s: any) => !runs.some((r) => r.run.id === s.id));
     console.log(`Scheduled runs without a result: ${missing.map((m: any) => m.id).join(", ") || "none"}\n`);
   }
   console.log(report(runs));

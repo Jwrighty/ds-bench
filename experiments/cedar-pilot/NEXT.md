@@ -14,6 +14,8 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 
 ## 1. Are models good enough?
 
+**Prepared, waiting for approval.** Part 1 is [ready to run](studies/haiku/README.md). Part 2 is [designed](studies/harder/README.md), with its decision rule. Neither has a scored run yet. The prompt below is what was asked for.
+
 Start a session with both `Jwrighty/ds-bench` and `Jwrighty/cedar-ui`, and paste this:
 
 ```text
@@ -77,7 +79,7 @@ start any scored run until I approve. Don't open a PR unless I ask.
 ### What to know before starting
 
 - **Haiku may not hit the ceiling, or it may.** If bare Haiku also scores full marks, Part 1 is one more sign that these tasks are too easy. It isn't proof that the material is useless.
-- **`run.ts` always reads `config.json` and `schedule.json`.** It needs an option to point at another pair. `report.ts` only lists missing runs for a folder called `results`, so that needs the same change.
+- **Each study has its own folder.** `run.ts --study studies/<name>` uses that folder's config and schedule, and writes its results there.
 - **The Claude Code version is pinned to 2.1.358.** A newer one is recorded as a problem on every run.
 - **The conditions aren't in git.** `node harness/prepare.ts --cedar <copy> --work <folder>` rebuilds them in about 35 seconds. The hashes should match `conditions.lock.json`.
 - **Don't put the work folder in a Claude Code scratchpad.** `CLAUDE.md` is silently ignored there.

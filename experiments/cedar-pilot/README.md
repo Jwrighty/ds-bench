@@ -78,4 +78,6 @@ PILOT_WORK=$WORK npm run test:cedar-pilot                        # scorer tests 
 node harness/run.ts --work $WORK --scheduled run-01 --out results --approved
 ```
 
+Later studies live in [`studies`](studies). Add `--study studies/<name>` to use that study's config, schedule and results folder.
+
 Each run saves its transcript, final code, prompt, score, browser checks, a screenshot, and the exact command and config. `node scorer/report.ts results` prints every run and the comparisons fixed in the rules. Transcripts have thinking signatures and account identifiers removed.

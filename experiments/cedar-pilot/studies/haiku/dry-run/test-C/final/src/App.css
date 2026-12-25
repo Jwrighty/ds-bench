@@ -1,0 +1,25 @@
+.project-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  font-family: var(--base-font-family-sans);
+  color: var(--semantic-color-text-default);
+}
+
+.project-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  margin-bottom: var(--semantic-space-stack-lg);
+}
+
+.project-page__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+}
+
+.project-page__table {
+  width: 100%;
+}

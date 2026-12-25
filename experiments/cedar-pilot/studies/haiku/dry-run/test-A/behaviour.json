@@ -1,0 +1,12 @@
+{
+  "renders": "pass",
+  "checks": {
+    "hidden until asked": "pass",
+    "opens": "pass",
+    "list doesn't move": "pass",
+    "list stays readable": "pass",
+    "spacing applies at once": "pass",
+    "order applies at once": "pass",
+    "goes away on a click elsewhere": "fail"
+  }
+}
