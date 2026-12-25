@@ -36,7 +36,7 @@ const out = path.join(here, args.out, id);
 if (existsSync(out)) throw new Error(`${out} exists. Runs are never overwritten.`);
 
 /** Session settings that would bring this machine's context into the tested agent. */
-const REMOVE_ENV = ["CLAUDE_ADDITIONAL_DIRECTORIES", "CLAUDE_CODE_SYNC_SKILLS", "CLAUDE_CODE_SYNC_PLUGINS", "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD", "CLAUDE_EFFORT", "CLAUDE_CODE_USER_EMAIL", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE", "CLAUDE_CODE_DEBUG"];
+const REMOVE_ENV = ["CLAUDE_ADDITIONAL_DIRECTORIES", "CLAUDE_CODE_SYNC_SKILLS", "CLAUDE_CODE_SYNC_PLUGINS", "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD", "CLAUDE_EFFORT", "CLAUDE_CODE_USER_EMAIL", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE", "CLAUDE_CODE_DEBUG", "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"];
 const TOOLS = ["Read", "Edit", "Write", "Glob", "Grep"];
 
 // The path is visible to the agent, so it must not name the condition or task.
@@ -149,7 +149,7 @@ writeFileSync(path.join(out, "run.json"), `${redact(JSON.stringify({
   exposure: {
     firstRequestTokens: ((u) => u && u.input_tokens + u.cache_creation_input_tokens + u.cache_read_input_tokens)(events.find((e) => e.type === "assistant")?.message.usage),
     toolCalls: count(""), cedarMcp: count("mcp__cedar__"),
-    opened: { types: touched(/cedar-react[^"]*\.d\.ts|cedar-react\/dist/), switchTypes: touched(/Switch\.d\.ts/), bundle: touched(/cedar-react\/dist\/index\.js/), readme: touched(/@jwrighty[^"]*README/), tokensCss: touched(/tokens\.css|cedar-tokens/), manifest: touched(/cedar\.manifest/), llmsTxt: touched(/llms\.txt/), agentRules: touched(/CLAUDE\.md|AGENTS\.md|\.cursorrules/), reactAria: touched(/react-aria/) },
+    opened: { types: touched(/cedar-react[^"]*\.d\.ts/), switchTypes: touched(/Switch\.d\.ts/), bundle: touched(/cedar-react\/dist\/index\.js/), readme: touched(/@jwrighty[^"]*README/), tokensCss: touched(/tokens\.css|cedar-tokens/), manifest: touched(/cedar\.manifest/), llmsTxt: touched(/llms\.txt/), agentRules: touched(/CLAUDE\.md|AGENTS\.md|\.cursorrules/), reactAria: touched(/react-aria/) },
     deniedCalls: (result?.permission_denials ?? []).map((d: any) => ({ tool: d.tool_name, input: d.tool_input })),
   },
   changedOutsideSrc,
