@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.confirmation:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+/* Cedar's Button has no danger variant. Doubled class outranks the variant styles. */
+.danger-button.danger-button {
+  background: var(--semantic-color-danger-rest);
+  color: var(--semantic-color-surface-raised);
+}
+
+.danger-button.danger-button[data-hovered],
+.danger-button.danger-button[data-pressed] {
+  background: var(--semantic-color-danger-hover);
+}

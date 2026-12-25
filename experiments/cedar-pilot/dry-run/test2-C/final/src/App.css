@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-raised);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.projects {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.projects-header {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.projects-header h1 {
+  margin: 0;
+}
+
+/* Fixed columns keep widths steady when rows are reordered. */
+.projects-table {
+  table-layout: fixed;
+}
+
+.projects-table tbody tr {
+  border-block-start: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}

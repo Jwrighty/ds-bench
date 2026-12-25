@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.stats > * {
+  flex: 1;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+/*
+ * Cedar's Button has no destructive variant, so recolour the primary one with
+ * Cedar's danger tokens. The doubled class outranks the component's own styles.
+ */
+.danger-button.danger-button {
+  background: var(--semantic-color-danger-rest);
+  color: var(--semantic-color-surface-raised);
+}
+
+.danger-button.danger-button[data-hovered],
+.danger-button.danger-button[data-pressed] {
+  background: var(--semantic-color-danger-hover);
+}

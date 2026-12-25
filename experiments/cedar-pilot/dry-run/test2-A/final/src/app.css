@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+}
+
+/* Left-aligned, so the space beside the list is free for the view options. */
+.page {
+  max-inline-size: 40rem;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.list-header {
+  justify-content: space-between;
+}

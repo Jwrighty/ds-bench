@@ -1,0 +1,9 @@
+{
+  "renders": "pass",
+  "checks": {
+    "asks first": "pass",
+    "says what will be lost": "pass",
+    "backing out changes nothing": "pass",
+    "deletes when confirmed": "pass"
+  }
+}

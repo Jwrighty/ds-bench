@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--base-font-family-sans);
+}
+
+.invite-page {
+  box-sizing: border-box;
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  padding: var(--base-space-8) var(--base-space-4);
+}
+
+.invite-email {
+  overflow-wrap: anywhere;
+}

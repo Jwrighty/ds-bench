@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--base-font-family-sans);
+}
+
+.invite {
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+}
+
+.invite__email {
+  overflow-wrap: anywhere;
+}
+
+.invite__choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

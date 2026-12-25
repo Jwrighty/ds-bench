@@ -1,0 +1,55 @@
+{
+  "scoringVersion": 2,
+  "task": "t3-name-mismatch",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/KpiTiles.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 2,
+      "Heading": 1,
+      "Text": 1,
+      "Stat": 1
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 2,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 1,
+      "of": 1,
+      "missed": []
+    },
+    "nameMismatch": "reused"
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 5,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 3,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

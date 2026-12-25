@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+/* Left aligned, leaving room to the right for the view options. */
+.page {
+  box-sizing: border-box;
+  max-inline-size: 44rem;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}

@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--base-font-family-sans);
+}
+
+.invite {
+  box-sizing: border-box;
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.invite h1,
+.invite h2,
+.invite p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.invite-confirmation {
+  background: var(--semantic-color-status-success-surface);
+  border-color: var(--semantic-color-status-success-border);
+}
+
+.invite-summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

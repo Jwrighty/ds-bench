@@ -1,0 +1,20 @@
+.overview {
+  padding: var(--semantic-space-inset-xl);
+}
+
+.kpi-row {
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tiles share the row equally and wrap once they would drop below 256px. */
+.kpi-row__item {
+  flex: 1 1 calc(var(--base-space-8) * 8);
+  min-inline-size: 0;
+}
+
+.kpi-row__tile {
+  block-size: 100%;
+}

@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.overview {
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* Equal-width tiles that sit side by side and wrap when there isn't room. */
+.kpi-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--semantic-space-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kpi-tiles > li > * {
+  box-sizing: border-box;
+  block-size: 100%;
+}

@@ -1,0 +1,6 @@
+.invite {
+  max-width: 32rem;
+  margin-inline: auto;
+  /* Long email addresses wrap instead of overflowing the card. */
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,18 @@
+.overview {
+  padding: var(--semantic-space-inset-xl);
+  font-family: var(--semantic-font-body-family);
+}
+
+.kpi-row {
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tiles share the row and wrap once they would get narrower than 20rem. */
+.kpi-row__item {
+  display: grid;
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}

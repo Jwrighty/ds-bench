@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "checks": {
+    "shows every KPI": "pass",
+    "shows every comparison": "pass",
+    "sits side by side": "pass",
+    "wraps on a narrow screen": "pass",
+    "good and bad look different": "pass"
+  }
+}

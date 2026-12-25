@@ -1,0 +1,17 @@
+/* Kept narrow and start-aligned to leave room for the view options beside it. */
+.project-list {
+  max-width: 40rem;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.project-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+.project-list table {
+  width: 100%;
+}
