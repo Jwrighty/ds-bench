@@ -1,0 +1,13 @@
+/* Cedar styles its components but not the page around them. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 32rem;
+  margin-inline: auto;
+}

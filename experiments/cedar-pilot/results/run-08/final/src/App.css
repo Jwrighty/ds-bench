@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--component-dialog-padding);
+}
+
+/* Cedar's Button has no destructive variant; restyle it with danger tokens. */
+button.danger-button,
+button.danger-button[data-hovered],
+button.danger-button[data-pressed] {
+  background: var(--semantic-color-danger-rest);
+  color: var(--semantic-color-surface-raised);
+}
+
+button.danger-button[data-hovered]:not([data-disabled]) {
+  filter: brightness(0.9);
+}

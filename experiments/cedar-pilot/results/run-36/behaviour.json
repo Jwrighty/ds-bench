@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "checks": {
+    "starts with the right defaults": "pass",
+    "requires an email address": "pass",
+    "sends nothing early": "pass",
+    "shows who was invited": "pass",
+    "clears the form": "pass"
+  }
+}

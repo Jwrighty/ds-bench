@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+/* The margin left over on each side is where the view options open.
+   Keep in step with the media query in App.tsx. */
+.projects {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: var(--semantic-space-inset-xl);
+}
+
+.projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+@media (max-width: 42rem) {
+  .projects {
+    padding-inline: var(--semantic-space-inset-lg);
+  }
+}

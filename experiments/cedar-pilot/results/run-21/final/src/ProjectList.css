@@ -1,0 +1,15 @@
+/* Left-aligned and capped, leaving room for the view options beside the list. */
+.project-page {
+  box-sizing: border-box;
+  max-inline-size: calc(40rem + 2 * var(--semantic-space-inset-xl));
+  padding: var(--semantic-space-inset-xl);
+  font-family: var(--semantic-font-body-family);
+}
+
+.project-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}

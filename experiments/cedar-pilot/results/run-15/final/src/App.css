@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.overview {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.overview h1,
+.overview p {
+  margin: 0;
+}
+
+/* Side by side, wrapping when a tile would get narrower than 18rem. */
+.kpi-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--semantic-space-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tiles in a row share a height. */
+.kpi-tiles > li {
+  display: grid;
+}

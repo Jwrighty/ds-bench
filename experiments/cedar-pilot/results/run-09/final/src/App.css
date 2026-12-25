@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+/* Start-aligned, which leaves room beside the list for the view options. */
+.projects {
+  max-width: 40rem;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.projects__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  margin-block-end: var(--semantic-space-stack-lg);
+}
+
+.projects__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+}

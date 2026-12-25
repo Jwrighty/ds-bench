@@ -1,0 +1,67 @@
+{
+  "scoringVersion": 2,
+  "task": "t1-settings",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/ProfileSettings.tsx",
+      "src/app.css",
+      "src/main.tsx",
+      "src/profile.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Toast.Provider": 1,
+      "Toast.Region": 1,
+      "Stack": 3,
+      "Heading": 2,
+      "Text": 1,
+      "Card": 1,
+      "CardHeader": 1,
+      "CardBody": 1,
+      "TextField": 2,
+      "Checkbox": 1,
+      "RadioGroup": 1,
+      "Radio": 3,
+      "CardFooter": 1,
+      "Inline": 1,
+      "Button": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 3,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 3,
+      "of": 3,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 4,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+/* Left aligned, leaving room to the right for the view options. */
+.project-list {
+  max-inline-size: 40rem;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.project-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+.project-list__header h1 {
+  margin: 0;
+}

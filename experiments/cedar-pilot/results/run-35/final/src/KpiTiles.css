@@ -1,0 +1,13 @@
+.kpi-tiles {
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each tile grows to share the row, and wraps below its basis width. */
+.kpi-tiles__item {
+  display: grid;
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}

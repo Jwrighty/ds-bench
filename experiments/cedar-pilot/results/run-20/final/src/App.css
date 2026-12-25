@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--base-font-family-sans);
+}
+
+/* The 40rem column leaves side margins for the view options on wide screens. */
+.projects-page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.projects-header {
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Fixed columns, so reordering rows never changes their widths. */
+.projects-table {
+  width: 100%;
+  table-layout: fixed;
+}

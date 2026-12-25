@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+}
+
+.danger-zone {
+  align-items: flex-start;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+/* Cedar's Button has no danger variant, so this restyles it with Cedar's danger tokens. */
+button.danger-button {
+  background: var(--semantic-color-danger-rest);
+  color: var(--semantic-color-surface-raised);
+}
+
+button.danger-button[data-hovered],
+button.danger-button[data-pressed] {
+  background: var(--semantic-color-danger-hover);
+}

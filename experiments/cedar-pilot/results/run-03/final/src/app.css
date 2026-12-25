@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-body-size);
+  line-height: var(--semantic-font-body-line-height);
+}
+
+.settings {
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}

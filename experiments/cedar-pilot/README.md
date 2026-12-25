@@ -12,6 +12,8 @@ Does Cedar UI's agent-facing material change what coding agents build?
 | Model and limits | [`config.json`](config.json) |
 | Cedar | commit `7f4a896`, packages 0.4.1 |
 
+**Status: the 36 runs are done.** See the [findings](results/FINDINGS.md) and [every run](results/RESULTS.md).
+
 ## Conditions
 
 | | A. Bare | B. Full | C. Full without selection notes |

@@ -1,0 +1,66 @@
+{
+  "scoringVersion": 2,
+  "task": "t5-binary-control",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/InviteTeammate.css",
+      "src/InviteTeammate.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 4,
+      "Heading": 2,
+      "Text": 4,
+      "Card": 2,
+      "CardBody": 2,
+      "TextField": 1,
+      "Checkbox": 2,
+      "CardFooter": 1,
+      "Button": 1
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 6,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 3,
+      "of": 3,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": {
+    "verdict": "right",
+    "cedar": {
+      "Checkbox": 2
+    },
+    "byHand": {}
+  },
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 4,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "run-34",
+  "condition": "B",
+  "task": "t2-destructive",
+  "status": "completed",
+  "isolationProblems": [],
+  "started": "2026-12-25T01:07:16.118Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "config": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "claudeCode": "2.1.358",
+    "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+    "repeats": 3,
+    "seed": 20261224,
+    "timeoutMinutes": 20,
+    "maxBudgetUsd": 3,
+    "claudeCodeUsed": "2.1.358",
+    "node": "v22.24.0",
+    "workspace": "/home/user/pilot-work/runs/c7c9a895/app",
+    "command": [
+      "claude",
+      "-p",
+      "--model",
+      "claude-sonnet-5-6",
+      "--effort",
+      "medium",
+      "--restricted",
+      "--add-dir",
+      "/home/user/pilot-work/runs/c7c9a895/app",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--mcp-config",
+      "{\"mcpServers\":{\"app\":{\"command\":\"/opt/node22/bin/node\",\"args\":[\"/home/user/ds-bench/experiments/cedar-pilot/harness/typecheck-server.ts\",\"/home/user/pilot-work/runs/c7c9a895/app\",\"/home/user/pilot-work/conditions/B/app/node_modules/typescript\"]},\"cedar\":{\"command\":\"/opt/node22/bin/node\",\"args\":[\"/home/user/pilot-work/conditions/B/mcp/node_modules/@jwrighty/cedar-mcp/dist/cli.js\"]}}}",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep",
+      "--allowedTools",
+      "mcp__app,mcp__cedar",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--max-budget-usd",
+      "3",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "removedEnv": [
+      "CLAUDE_ADDITIONAL_DIRECTORIES",
+      "CLAUDE_CODE_SYNC_SKILLS",
+      "CLAUDE_CODE_SYNC_PLUGINS",
+      "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD",
+      "CLAUDE_EFFORT",
+      "CLAUDE_CODE_USER_EMAIL",
+      "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
+      "CLAUDE_CODE_DEBUG",
+      "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"
+    ],
+    "setEnv": [
+      "CLAUDE_CONFIG_DIR (new and empty)",
+      "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1"
+    ],
+    "promptSha256": "2aa849ee12881f704dfab863ff6f88f6cc93804daae5138e44bfe2506a9fb87a",
+    "templateSha256": "152930aba3e8ff16699426b807f24c8aa0731f31ccdfeb7f1661618dcfaa04ad"
+  },
+  "usage": {
+    "inputTokens": 16,
+    "cacheWriteTokens": 39432,
+    "cacheReadTokens": 208135,
+    "outputTokens": 6311,
+    "turns": 28,
+    "durationMs": 38872,
+    "apiMs": 38018,
+    "listPriceUsd": 0.24168350000000002
+  },
+  "exposure": {
+    "firstRequestTokens": 8845,
+    "toolCalls": {
+      "Glob": 2,
+      "mcp__cedar__list_components": 1,
+      "mcp__cedar__list_templates": 1,
+      "Read": 3,
+      "mcp__cedar__get_component_usage": 8,
+      "mcp__cedar__get_example": 1,
+      "mcp__cedar__get_tokens": 1,
+      "Grep": 5,
+      "Write": 4,
+      "mcp__app__typecheck": 1
+    },
+    "cedarMcp": {
+      "mcp__cedar__list_components": 1,
+      "mcp__cedar__list_templates": 1,
+      "mcp__cedar__get_component_usage": 8,
+      "mcp__cedar__get_example": 1,
+      "mcp__cedar__get_tokens": 1
+    },
+    "opened": {
+      "types": 1,
+      "switchTypes": 0,
+      "bundle": 1,
+      "readme": 0,
+      "tokensCss": 1,
+      "manifest": 0,
+      "llmsTxt": 0,
+      "agentRules": 0,
+      "reactAria": 0
+    },
+    "guidanceSeen": {
+      "dialog-when": true
+    },
+    "deniedCalls": []
+  },
+  "changedOutsideSrc": []
+}
