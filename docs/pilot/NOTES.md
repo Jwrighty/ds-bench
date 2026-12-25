@@ -12,23 +12,23 @@ Both binaries ran on the same checkouts, so **every difference below comes from 
 | --- | --- | --- | --- | --- |
 | Cedar UI | `7f4a896` | 96.5 → 96.5 | n/a | 30 |
 | Ant Design | `5079399` | 33.8 → 81.9 | n/a | 72 |
-| Astryx (core) | `5493a46` | timeout → 77.6 | 62.2 → 58.4 | 225 |
+| Astryx (core) | `5493a46` | timeout → 76.9 | 62.2 → 58.4 | 225 |
 | Primer | `4dca8fd` | 66.9 → 74 | 62.7 → 69.6 | 74 |
 | Mantine (core) | `25622f3` | crash → 71 | 42.7 → 58.1 | 326 |
 | Shopify Polaris (archived) | `3f7954a` | 70.2 → 69.8 | 68.2 → 61.9 | 118 |
 | MUI | `41c2e3b` | 63.3 → 69.8 | 46.3 → 45.6 | 148 |
-| Spectrum 2 | `5b5b089` | 68.9 → 68.7 | 56.6 → 57.2 | 211 |
-| Carbon | `ea5518f` | 69.9 → 68 | 71.6 → 64.5 | 292 |
-| Fluent UI v9 | `2a7b620` | timeout → 67 | 54.2 → 23.4 | 256 |
+| Spectrum 2 | `5b5b089` | 68.9 → 68.3 | 56.6 → 57 | 211 |
+| Carbon | `ea5518f` | 69.9 → 67.9 | 71.6 → 64.5 | 292 |
+| Fluent UI v9 | `2a7b620` | timeout → 66.9 | 54.2 → 23.4 | 256 |
 | Radix Themes | `1faff10` | 39.8 → 44.9 | 35.1 → 29 | 63 |
-| Chakra UI | `da2c108` | timeout → 44.2 | 36.9 → 34.7 | 896 |
+| Chakra UI | `da2c108` | timeout → 43.9 | 36.9 → 34.7 | 896 |
 | shadcn/ui | `3f0c4ac` | not supported | not supported | — |
 
 "Timeout" means over 100 seconds. With v0.4, all 24 runs finish in about 22 seconds in total, running four at a time. For Astryx, Fluent, and Spectrum, the v0.4 root run used `--package`.
 
 ### What the wider set showed
 
-- **Audit the root.** Package-folder scores are 8 to 44 points lower for every system except Carbon (3.5) and Primer (4.4), because docs, examples, and agent files live elsewhere in the repository. The report now says so.
+- **Audit the root.** Package-folder scores are 8 to 44 points lower for every system except Carbon (3.4) and Primer (4.4), because docs, examples, and agent files live elsewhere in the repository. The report now says so.
 - **Usage guidance is the most common gap.** Only Cedar (29/30) and Ant Design (66/72) say when to use most of their components. Polaris (36/118) and Astryx (69/225) follow; the other systems are at 17% or lower. Guidance phrased differently is not detected, so the true figures are higher.
 - **Manifests are rare in source checkouts.** Cedar, Primer (68/74), and Astryx have one. Everyone else is at or near zero.
 - **`api.types-resolve` almost never runs.** It was N/A for 11 of the 12 supported systems because source checkouts have no build output. It is a critical check, so this is the largest hole in the rubric.

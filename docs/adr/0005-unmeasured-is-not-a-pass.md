@@ -33,7 +33,7 @@ The rubric was calibrated on four systems. Running the v0.3 binary on current ch
 
 - **The category still separates systems.** Scores run from 0 to 91.1. Its spread (standard deviation 24.5) is the second widest, after Agent metadata (27.9).
 - **The exact number matters little.** Moving 5 points to or from Docs & examples shifts no composite by more than 3.5 and only reorders systems already within about 4 points of each other.
-- **Removing it would hide a real gap.** Rolling the full weight into Docs & examples, the fallback in ADR 0003, raises composites by up to 10.3 points.
+- **Removing it would hide a real gap.** Rolling the full weight into Docs & examples, the fallback in ADR 0003, raises composites by up to 10 points.
 - **Raising it is not justified either.** The check misses guidance that is phrased differently, so a higher weight would amplify a known blind spot.
 
 This shows the weight is stable, not that it is correct. Only a behavioural test can show that. Revisit it when one exists.

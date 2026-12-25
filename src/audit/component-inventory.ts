@@ -59,8 +59,12 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
   }
 
   const symbols = new Map<string, ExportedSymbol>();
+  // Without a readable entry point, every export in the package is a candidate. Siblings are not:
+  // their components belong to another package.
+  const packageRoot = publicPackage?.rootRelativePath ?? "";
+  const packageFiles = files.filter((file) => packageRoot === "" || file.relativePath.startsWith(`${packageRoot}/`));
 
-  for (const file of files.filter((file) => !isExampleCarrier(file.relativePath))) {
+  for (const file of packageFiles.filter((file) => !isExampleCarrier(file.relativePath))) {
     const declarationPattern =
       /(?<comment>\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*(?:\/\/[^\n]*\n\s*)*)?\bexport\s+(?:declare\s+)?(?<kind>function|class|const|let|var|type|interface)\s+(?<name>[A-Za-z_$][A-Za-z0-9_$]*)\b/g;
 
@@ -114,6 +118,9 @@ export function getPublicPackage(files: TextFile[], packageName = selectedPackag
     if (!selected) {
       const available = candidates.filter((candidate) => candidate.componentCount > 0).map((candidate) => candidate.name);
       throw new Error(`Package ${packageName} was not found. Packages exporting components: ${available.join(", ") || "none"}`);
+    }
+    if (selected.sourceEntryRelativePaths.length === 0) {
+      throw new Error(`The entry point of ${packageName} does not resolve to source in this checkout, so its exports cannot be listed.`);
     }
     return toPublicPackage(selected);
   }
@@ -429,11 +436,16 @@ function findDeclaredSymbol(file: TextFile, name: string, resolution: SymbolReso
 }
 
 /** Follows `export default X` (and wrappers such as `export default forwardRef(X)`) to X's declaration. */
-function findDefaultExport(file: TextFile, resolution: SymbolResolution): ExportedSymbol | null {
+function findDefaultExport(file: TextFile, resolution: SymbolResolution, visited = new Set<TextFile>()): ExportedSymbol | null {
+  if (visited.has(file)) {
+    return null;
+  }
+  visited.add(file);
+
   const reExport = /\bexport\s*\{\s*default\s*\}\s*from\s*["']([^"']+)["']/.exec(file.content)?.[1];
   if (reExport) {
     const sourceFile = resolveSourceFile(file.relativePath, reExport, resolution);
-    return sourceFile && sourceFile !== file ? findDefaultExport(sourceFile, resolution) : null;
+    return sourceFile ? findDefaultExport(sourceFile, resolution, visited) : null;
   }
 
   const inline = /\bexport\s+default\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_$][\w$]*)/.exec(file.content)?.[1];
@@ -453,8 +465,8 @@ function findDefaultExport(file: TextFile, resolution: SymbolResolution): Export
     const importPattern = new RegExp(`\\bimport\\s+${escapeRegExp(identifier)}\\b[^;]*?from\\s*["']([^"']+)["']`);
     const source = importPattern.exec(file.content)?.[1];
     const sourceFile = source ? resolveSourceFile(file.relativePath, source, resolution) : null;
-    if (sourceFile && sourceFile !== file) {
-      return findDefaultExport(sourceFile, resolution);
+    if (sourceFile) {
+      return findDefaultExport(sourceFile, resolution, visited);
     }
   }
 
@@ -512,7 +524,7 @@ const DOC_COMMENT = String.raw`/\*\*(?:(?!\*/)[\s\S])*\*/\s*(?://[^\n]*\n\s*)*`;
 function findLeadingCommentForName(content: string, name: string): string {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `${DOC_COMMENT}(?:export\\s+)?(?:declare\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `${DOC_COMMENT}(?:export\\s+(?:default\\s+)?)?(?:declare\\s+)?(?:async\\s+)?(?:function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   return declaration.exec(content)?.[0] ?? "";
 }
@@ -520,7 +532,7 @@ function findLeadingCommentForName(content: string, name: string): string {
 function findLocalDeclaration(file: TextFile, name: string): ExportedSymbol | null {
   const escapedName = escapeRegExp(name);
   const declaration = new RegExp(
-    `(?<comment>${DOC_COMMENT})?\\b(?:export\\s+)?(?:declare\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
+    `(?<comment>${DOC_COMMENT})?\\b(?:export\\s+(?:default\\s+)?)?(?:declare\\s+)?(?:async\\s+)?(?<kind>function|class|const|let|var|type|interface)\\s+${escapedName}\\b`,
   );
   const match = declaration.exec(file.content);
   if (!match) {

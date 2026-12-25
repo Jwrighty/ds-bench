@@ -1,7 +1,7 @@
 ds-bench audit chakra-ui
 
 DS Bench Audit: chakra-ui
-Score: 44.2 / 100 - Not agent-ready
+Score: 43.9 / 100 - Not agent-ready
 Applicable Checks: 17 / 19 (2 N/A)
 Target: chakra
 Inventory: 896 exported components from @chakra-ui/react
@@ -11,7 +11,7 @@ Carriers: CSS files, Storybook stories/MDX, TypeScript exports, agent metadata f
 Category Scores
 Category                Score  Checks           
 ----------------------  -----  -----------------
-Docs & examples          49.3  4/4
+Docs & examples          48.5  4/4
 API clarity              57.3  3/4
 Usage guidance           10.3  3/3
 Token hygiene              50  2/3
@@ -22,8 +22,8 @@ Legend: redistributed = N/A category weight moved to applicable categories.
 
 Top Findings
 1. [critical] docs.usage-examples
-   152/896 exported components have importable usage examples
-   Missing: 744 total; showing 8.
+   136/896 exported components have importable usage examples
+   Missing: 760 total; showing 8.
      AccordionContext
      AccordionItem
      AccordionItemBody
@@ -32,11 +32,11 @@ Top Findings
      AccordionItemIndicator
      AccordionItemTrigger
      AccordionPropsProvider
-   Run with --verbose to see all 744.
+   Run with --verbose to see all 760.
    Fix: Add one canonical story/example per component.
 
 2. [critical] docs.example-imports-real
-   4058/4059 example component imports resolve against exported components
+   3948/3949 example component imports resolve against exported components
    Unresolved: App
    Fix: Correct or delete examples with dead imports.
 
@@ -62,7 +62,7 @@ Top Findings
    Fix: Add TSDoc descriptions to public props, starting with the most-used components.
 
 5. [warning] docs.undocumented-exports
-   1887 exported symbols have no documentation evidence: AbsoluteCenterProps, AccordionContext,
+   1905 exported symbols have no documentation evidence: AbsoluteCenterProps, AccordionContext,
    AccordionFocusChangeDetails, AccordionItem, AccordionItemBody, AccordionItemBodyProps, AccordionItemContent,
    AccordionItemContentProps, AccordionItemContext, AccordionItemIndicator, AccordionItemIndicatorProps,
    AccordionItemProps, AccordionItemTrigger, AccordionItemTriggerProps, AccordionPropsProvider, AccordionRoot,
@@ -135,14 +135,15 @@ Top Findings
    ColorPickerTransparencyGridProps, ColorPickerTrigger, ColorPickerTriggerProps, ColorPickerValueChangeDetails,
    ColorPickerValueSwatch, ColorPickerValueSwatchProps, ColorPickerValueText, ColorPickerValueTextProps,
    ColorPickerView, ColorPickerViewProps, ColorSwatchBaseProps, ColorSwatchMixProps, ColorSwatchProps,
-   ColorSwatchPropsProvider, ComboboxClearTrigger, ComboboxClearTriggerProps, ComboboxContentProps,
-   ComboboxContext, ComboboxControlProps, ComboboxEmptyProps, ComboboxFocusOutsideEvent,
-   ComboboxHighlightChangeDetails, ComboboxIndicatorGroup, ComboboxIndicatorGroupProps, ComboboxInputProps,
-   ComboboxInputValueChangeDetails, ComboboxInteractOutsideEvent, ComboboxItemContext, ComboboxItemGroup,
-   ComboboxItemGroupLabel, ComboboxItemGroupLabelProps, ComboboxItemGroupProps, ComboboxItemIndicator,
-   ComboboxItemIndicatorProps, ComboboxItemProps, ComboboxItemText, ComboboxItemTextProps, ComboboxLabelProps,
-   ComboboxList, ComboboxListProps, ComboboxOpenChangeDetails, ComboboxPointerDownOutsideEvent,
-   ComboboxPositioner, ComboboxPositionerProps, ComboboxPropsProvider, ComboboxRootProps, ComboboxRootProvider,
+   ColorSwatchPropsProvider, ComboboxClearTrigger, ComboboxClearTriggerProps, ComboboxContent,
+   ComboboxContentProps, ComboboxContext, ComboboxControl, ComboboxControlProps, ComboboxEmpty,
+   ComboboxEmptyProps, ComboboxFocusOutsideEvent, ComboboxHighlightChangeDetails, ComboboxIndicatorGroup,
+   ComboboxIndicatorGroupProps, ComboboxInput, ComboboxInputProps, ComboboxInputValueChangeDetails,
+   ComboboxInteractOutsideEvent, ComboboxItem, ComboboxItemContext, ComboboxItemGroup, ComboboxItemGroupLabel,
+   ComboboxItemGroupLabelProps, ComboboxItemGroupProps, ComboboxItemIndicator, ComboboxItemIndicatorProps,
+   ComboboxItemProps, ComboboxItemText, ComboboxItemTextProps, ComboboxLabel, ComboboxLabelProps, ComboboxList,
+   ComboboxListProps, ComboboxOpenChangeDetails, ComboboxPointerDownOutsideEvent, ComboboxPositioner,
+   ComboboxPositionerProps, ComboboxPropsProvider, ComboboxRoot, ComboboxRootProps, ComboboxRootProvider,
    ComboboxRootProviderProps, ComboboxSelectionDetails, ComboboxTrigger, ComboboxTriggerProps,
    ComboboxValueChangeDetails, CommandClearTrigger, CommandClearTriggerProps, CommandContext, CommandControl,
    CommandControlProps, CommandDialog, CommandDialogBackdrop, CommandDialogBackdropProps, CommandDialogContent,
@@ -259,72 +260,74 @@ Top Findings
    LocaleProviderProps, MarkProps, MarkPropsProvider, MarqueeContent, MarqueeContentProps, MarqueeEdge,
    MarqueeEdgeProps, MarqueeItem, MarqueeItemProps, MarqueePropsProvider, MarqueeRoot, MarqueeRootProps,
    MarqueeRootProvider, MarqueeRootProviderProps, MarqueeViewport, MarqueeViewportProps, MenuArrow,
-   MenuArrowProps, MenuArrowTip, MenuArrowTipProps, MenuCheckboxItem, MenuCheckboxItemProps, MenuContentProps,
-   MenuContext, MenuContextTrigger, MenuContextTriggerProps, MenuFocusOutsideEvent, MenuHighlightChangeDetails,
-   MenuIndicator, MenuIndicatorProps, MenuInteractOutsideEvent, MenuItemCommand, MenuItemCommandProps,
-   MenuItemContext, MenuItemGroup, MenuItemGroupLabel, MenuItemGroupLabelProps, MenuItemGroupProps,
-   MenuItemIndicator, MenuItemIndicatorProps, MenuItemProps, MenuItemText, MenuItemTextProps,
-   MenuOpenChangeDetails, MenuPointerDownOutsideEvent, MenuPositioner, MenuPositionerProps, MenuPropsProvider,
-   MenuRadioItem, MenuRadioItemGroup, MenuRadioItemGroupProps, MenuRadioItemProps, MenuRootProps,
-   MenuRootProvider, MenuRootProviderProps, MenuSelectionDetails, MenuSeparator, MenuSeparatorProps,
-   MenuTriggerItem, MenuTriggerItemProps, MenuTriggerProps, MenuValueChangeDetails, mergeConfigs, mergeProps,
-   mergeRefs, NativeSelectField, NativeSelectFieldProps, NativeSelectIndicator, NativeSelectIndicatorProps,
-   NativeSelectPropsProvider, NativeSelectRoot, NativeSelectRootProps, NavigationMenuArrow,
-   NavigationMenuArrowProps, NavigationMenuContent, NavigationMenuContentProps, NavigationMenuContext,
-   NavigationMenuIndicator, NavigationMenuIndicatorProps, NavigationMenuItem, NavigationMenuItemIndicator,
-   NavigationMenuItemIndicatorProps, NavigationMenuItemProps, NavigationMenuLink, NavigationMenuLinkProps,
-   NavigationMenuList, NavigationMenuListProps, NavigationMenuPropsProvider, NavigationMenuRoot,
-   NavigationMenuRootProps, NavigationMenuRootProvider, NavigationMenuRootProviderProps, NavigationMenuTrigger,
-   NavigationMenuTriggerIndicator, NavigationMenuTriggerIndicatorProps, NavigationMenuTriggerProps,
-   NavigationMenuValueChangeDetails, NavigationMenuViewport, NavigationMenuViewportPositioner,
-   NavigationMenuViewportPositionerProps, NavigationMenuViewportProps, NumberInputContext,
-   NumberInputControlProps, NumberInputDecrementTrigger, NumberInputDecrementTriggerProps,
-   NumberInputFocusChangeDetails, NumberInputIncrementTrigger, NumberInputIncrementTriggerProps,
-   NumberInputInput, NumberInputInputProps, NumberInputLabel, NumberInputLabelProps, NumberInputPropsProvider,
-   NumberInputRoot, NumberInputRootProps, NumberInputRootProvider, NumberInputRootProviderProps,
-   NumberInputScrubber, NumberInputScrubberProps, NumberInputValueChangeDetails, NumberInputValueInvalidDetails,
-   NumberInputValueText, NumberInputValueTextProps, OverlayOptions, PaginationContext, PaginationEllipsis,
-   PaginationEllipsisProps, PaginationItem, PaginationItemProps, PaginationItemsProps, PaginationNextTrigger,
-   PaginationNextTriggerProps, PaginationPageChangeDetails, PaginationPageSizeChangeDetails, PaginationPageText,
+   MenuArrowProps, MenuArrowTip, MenuArrowTipProps, MenuCheckboxItem, MenuCheckboxItemProps, MenuContent,
+   MenuContentProps, MenuContext, MenuContextTrigger, MenuContextTriggerProps, MenuFocusOutsideEvent,
+   MenuHighlightChangeDetails, MenuIndicator, MenuIndicatorProps, MenuInteractOutsideEvent, MenuItem,
+   MenuItemCommand, MenuItemCommandProps, MenuItemContext, MenuItemGroup, MenuItemGroupLabel,
+   MenuItemGroupLabelProps, MenuItemGroupProps, MenuItemIndicator, MenuItemIndicatorProps, MenuItemProps,
+   MenuItemText, MenuItemTextProps, MenuOpenChangeDetails, MenuPointerDownOutsideEvent, MenuPositioner,
+   MenuPositionerProps, MenuPropsProvider, MenuRadioItem, MenuRadioItemGroup, MenuRadioItemGroupProps,
+   MenuRadioItemProps, MenuRoot, MenuRootProps, MenuRootProvider, MenuRootProviderProps, MenuSelectionDetails,
+   MenuSeparator, MenuSeparatorProps, MenuTrigger, MenuTriggerItem, MenuTriggerItemProps, MenuTriggerProps,
+   MenuValueChangeDetails, mergeConfigs, mergeProps, mergeRefs, NativeSelectField, NativeSelectFieldProps,
+   NativeSelectIndicator, NativeSelectIndicatorProps, NativeSelectPropsProvider, NativeSelectRoot,
+   NativeSelectRootProps, NavigationMenuArrow, NavigationMenuArrowProps, NavigationMenuContent,
+   NavigationMenuContentProps, NavigationMenuContext, NavigationMenuIndicator, NavigationMenuIndicatorProps,
+   NavigationMenuItem, NavigationMenuItemIndicator, NavigationMenuItemIndicatorProps, NavigationMenuItemProps,
+   NavigationMenuLink, NavigationMenuLinkProps, NavigationMenuList, NavigationMenuListProps,
+   NavigationMenuPropsProvider, NavigationMenuRoot, NavigationMenuRootProps, NavigationMenuRootProvider,
+   NavigationMenuRootProviderProps, NavigationMenuTrigger, NavigationMenuTriggerIndicator,
+   NavigationMenuTriggerIndicatorProps, NavigationMenuTriggerProps, NavigationMenuValueChangeDetails,
+   NavigationMenuViewport, NavigationMenuViewportPositioner, NavigationMenuViewportPositionerProps,
+   NavigationMenuViewportProps, NumberInputContext, NumberInputControlProps, NumberInputDecrementTrigger,
+   NumberInputDecrementTriggerProps, NumberInputFocusChangeDetails, NumberInputIncrementTrigger,
+   NumberInputIncrementTriggerProps, NumberInputInput, NumberInputInputProps, NumberInputLabel,
+   NumberInputLabelProps, NumberInputPropsProvider, NumberInputRoot, NumberInputRootProps,
+   NumberInputRootProvider, NumberInputRootProviderProps, NumberInputScrubber, NumberInputScrubberProps,
+   NumberInputValueChangeDetails, NumberInputValueInvalidDetails, NumberInputValueText,
+   NumberInputValueTextProps, OverlayOptions, PaginationContext, PaginationEllipsis, PaginationEllipsisProps,
+   PaginationItem, PaginationItemProps, PaginationItemsProps, PaginationNextTrigger, PaginationNextTriggerProps,
+   PaginationPageChangeDetails, PaginationPageSizeChangeDetails, PaginationPageText,
    PaginationPageTextFormatDetails, PaginationPageTextFormatFn, PaginationPageTextProps, PaginationPrevTrigger,
    PaginationPrevTriggerProps, PaginationPropsProvider, PaginationRoot, PaginationRootProps,
-   PaginationRootProvider, PaginationRootProviderProps, PatchHtmlProps, PinInputContext, PinInputControl,
-   PinInputControlProps, PinInputHiddenInput, PinInputInput, PinInputInputProps, PinInputLabel,
+   PaginationRootProvider, PaginationRootProviderProps, parseDate, PatchHtmlProps, PinInputContext,
+   PinInputControl, PinInputControlProps, PinInputHiddenInput, PinInputInput, PinInputInputProps, PinInputLabel,
    PinInputLabelProps, PinInputPropsProvider, PinInputRoot, PinInputRootProps, PinInputRootProvider,
    PinInputRootProviderProps, PinInputValueChangeDetails, plainTextAdapter, PolymorphicProps, PopoverAnchor,
-   PopoverAnchorProps, PopoverArrow, PopoverArrowProps, PopoverArrowTip, PopoverArrowTipProps, PopoverBodyProps,
-   PopoverCloseTrigger, PopoverCloseTriggerProps, PopoverContentProps, PopoverContext, PopoverDescription,
-   PopoverDescriptionProps, PopoverFocusOutsideEvent, PopoverFooter, PopoverFooterProps, PopoverHeader,
-   PopoverHeaderProps, PopoverInteractOutsideEvent, PopoverOpenChangeDetails, PopoverPointerDownOutsideEvent,
-   PopoverPositioner, PopoverPositionerProps, PopoverPropsProvider, PopoverRootProps, PopoverRootProvider,
-   PopoverRootProviderProps, PopoverTitle, PopoverTitleProps, PopoverTriggerProps, PortalProps, PresenceProps,
-   ProgressCircleCircle, ProgressCircleCircleProps, ProgressCircleContext, ProgressCircleLabel,
-   ProgressCircleLabelProps, ProgressCirclePropsProvider, ProgressCircleRange, ProgressCircleRangeProps,
-   ProgressCircleRoot, ProgressCircleRootProps, ProgressCircleRootProvider, ProgressCircleRootProviderProps,
-   ProgressCircleTrack, ProgressCircleTrackProps, ProgressCircleValueText, ProgressCircleValueTextProps,
-   ProgressContext, ProgressLabel, ProgressLabelProps, ProgressPropsProvider, ProgressRange, ProgressRangeProps,
-   ProgressRoot, ProgressRootProps, ProgressRootProvider, ProgressRootProviderProps, ProgressTrack,
-   ProgressTrackProps, ProgressValueText, ProgressValueTextProps, QrCodeFrame, QrCodeFrameProps, QrCodeOverlay,
-   QrCodeOverlayProps, QrCodePattern, QrCodePatternProps, QrCodePropsProvider, QrCodeRoot, QrCodeRootProps,
-   QrCodeRootProvider, Quote, QuoteProps, RadioCardContext, RadioCardItem, RadioCardItemAddon,
-   RadioCardItemAddonProps, RadioCardItemContent, RadioCardItemContentProps, RadioCardItemControl,
-   RadioCardItemControlProps, RadioCardItemDescription, RadioCardItemDescriptionProps, RadioCardItemHiddenInput,
-   RadioCardItemIndicator, RadioCardItemIndicatorProps, RadioCardItemProps, RadioCardItemText,
-   RadioCardItemTextProps, RadioCardLabel, RadioCardLabelProps, RadioCardPropsProvider, RadioCardRoot,
-   RadioCardRootProps, RadioCardRootProvider, RadioCardRootProviderProps, RadioCardValueChangeDetails,
-   RadioGroupContext, RadioGroupItem, RadioGroupItemControl, RadioGroupItemControlProps,
-   RadioGroupItemHiddenInput, RadioGroupItemIndicator, RadioGroupItemProps, RadioGroupItemText,
-   RadioGroupItemTextProps, RadioGroupLabel, RadioGroupLabelProps, RadioGroupPropsProvider, RadioGroupRoot,
-   RadioGroupRootProps, RadioGroupRootProvider, RadioGroupRootProviderProps, RadioGroupValueChangeDetails,
-   RadiomarkProps, RatingGroupContext, RatingGroupControl, RatingGroupControlProps, RatingGroupHiddenInput,
-   RatingGroupHoverChangeDetails, RatingGroupItem, RatingGroupItemContext, RatingGroupItemIndicator,
-   RatingGroupItemIndicatorProps, RatingGroupItemProps, RatingGroupItems, RatingGroupItemsProps,
-   RatingGroupLabel, RatingGroupLabelProps, RatingGroupPropsProvider, RatingGroupRoot, RatingGroupRootProps,
-   RatingGroupRootProvider, RatingGroupRootProviderProps, RatingGroupValueChangeDetails, RecipeKey, RecipeProps,
-   RecipePropsProvider, RootNode, ScrollAreaContent, ScrollAreaContentProps, ScrollAreaContext,
-   ScrollAreaCorner, ScrollAreaCornerProps, ScrollAreaPropsProvider, ScrollAreaRoot, ScrollAreaRootProps,
-   ScrollAreaRootProvider, ScrollAreaRootProviderProps, ScrollAreaScrollbar, ScrollAreaScrollbarProps,
-   ScrollAreaThumb, ScrollAreaThumbProps, ScrollAreaViewport, ScrollAreaViewportProps, SegmentGroupContext,
+   PopoverAnchorProps, PopoverArrow, PopoverArrowProps, PopoverArrowTip, PopoverArrowTipProps, PopoverBody,
+   PopoverBodyProps, PopoverCloseTrigger, PopoverCloseTriggerProps, PopoverContent, PopoverContentProps,
+   PopoverContext, PopoverDescription, PopoverDescriptionProps, PopoverFocusOutsideEvent, PopoverFooter,
+   PopoverFooterProps, PopoverHeader, PopoverHeaderProps, PopoverInteractOutsideEvent, PopoverOpenChangeDetails,
+   PopoverPointerDownOutsideEvent, PopoverPositioner, PopoverPositionerProps, PopoverPropsProvider, PopoverRoot,
+   PopoverRootProps, PopoverRootProvider, PopoverRootProviderProps, PopoverTitle, PopoverTitleProps,
+   PopoverTrigger, PopoverTriggerProps, PortalProps, PresenceProps, ProgressCircleCircle,
+   ProgressCircleCircleProps, ProgressCircleContext, ProgressCircleLabel, ProgressCircleLabelProps,
+   ProgressCirclePropsProvider, ProgressCircleRange, ProgressCircleRangeProps, ProgressCircleRoot,
+   ProgressCircleRootProps, ProgressCircleRootProvider, ProgressCircleRootProviderProps, ProgressCircleTrack,
+   ProgressCircleTrackProps, ProgressCircleValueText, ProgressCircleValueTextProps, ProgressContext,
+   ProgressLabel, ProgressLabelProps, ProgressPropsProvider, ProgressRange, ProgressRangeProps, ProgressRoot,
+   ProgressRootProps, ProgressRootProvider, ProgressRootProviderProps, ProgressTrack, ProgressTrackProps,
+   ProgressValueText, ProgressValueTextProps, QrCodeFrame, QrCodeFrameProps, QrCodeOverlay, QrCodeOverlayProps,
+   QrCodePattern, QrCodePatternProps, QrCodePropsProvider, QrCodeRoot, QrCodeRootProps, QrCodeRootProvider,
+   Quote, QuoteProps, RadioCardContext, RadioCardItem, RadioCardItemAddon, RadioCardItemAddonProps,
+   RadioCardItemContent, RadioCardItemContentProps, RadioCardItemControl, RadioCardItemControlProps,
+   RadioCardItemDescription, RadioCardItemDescriptionProps, RadioCardItemHiddenInput, RadioCardItemIndicator,
+   RadioCardItemIndicatorProps, RadioCardItemProps, RadioCardItemText, RadioCardItemTextProps, RadioCardLabel,
+   RadioCardLabelProps, RadioCardPropsProvider, RadioCardRoot, RadioCardRootProps, RadioCardRootProvider,
+   RadioCardRootProviderProps, RadioCardValueChangeDetails, RadioGroupContext, RadioGroupItem,
+   RadioGroupItemControl, RadioGroupItemControlProps, RadioGroupItemHiddenInput, RadioGroupItemIndicator,
+   RadioGroupItemProps, RadioGroupItemText, RadioGroupItemTextProps, RadioGroupLabel, RadioGroupLabelProps,
+   RadioGroupPropsProvider, RadioGroupRoot, RadioGroupRootProps, RadioGroupRootProvider,
+   RadioGroupRootProviderProps, RadioGroupValueChangeDetails, RadiomarkProps, RatingGroupContext,
+   RatingGroupControl, RatingGroupControlProps, RatingGroupHiddenInput, RatingGroupHoverChangeDetails,
+   RatingGroupItem, RatingGroupItemContext, RatingGroupItemIndicator, RatingGroupItemIndicatorProps,
+   RatingGroupItemProps, RatingGroupItems, RatingGroupItemsProps, RatingGroupLabel, RatingGroupLabelProps,
+   RatingGroupPropsProvider, RatingGroupRoot, RatingGroupRootProps, RatingGroupRootProvider,
+   RatingGroupRootProviderProps, RatingGroupValueChangeDetails, RecipeKey, RecipeProps, RecipePropsProvider,
+   RootNode, ScrollAreaContent, ScrollAreaContentProps, ScrollAreaContext, ScrollAreaCorner,
+   ScrollAreaCornerProps, ScrollAreaPropsProvider, ScrollAreaRoot, ScrollAreaRootProps, ScrollAreaRootProvider,
+   ScrollAreaRootProviderProps, ScrollAreaScrollbar, ScrollAreaScrollbarProps, ScrollAreaThumb,
+   ScrollAreaThumbProps, ScrollAreaViewport, ScrollAreaViewportProps, SegmentGroupContext,
    SegmentGroupIndicator, SegmentGroupIndicatorProps, SegmentGroupItem, SegmentGroupItemContext,
    SegmentGroupItemHiddenInput, SegmentGroupItemProps, SegmentGroupItemsProps, SegmentGroupItemText,
    SegmentGroupItemTextProps, SegmentGroupPropsProvider, SegmentGroupRoot, SegmentGroupRootProps,
@@ -380,36 +383,37 @@ Top Findings
    TagsInputItemProps, TagsInputItemsProps, TagsInputItemText, TagsInputItemTextProps, TagsInputLabel,
    TagsInputLabelProps, TagsInputPropsProvider, TagsInputRoot, TagsInputRootProps, TagsInputRootProvider,
    TagsInputRootProviderProps, TagsInputValidityChangeDetails, TagsInputValueChangeDetails, TagStartElement,
-   TagStartElementProps, TextareaProps, TextareaPropsProvider, TextProps, TextPropsProvider, TextStyles,
-   ThemeProps, ThemingConfig, TimelineConnector, TimelineConnectorProps, TimelineContent, TimelineContentProps,
-   TimelineDescription, TimelineDescriptionProps, TimelineIndicator, TimelineIndicatorProps, TimelineItem,
-   TimelineItemProps, TimelineRoot, TimelineRootProps, TimelineRootPropsProvider, TimelineSeparator,
-   TimelineSeparatorProps, TimelineTitle, TimelineTitleProps, ToastActionTrigger, ToastActionTriggerProps,
-   ToastCloseTrigger, ToastCloseTriggerProps, ToastDescription, ToastDescriptionProps, ToasterProps,
-   ToastIndicator, ToastIndicatorProps, ToastOptions, ToastPromiseOptions, ToastRoot, ToastRootProps,
-   ToastStatusChangeDetails, ToastStoreProps, ToastTitle, ToastTitleProps, ToggleContext, ToggleIndicator,
-   ToggleIndicatorProps, TogglePropsProvider, ToggleRoot, ToggleRootBaseProps, ToggleRootProps, Token,
-   TokenInterface, TooltipArrow, TooltipArrowProps, TooltipArrowTip, TooltipArrowTipProps, TooltipContent,
-   TooltipContext, TooltipOpenChangeDetails, TooltipPositioner, TooltipPositionerProps, TooltipPropsProvider,
-   TooltipRoot, TooltipRootProps, TooltipRootProvider, TooltipRootProviderProps, TooltipTrigger,
-   TooltipTriggerProps, TourActions, TourActionsProps, TourActionTrigger, TourActionTriggerProps, TourArrow,
-   TourArrowProps, TourArrowTip, TourArrowTipProps, TourBackdrop, TourBackdropProps, TourCloseTrigger,
-   TourCloseTriggerProps, TourContent, TourContentProps, TourContext, TourControl, TourControlProps,
-   TourDescription, TourDescriptionProps, TourPositioner, TourPositionerProps, TourProgressText,
-   TourProgressTextProps, TourPropsProvider, TourRoot, TourRootBaseProps, TourRootProps, TourSpotlight,
-   TourSpotlightProps, TourStatusChangeDetails, TourStepAction, TourStepChangeDetails, TourTitle,
-   TourTitleProps, TreeCollection, TreeCollectionOptions, TreeNode, TreeViewBranch, TreeViewBranchContent,
-   TreeViewBranchContentProps, TreeViewBranchControl, TreeViewBranchControlProps, TreeViewBranchIndentGuide,
-   TreeViewBranchIndentGuideProps, TreeViewBranchIndicator, TreeViewBranchIndicatorProps, TreeViewBranchProps,
-   TreeViewBranchText, TreeViewBranchTextProps, TreeViewBranchTrigger, TreeViewBranchTriggerProps,
-   TreeViewContext, TreeViewExpandedChangeDetails, TreeViewFocusChangeDetails, TreeViewItem,
-   TreeViewItemIndicator, TreeViewItemIndicatorProps, TreeViewItemProps, TreeViewItemText,
-   TreeViewItemTextProps, TreeViewLabel, TreeViewLabelProps, TreeViewLoadChildrenCompleteDetails,
-   TreeViewLoadChildrenDetails, TreeViewNode, TreeViewNodeCheckbox, TreeViewNodeCheckboxIndicator,
-   TreeViewNodeCheckboxIndicatorProps, TreeViewNodeCheckboxProps, TreeViewNodeContext, TreeViewNodeProps,
-   TreeViewNodeProvider, TreeViewNodeProviderProps, TreeViewNodeRenderProps, TreeViewNodeState, TreeViewRoot,
-   TreeViewRootProps, TreeViewRootProvider, TreeViewRootProviderProps, TreeViewSelectionChangeDetails,
-   TreeViewTree, TreeViewTreeProps, useAccordion, useAccordionContext, UseAccordionProps, UseAccordionReturn,
+   TagStartElementProps, TextareaProps, TextareaPropsProvider, TextProps, TextPropsProvider, TextStyle,
+   TextStyles, ThemeProps, ThemingConfig, TimelineConnector, TimelineConnectorProps, TimelineContent,
+   TimelineContentProps, TimelineDescription, TimelineDescriptionProps, TimelineIndicator,
+   TimelineIndicatorProps, TimelineItem, TimelineItemProps, TimelineRoot, TimelineRootProps,
+   TimelineRootPropsProvider, TimelineSeparator, TimelineSeparatorProps, TimelineTitle, TimelineTitleProps,
+   ToastActionTrigger, ToastActionTriggerProps, ToastCloseTrigger, ToastCloseTriggerProps, ToastDescription,
+   ToastDescriptionProps, ToasterProps, ToastIndicator, ToastIndicatorProps, ToastOptions, ToastPromiseOptions,
+   ToastRoot, ToastRootProps, ToastStatusChangeDetails, ToastStoreProps, ToastTitle, ToastTitleProps,
+   ToggleContext, ToggleIndicator, ToggleIndicatorProps, TogglePropsProvider, ToggleRoot, ToggleRootBaseProps,
+   ToggleRootProps, Token, TokenInterface, TooltipArrow, TooltipArrowProps, TooltipArrowTip,
+   TooltipArrowTipProps, TooltipContent, TooltipContentProps, TooltipContext, TooltipOpenChangeDetails,
+   TooltipPositioner, TooltipPositionerProps, TooltipPropsProvider, TooltipRoot, TooltipRootProps,
+   TooltipRootProvider, TooltipRootProviderProps, TooltipTrigger, TooltipTriggerProps, TourActions,
+   TourActionsProps, TourActionTrigger, TourActionTriggerProps, TourArrow, TourArrowProps, TourArrowTip,
+   TourArrowTipProps, TourBackdrop, TourBackdropProps, TourCloseTrigger, TourCloseTriggerProps, TourContent,
+   TourContentProps, TourContext, TourControl, TourControlProps, TourDescription, TourDescriptionProps,
+   TourPositioner, TourPositionerProps, TourProgressText, TourProgressTextProps, TourPropsProvider, TourRoot,
+   TourRootBaseProps, TourRootProps, TourSpotlight, TourSpotlightProps, TourStatusChangeDetails, TourStepAction,
+   TourStepChangeDetails, TourTitle, TourTitleProps, TreeCollection, TreeCollectionOptions, TreeNode,
+   TreeViewBranch, TreeViewBranchContent, TreeViewBranchContentProps, TreeViewBranchControl,
+   TreeViewBranchControlProps, TreeViewBranchIndentGuide, TreeViewBranchIndentGuideProps,
+   TreeViewBranchIndicator, TreeViewBranchIndicatorProps, TreeViewBranchProps, TreeViewBranchText,
+   TreeViewBranchTextProps, TreeViewBranchTrigger, TreeViewBranchTriggerProps, TreeViewContext,
+   TreeViewExpandedChangeDetails, TreeViewFocusChangeDetails, TreeViewItem, TreeViewItemIndicator,
+   TreeViewItemIndicatorProps, TreeViewItemProps, TreeViewItemText, TreeViewItemTextProps, TreeViewLabel,
+   TreeViewLabelProps, TreeViewLoadChildrenCompleteDetails, TreeViewLoadChildrenDetails, TreeViewNode,
+   TreeViewNodeCheckbox, TreeViewNodeCheckboxIndicator, TreeViewNodeCheckboxIndicatorProps,
+   TreeViewNodeCheckboxProps, TreeViewNodeContext, TreeViewNodeProps, TreeViewNodeProvider,
+   TreeViewNodeProviderProps, TreeViewNodeRenderProps, TreeViewNodeState, TreeViewRoot, TreeViewRootProps,
+   TreeViewRootProvider, TreeViewRootProviderProps, TreeViewSelectionChangeDetails, TreeViewTree,
+   TreeViewTreeProps, useAccordion, useAccordionContext, UseAccordionProps, UseAccordionReturn,
    useAccordionStyles, useActionBar, useActionBarContext, UseActionBarProps, UseActionBarReturn,
    useActionBarStyles, useAlertStyles, UseAsyncListProps, UseAsyncListReturn, useAvatarContext, UseAvatarProps,
    UseAvatarReturn, useAvatarStyles, useBlockquoteStyles, useBreadcrumbStyles, UseBreakpointOptions,
@@ -478,7 +482,7 @@ Top Findings
    apps/compositions/src/examples/carousel-basic.tsx, chakra via
    apps/compositions/src/examples/popover-size-table.tsx, ChakraProvider via
    apps/www/content/docs/get-started/migration.mdx, Checkbox via
-   apps/compositions/src/examples/action-bar-basic.tsx (+233 more); incidental mentions ignored: AccordionItem
+   apps/compositions/src/examples/action-bar-basic.tsx (+215 more); incidental mentions ignored: AccordionItem
    via apps/www/content/blog/05-refactoring-snippets.mdx, AccordionItemContent via
    apps/www/content/blog/05-refactoring-snippets.mdx, AccordionItemTrigger via
    apps/www/content/blog/05-refactoring-snippets.mdx, AccordionRoot via
@@ -492,7 +496,7 @@ Top Findings
    apps/www/content/docs/get-started/migration.mdx, BreakpointName via
    apps/www/content/docs/utilities/use-breakpoint.mdx, ButtonProps via
    apps/compositions/src/examples/system/inline-recipe.tsx, CardBody via .changelog/v2.mdx, CardDescription via
-   packages/react/CHANGELOG.md, CardFooter via .changelog/v2.mdx, CardHeader via .changelog/v2.mdx (+119 more)
+   packages/react/CHANGELOG.md, CardFooter via .changelog/v2.mdx, CardHeader via .changelog/v2.mdx (+137 more)
    Fix: Document or un-export undocumented public exports.
 
 Showing 5 of 14 failing findings. Run with --verbose to see all evidence.
@@ -502,7 +506,7 @@ Full Detail
   Run with --json for machine-readable output.
 
 --------------------------------------------
-Result: 44.2/100 - Not agent-ready
+Result: 43.9/100 - Not agent-ready
 Findings: 3 criticals - 8 warnings - 3 info
 Checks: 17 / 19 (2 N/A)
 Next: run `ds-bench audit chakra --verbose` for full evidence

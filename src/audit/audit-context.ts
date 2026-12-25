@@ -12,6 +12,7 @@ import { getKnownDeprecatedNames } from "./deprecation-evidence.ts";
 import { buildEvidenceIndex, type EvidenceIndex } from "./evidence-index.ts";
 import { getGuidanceSections, type GuidanceSection } from "./guidance-support.ts";
 import { getManifests, type Manifest } from "./manifest-carriers.ts";
+import { createSystemImportTest, type SystemImportTest } from "./system-imports.ts";
 import { getTokenSources, type TokenSource } from "./token-sources.ts";
 
 /**
@@ -29,6 +30,7 @@ export type AuditContext = {
   guidanceSections: GuidanceSection[];
   componentProps: ComponentProps[];
   evidence: EvidenceIndex;
+  isSystemImport: SystemImportTest;
   manifests: Manifest[];
   knownDeprecated: Set<string>;
   tokenSources: TokenSource[];
@@ -42,7 +44,8 @@ export function createAuditContext(files: TextFile[], targetPath: string): Audit
   const tokenSources = memoize(() => getTokenSources(files));
   const componentProps = memoize(() => getComponentProps(exportedComponentSymbols(), exportedSymbols(), files));
   const manifests = memoize(() => getManifests(files));
-  const evidence = memoize(() => buildEvidenceIndex(files, exportedSymbols()));
+  const evidence = memoize(() => buildEvidenceIndex(files, exportedSymbols(), isSystemImport()));
+  const isSystemImport = memoize(() => createSystemImportTest(files, exportedSymbols(), publicPackage()?.name ?? null));
   const knownDeprecated = memoize(() => getKnownDeprecatedNames(exportedSymbols(), files));
 
   const context: AuditContext = {
@@ -68,6 +71,9 @@ export function createAuditContext(files: TextFile[], targetPath: string): Audit
     },
     get evidence() {
       return evidence();
+    },
+    get isSystemImport() {
+      return isSystemImport();
     },
     get manifests() {
       return manifests();

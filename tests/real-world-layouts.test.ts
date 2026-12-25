@@ -115,6 +115,54 @@ describe("component inventory", () => {
     assert.throws(() => createAuditContext(files, "/repo").components, /@acme\/nope was not found.*@acme\/ui/);
   });
 
+  it("refuses an explicitly chosen package whose entry point has no source", () => {
+    const files = toFiles({
+      "packages/ui/package.json": JSON.stringify({ name: "ui", main: "dist/index.js" }),
+      "packages/other/package.json": JSON.stringify({ name: "other", exports: { ".": "./src/index.ts" } }),
+      "packages/other/src/index.ts": "export function Other() { return null; }",
+    });
+    selectPublicPackage(files, "ui");
+    assert.throws(() => createAuditContext(files, "/repo").components, /entry point of ui/);
+  });
+
+  it("never fills in a package's missing entry point from its siblings", () => {
+    const { components, publicPackage } = context({
+      "packages/ui/package.json": JSON.stringify({ name: "ui", main: "dist/index.js" }),
+      "packages/ui/lib/Button.ts": BUTTON,
+      "packages/tools/package.json": JSON.stringify({ name: "tools", main: "dist/index.js" }),
+      "packages/tools/lib/Panel.ts": "export function Panel() { return null; }",
+    });
+    assert.deepEqual(components, publicPackage?.name === "ui" ? ["Button"] : ["Panel"]);
+  });
+
+  it("stops at circular default re-exports", () => {
+    const entry = 'export { default as Button } from "./a";';
+    const cycles = [
+      { "src/a.ts": 'export { default } from "./b";', "src/b.ts": 'export { default } from "./a";' },
+      { "src/a.ts": 'import B from "./b";\nexport default B;', "src/b.ts": 'import A from "./a";\nexport default A;' },
+    ];
+    for (const cycle of cycles) {
+      assert.deepEqual(context({ "package.json": PACKAGE, "src/index.ts": entry, ...cycle }).components, ["Button"]);
+    }
+  });
+
+  it("reads JSDoc from an inline default declaration", () => {
+    const { knownDeprecated } = context({
+      "package.json": PACKAGE,
+      "src/index.ts": 'export { default as LegacyButton } from "./button";',
+      "src/button.ts": "/** @deprecated Use Button instead. */\nexport default function LegacyButton() {}",
+    });
+    assert.deepEqual(Array.from(knownDeprecated), ["LegacyButton"]);
+    assert.equal(
+      run("deprecation.marked", {
+        "package.json": PACKAGE,
+        "src/index.ts": 'export { default as LegacyButton } from "./button";',
+        "src/button.ts": "/** @deprecated Use Button instead. */\nexport default async function LegacyButton() {}",
+      }).outcome,
+      "pass",
+    );
+  });
+
   it("does not credit one declaration with an earlier declaration's JSDoc", () => {
     const { exportedSymbols, knownDeprecated } = context({
       "package.json": PACKAGE,
@@ -208,7 +256,45 @@ describe("prop documentation", () => {
   });
 });
 
+describe("prop type soundness", () => {
+  it("scores method signatures like function-typed props", () => {
+    const score = (member: string) =>
+      run("api.prop-type-soundness", {
+        "package.json": PACKAGE,
+        "src/index.ts": `export type ButtonProps = { ${member} };\nexport function Button(props: ButtonProps) { return null; }`,
+      }).measure;
+    assert.deepEqual(score("onClick(event: any): void;"), score("onClick: (event: any) => void;"));
+    assert.equal(score("onClick(event: any): void;").value, 1);
+    assert.equal(score("onClick(event: MouseEvent): void;").value, 0);
+  });
+});
+
 describe("example imports", () => {
+  const story = (source: string) => `import { Button } from "${source}";\nexport const A = () => <Button />;`;
+
+  it("gives no credit for another library's component of the same name", () => {
+    const tree = { "package.json": PACKAGE, "src/index.ts": BUTTON, "src/Button.stories.tsx": story("another-ui") };
+    assert.equal(run("docs.example-imports-real", tree).outcome, "na");
+    assert.deepEqual(run("docs.usage-examples", tree).evidence, ["Button"]);
+    assert.deepEqual(run("docs.undocumented-exports", tree).evidence, ["Button"]);
+  });
+
+  it("credits a sibling package only when it declares the component", () => {
+    const tree = {
+      "packages/ui/package.json": JSON.stringify({ name: "@acme/ui", exports: { ".": "./src/index.ts" } }),
+      "packages/ui/src/index.ts": 'export { Button } from "@acme/button";\nexport function Card() { return null; }',
+      "packages/button/package.json": JSON.stringify({ name: "@acme/button", private: true, exports: { ".": "./src/index.ts" } }),
+      "packages/button/src/index.ts": BUTTON,
+      "packages/legacy/package.json": JSON.stringify({ name: "@acme/legacy", private: true, exports: { ".": "./src/index.ts" } }),
+      "packages/legacy/src/index.ts": BUTTON,
+    };
+    const missing = (source: string) => run("docs.usage-examples", { ...tree, "apps/docs/examples/a.tsx": story(source) }).evidence;
+    assert.deepEqual(missing("@acme/ui"), ["Card"]);
+    assert.deepEqual(missing("@acme/button"), ["Card"]);
+    assert.deepEqual(missing("@acme/legacy"), ["Button", "Card"]);
+    assert.deepEqual(missing("../../../packages/legacy/src"), ["Button", "Card"]);
+  });
+
   it("ignores imports from other packages", () => {
     const result = run("docs.example-imports-real", {
       "package.json": PACKAGE,
@@ -238,11 +324,14 @@ describe("deprecation evidence", () => {
   it("accepts statements about the component", () => {
     assert.deepEqual(deprecated("`Tabs` is deprecated. Use TabList."), ["Tabs"]);
     assert.deepEqual(deprecated("- Tabs (deprecated)"), ["Tabs"]);
+    assert.deepEqual(deprecated("- `Tabs` (deprecated since v4, use TabList)"), ["Tabs"]);
   });
 
   it("rejects statements about its members or history", () => {
     assert.deepEqual(deprecated("The `selected` prop on `Tabs` is deprecated."), []);
     assert.deepEqual(deprecated("Remove Tabs deprecated API (#123)"), []);
+    assert.deepEqual(deprecated("Tabs (the old variant is deprecated)"), []);
+    assert.deepEqual(deprecated("Tabs (deprecated props removed)"), []);
   });
 });
 
