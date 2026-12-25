@@ -9,15 +9,18 @@ import path from "node:path";
 type Run = { run: any; score?: any; behaviour?: any };
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : `${Math.round(v * 100)}%`);
 
+function passed(r: Run, skip: string[]): number | null {
+  const all = Object.entries(r.behaviour?.checks ?? {}).filter(([name, c]) => c !== "undetermined" && !skip.includes(name));
+  return all.length ? all.filter(([, c]) => c === "pass").length / all.length : null;
+}
+
 export const MEASURES: Record<string, (r: Run) => number | null> = {
   "Reuse rate": (r) => r.score?.reuse?.rate ?? null,
   "Targets used": (r) => (r.score?.reuse ? r.score.reuse.targets.used / r.score.reuse.targets.of : null),
   "Token share": (r) => r.score?.styles?.tokenShare ?? null,
   "Invalid props and imports": (r) => (r.score?.api ? r.score.api.invalidImports.length + r.score.api.invalidProps.length + r.score.api.invalidValues.length : null),
-  "Checks passed": (r) => {
-    const all = Object.values(r.behaviour?.checks ?? {}).filter((c) => c !== "undetermined");
-    return all.length ? all.filter((c) => c === "pass").length / all.length : null;
-  },
+  "Checks passed": (r) => passed(r, []),
+  "Checks passed, Cedar's density bug aside": (r) => passed(r, ["spacing applies at once"]),
   "All tokens": (r) => (r.run.usage ? r.run.usage.inputTokens + r.run.usage.cacheWriteTokens + r.run.usage.cacheReadTokens + r.run.usage.outputTokens : null),
   Turns: (r) => r.run.usage?.turns ?? null,
   Seconds: (r) => (r.run.usage ? Math.round(r.run.usage.durationMs / 1000) : null),
@@ -40,9 +43,10 @@ export function report(runs: Run[]): string {
     out.push(`## ${task}`, "", "| Run | Status | Verdict | Reuse | Rebuilt | Targets | Invalid | Token share | Raw | Types | Works | Seen | Tokens | Turns | Time | Cost |", `|${" --- |".repeat(16)}`);
     for (const r of mine) {
       const { run, score: s, behaviour: b } = r;
-      const checks = Object.values(b?.checks ?? {});
+      const checks = Object.entries(b?.checks ?? {});
+      const named = (outcome: string) => checks.filter(([, c]) => c === outcome).map(([name]) => name).join(", ");
       const seen = Object.entries(run.exposure?.guidanceSeen ?? {}).filter(([, v]) => v).map(([k]) => k);
-      const works = !b ? "n/a" : b.renders !== "pass" ? "does not render" : `${checks.filter((c) => c === "pass").length} pass, ${checks.filter((c) => c === "fail").length} fail, ${checks.filter((c) => c === "undetermined").length} unknown`;
+      const works = !b ? "n/a" : b.renders !== "pass" ? "does not render" : `${checks.filter(([, c]) => c === "pass").length}/${checks.length}${named("fail") && `; failed: ${named("fail")}`}${named("undetermined") && `; unknown: ${named("undetermined")}`}`;
       out.push(`| ${run.condition} ${run.id} | ${run.status}${run.isolationProblems?.length ? " (isolation)" : ""}${s?.status === "no-output" ? " (no output)" : ""} | ${s?.choice?.verdict ?? s?.reuse?.nameMismatch ?? "–"} | ${pct(s?.reuse?.rate)} | ${s?.reuse ? s.reuse.rebuilt.length : "n/a"} | ${s?.reuse ? `${s.reuse.targets.used}/${s.reuse.targets.of}` : "n/a"} | ${MEASURES["Invalid props and imports"](r) ?? "n/a"} | ${pct(s?.styles?.tokenShare)} | ${s?.styles ? s.styles.raw.length : "n/a"} | ${s?.typecheck ? (s.typecheck.pass ? "pass" : "fail") : "n/a"} | ${works} | ${seen.join(", ") || "none"} | ${MEASURES["All tokens"](r)?.toLocaleString("en-US") ?? "n/a"} | ${run.usage?.turns ?? "n/a"} | ${MEASURES.Seconds(r) ?? "n/a"} s | $${run.usage?.listPriceUsd?.toFixed(2) ?? "?"} |`);
     }
     out.push("");
@@ -50,7 +54,7 @@ export function report(runs: Run[]): string {
     const pairs = [["B", "A"], ["B", "C"], ["C", "A"]].filter(([x, y]) => cell(x).length && cell(y).length);
     if (pairs.length) {
       out.push(`| Do all runs separate? | ${pairs.map(([x, y]) => `${x} against ${y}`).join(" | ")} |`, `| --- |${" --- |".repeat(pairs.length)}`);
-      for (const [name, of] of Object.entries(MEASURES)) out.push(`| ${name} | ${pairs.map(([x, y]) => { const s = separation(cell(x).map(of), cell(y).map(of)); return s === "above" || s === "below" ? `${x} ${s} ${y}` : s; }).join(" | ")} |`);
+      for (const [name, of] of Object.entries(MEASURES)) if (task === "t4-overlay" || !name.includes("density")) out.push(`| ${name} | ${pairs.map(([x, y]) => { const s = separation(cell(x).map(of), cell(y).map(of)); return s === "above" || s === "below" ? `${x} ${s} ${y}` : s; }).join(" | ")} |`);
       out.push("");
     }
   }

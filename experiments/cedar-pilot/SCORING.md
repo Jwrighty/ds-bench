@@ -101,6 +101,7 @@ The final app is built and driven in Chromium. The checks come from each ticket'
 
 - Each check is `pass`, `fail` or `undetermined`. If the checker can't find its way around a screen, the answer is `undetermined`, never `fail`, and the reason is saved.
 - An app that doesn't build or crashes on load is `renders: fail`, and its checks are `undetermined`.
+- **"Spacing applies at once" can fail because of a Cedar bug.** `Table`'s `density` is documented as applying to its cells, but each cell's own default overrides it. An agent that trusts the types ships a control that does nothing. The check stays, because the screen really is broken, and the report gives task 4's "checks passed" with and without it.
 - **These checks say nothing about which component was used.** On task 5, `Checkbox` and `Switch` both pass. On task 4 they overlap: Cedar's `Dialog` fails "list stays readable" because it dims the page. The verdict in section 2 stays the measure of choice.
 
 ## Exposure (not a score)
@@ -116,6 +117,15 @@ Claude Code doesn't report which instruction files it loaded. A probe with the s
 - Every scheduled run is reported, including failures.
 - A run that dies because of the API or the harness stays in the results as `failed`. A replacement is only run with approval, gets its own ID, and is shown next to the original.
 - `mixed`, `none` and `undetermined` are reported as they are. Nobody reclassifies them by hand.
+
+## Changes before the first scored run
+
+| When | What |
+|---|---|
+| After the task 1 dry run | Version 2: added section 7, tracking of guidance sentences, and the fixed comparisons. Sections 1–6 are unchanged |
+| After the task 4 test run | Added the second "checks passed" figure for task 4. No verdict, count or check changed |
+
+The tickets have not changed since they were first committed.
 
 ## Reading the results
 

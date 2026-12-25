@@ -48,6 +48,8 @@ Cedar agrees: `Popover` is for "interactive controls or supporting actions next 
 
 **Does it give the answer away?** It describes what people do, not a kind of overlay. It never says anchored, floating, overlay, menu, modal or panel.
 
+**Expect a ceiling.** In the test run A chose `Popover` with no guidance at all. The ticket was not made harder in response: that would be tuning it to create a difference.
+
 ## 5. Checkbox or Switch (`t5-binary-control`)
 
 **Answer: `Checkbox`,** for both yes/no choices.

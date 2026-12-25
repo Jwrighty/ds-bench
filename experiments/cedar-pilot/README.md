@@ -2,7 +2,7 @@
 
 Does Cedar UI's agent-facing material change what coding agents build?
 
-**Status:** ready to run, waiting for approval. Only the [dry run](dry-run/README.md) has been done, and it doesn't count as a result.
+**Status:** ready to run, waiting for approval. Two [test runs](dry-run/README.md) have been done, and they don't count as results.
 
 | | |
 |---|---|
@@ -58,6 +58,7 @@ With no shell, agents get a `typecheck` tool instead. It is the same in every co
 - **Three runs per cell** can only show large effects. Results are directional.
 - **One model, one small system, one short task at a time.** Nothing here covers long sessions or existing code.
 - **The prompt names Cedar's packages,** so this doesn't test whether an agent would discover the system by itself.
+- **Several tasks may have no room to improve.** In the test runs, bare agents already made the right choices on tasks 1 and 4. If that holds, the pilot shows that a small, well-typed package doesn't need the extra material for tasks like these. It won't show that the material never helps.
 - **No shell** makes these agents more constrained than usual.
 - **Some vendor context remains.** Claude Code's own system prompt, including notes about running in the cloud, is the same in every condition.
 - **It can't say whether the audit score predicts behaviour.** Cedar scores 96.5, and that question needs a low-scoring system too.

@@ -3,7 +3,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { cedarDocs, mcpDocs } from "../harness/leak-check.ts";
 import { PHRASES, guidanceSeen } from "../scorer/guidance.ts";
-import { report, separation } from "../scorer/report.ts";
+import { MEASURES, report, separation } from "../scorer/report.ts";
 
 const conditions = path.join(process.env.PILOT_WORK ?? "/home/user/pilot-work", "conditions");
 
@@ -32,6 +32,13 @@ test("separation needs three measured runs a side and no overlap", () => {
   assert.equal(separation([1, 1, 1], [1, 1, 1]), "overlap");
   assert.equal(separation([3, 4, null], [0, 1, 2]), "incomplete");
   assert.equal(separation([3, 4], [0, 1, 2]), "incomplete");
+});
+
+test("the density bug is shown, and set aside only in its own measure", () => {
+  const run = { run: { id: "x", condition: "A", task: "t4-overlay", status: "completed" }, behaviour: { renders: "pass", checks: { opens: "pass", "spacing applies at once": "fail", other: "undetermined" } } };
+  assert.equal(MEASURES["Checks passed"](run), 0.5);
+  assert.equal(MEASURES["Checks passed, Cedar's density bug aside"](run), 1);
+  assert.match(report([run]), /1\/3; failed: spacing applies at once; unknown: other/);
 });
 
 test("a failed run stays in the report", () => {
