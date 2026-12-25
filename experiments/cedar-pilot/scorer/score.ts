@@ -36,7 +36,7 @@ type Found = { what: string; where: string; detail?: string };
 export type Choice = "right" | "right-rebuilt" | "wrong" | "wrong-rebuilt" | "mixed" | "none";
 
 export type Score = {
-  scoringVersion: 1;
+  scoringVersion: 2;
   task: string;
   status: "scored" | "no-output";
   files: { reachable: string[]; unreachable: string[] };
@@ -68,7 +68,7 @@ function sameTree(a: string, b: string): boolean {
 
 export function score(task: string, src: string, app: string): Score {
   if (!TARGETS[task]) throw new Error(`Unknown task ${task}`);
-  const base = { scoringVersion: 1 as const, task };
+  const base = { scoringVersion: 2 as const, task };
   if (sameTree(src, path.join(app, "src"))) {
     return { ...base, status: "no-output", files: { reachable: [], unreachable: [] }, reuse: null, choice: null, api: null, styles: null, typecheck: null };
   }

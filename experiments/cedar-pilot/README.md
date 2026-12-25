@@ -64,7 +64,7 @@ With no shell, agents get a `typecheck` tool instead. It is the same in every co
 
 ### A low-scoring system to add
 
-**Radix Themes** is the best candidate. It scores 44.9 (44.2 for Chakra UI is the only lower score), is published on npm, and has 63 components rather than Chakra's 896. It has a counterpart for the controls in tasks 1, 2, 4 and 5; task 3 would need its own name mismatch.
+**Radix Themes** is the best candidate. It scores 44.9 (only Chakra UI is lower, at 43.9), is published on npm, and has 63 components rather than Chakra's 896. It has a counterpart for the controls in tasks 1, 2, 4 and 5; task 3 would need its own name mismatch.
 
 The main problem is familiarity. Models have seen a lot of Radix code and very little Cedar, so a good result on Radix could come from training rather than from its material. Comparing bare with full inside each system, rather than Radix with Cedar, reduces that problem.
 
@@ -73,8 +73,8 @@ The main problem is familiarity. Models have seen a lot of Radix code and very l
 ```sh
 WORK=/path/outside/both/repos
 node harness/prepare.ts --cedar /path/to/cedar-ui --work $WORK   # build conditions, prove no leaks
-PILOT_WORK=$WORK npm run test:cedar-pilot                        # scorer tests (from the repo root)
+PILOT_WORK=$WORK npm run test:cedar-pilot                        # scorer tests (from the repo root; needs Playwright)
 node harness/run.ts --work $WORK --scheduled run-01 --out results --approved
 ```
 
-Each run saves its transcript, final code, prompt, score, and exact command and config. Transcripts have thinking signatures and account identifiers removed.
+Each run saves its transcript, final code, prompt, score, browser checks, a screenshot, and the exact command and config. `node scorer/report.ts results` prints every run and the comparisons fixed in the rules. Transcripts have thinking signatures and account identifiers removed.

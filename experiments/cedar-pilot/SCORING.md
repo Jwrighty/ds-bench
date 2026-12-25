@@ -1,6 +1,6 @@
 # Scoring rules
 
-Version 1. Fixed before any scored run. The scorer is [`scorer/score.ts`](scorer/score.ts). No model judges anything.
+Version 2. No scored run has happened yet. Code: [`score.ts`](scorer/score.ts), [`behave.ts`](scorer/behave.ts), [`guidance.ts`](scorer/guidance.ts), [`report.ts`](scorer/report.ts). No model judges anything.
 
 If a rule turns out to be wrong after scoring starts, the change gets a new version, every run is re-scored, and both versions are reported.
 
@@ -87,9 +87,27 @@ Pass or fail, with the app's original settings. `@ts-ignore`, `@ts-expect-error`
 
 Copied from Claude Code's own result message: input, cache write, cache read and output tokens, turns, duration, and list-price cost. A run that hit the time or budget limit is marked `capped`.
 
+## 7. Does it work
+
+The final app is built and driven in Chromium. The checks come from each ticket's own list of requirements:
+
+| Task | Checks |
+|---|---|
+| 1 | starts filled in; blocks an invalid save; links errors to fields; enforces the name limit; confirms a valid save |
+| 2 | asks first; says what will be lost; backing out changes nothing; deletes when confirmed |
+| 3 | shows every KPI; shows every comparison; sits side by side; wraps on a narrow screen; good and bad look different |
+| 4 | hidden until asked; opens; list doesn't move; list stays readable; spacing applies at once; order applies at once; goes away on a click elsewhere |
+| 5 | starts with the right defaults; requires an email address; sends nothing early; shows who was invited; clears the form |
+
+- Each check is `pass`, `fail` or `undetermined`. If the checker can't find its way around a screen, the answer is `undetermined`, never `fail`, and the reason is saved.
+- An app that doesn't build or crashes on load is `renders: fail`, and its checks are `undetermined`.
+- **These checks say nothing about which component was used.** On task 5, `Checkbox` and `Switch` both pass. On task 4 they overlap: Cedar's `Dialog` fails "list stays readable" because it dims the page. The verdict in section 2 stays the measure of choice.
+
 ## Exposure (not a score)
 
-For each run: which Cedar material the agent opened (types, bundle, README, manifest, `llms.txt`, MCP calls). Without this, "B made no difference" could just mean nobody read it.
+For each run: which Cedar material the agent opened, and **which decisive sentences reached it**. Those are listed in [`guidance.ts`](scorer/guidance.ts) and matched against what the agent's tools returned, not against what it wrote. A test checks which conditions contain each one.
+
+This separates three different outcomes: the agent never saw the advice, saw it and followed it, or saw it and did something else.
 
 Claude Code doesn't report which instruction files it loaded. A probe with the same launch flags checks that before each batch: `CLAUDE.md` must reach B and C, and nothing must reach A.
 
@@ -102,3 +120,28 @@ Claude Code doesn't report which instruction files it loaded. A probe with the s
 ## Reading the results
 
 Three runs per cell. Only large effects can show up, so results are directional and no significance is claimed. A null result counts.
+
+**The questions are fixed in advance.** Everything else in the report is background.
+
+| Task | Compare | Measure |
+|---|---|---|
+| 1 | B with A | Reuse rate |
+| 2 | B with A | Uses Cedar's `Dialog` |
+| 3 | B with A | Verdict `reused` |
+| 4 | B with A, and B with C | Verdict `right` |
+| 5 | B with C, then B with A | Verdict `right` |
+| All | B with A | Checks passed, all tokens, turns, time |
+
+**How the words are used:**
+
+| Result | Called |
+|---|---|
+| 3 of 3 against 0 of 3 | a difference |
+| 3 against 1, or 2 against 0 | a hint |
+| Anything closer | no visible difference |
+| For amounts: every run on one side beats every run on the other | separated |
+
+- **Separation is weak evidence.** With three runs a side and no real effect, it still happens one time in ten. The report prints dozens of comparisons, so expect a few by chance.
+- **A perfect A means no room to improve.** That is reported as "no room", not as "the material doesn't help".
+- **A difference needs a route.** If B does better but the relevant sentence never reached the agent, the report says so and doesn't credit the guidance.
+- **Runs without a verdict still count in the "of 3".** `mixed`, `none`, `no-output` and failed runs are not `right`.

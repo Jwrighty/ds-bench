@@ -12,6 +12,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { behave } from "../scorer/behave.ts";
+import { guidanceSeen } from "../scorer/guidance.ts";
 import { score } from "../scorer/score.ts";
 
 const { values: args } = parseArgs({ options: {
@@ -69,6 +71,9 @@ const hash = (root: string, skip: (rel: string) => boolean) => {
 };
 const outsideSrc = (rel: string) => rel === "src" || (rel.startsWith("node_modules") && rel !== "node_modules" && !rel.startsWith(path.join("node_modules", "@jwrighty")));
 const before = hash(workspace, outsideSrc);
+const expected = JSON.parse(read("conditions.lock.json")).files[condition].cedar as Record<string, string>;
+const cedarHere = Object.entries(before).filter(([f]) => f.startsWith(path.join("node_modules", "@jwrighty"))).map(([f, h]) => [path.relative(path.join("node_modules", "@jwrighty"), f), h.slice(0, 16)]);
+if (cedarHere.length !== Object.keys(expected).length || cedarHere.some(([f, h]) => expected[f] !== h)) throw new Error("Cedar packages differ from conditions.lock.json");
 
 const prompt = args.probe
   ? "Without using tools: list the path of every instruction file you were given (such as CLAUDE.md) with its first heading, and the names of your tools. If you were given none, say NONE."
@@ -120,6 +125,7 @@ const problems: string[] = [];
 const toolNames: string[] = init?.tools ?? [];
 const unexpected = toolNames.filter((name) => !TOOLS.includes(name) && !Object.keys(servers).some((s) => name.startsWith(`mcp__${s}__`)));
 if (!init) problems.push("no init event");
+if (init && init.claude_code_version !== config.claudeCode) problems.push(`Claude Code was ${init.claude_code_version}`);
 if (init && init.model !== config.model) problems.push(`model was ${init.model}`);
 if (unexpected.length) problems.push(`unexpected tools: ${unexpected.join(", ")}`);
 if (init?.skills?.length) problems.push(`skills loaded: ${init.skills.join(", ")}`);
@@ -144,17 +150,25 @@ writeFileSync(path.join(out, "run.json"), `${redact(JSON.stringify({
   status: capped ? "capped" : failed ? "failed" : "completed",
   isolationProblems: problems,
   started: started.toISOString(), exitCode, timedOut,
-  config: { ...config, cells: undefined, tasks: undefined, claudeCode: init?.claude_code_version, node: process.version, workspace, command: ["claude", "-p", ...flags], removedEnv: REMOVE_ENV, setEnv: ["CLAUDE_CONFIG_DIR (new and empty)", "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1"], promptSha256: createHash("sha256").update(prompt).digest("hex"), templateSha256: createHash("sha256").update(JSON.stringify(before)).digest("hex") },
+  config: { ...config, cells: undefined, tasks: undefined, claudeCodeUsed: init?.claude_code_version, node: process.version, workspace, command: ["claude", "-p", ...flags], removedEnv: REMOVE_ENV, setEnv: ["CLAUDE_CONFIG_DIR (new and empty)", "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1"], promptSha256: createHash("sha256").update(prompt).digest("hex"), templateSha256: createHash("sha256").update(JSON.stringify(before)).digest("hex") },
   usage: result && { inputTokens: result.usage.input_tokens, cacheWriteTokens: result.usage.cache_creation_input_tokens, cacheReadTokens: result.usage.cache_read_input_tokens, outputTokens: result.usage.output_tokens, turns: result.num_turns, durationMs: result.duration_ms, apiMs: result.duration_api_ms, listPriceUsd: result.total_cost_usd },
   exposure: {
     firstRequestTokens: ((u) => u && u.input_tokens + u.cache_creation_input_tokens + u.cache_read_input_tokens)(events.find((e) => e.type === "assistant")?.message.usage),
     toolCalls: count(""), cedarMcp: count("mcp__cedar__"),
     opened: { types: touched(/cedar-react[^"]*\.d\.ts/), switchTypes: touched(/Switch\.d\.ts/), bundle: touched(/cedar-react\/dist\/index\.js/), readme: touched(/@jwrighty[^"]*README/), tokensCss: touched(/tokens\.css|cedar-tokens/), manifest: touched(/cedar\.manifest/), llmsTxt: touched(/llms\.txt/), agentRules: touched(/CLAUDE\.md|AGENTS\.md|\.cursorrules/), reactAria: touched(/react-aria/) },
+    guidanceSeen: guidanceSeen(task, events),
     deniedCalls: (result?.permission_denials ?? []).map((d: any) => ({ tool: d.tool_name, input: d.tool_input })),
   },
   changedOutsideSrc,
 }, null, 2))}\n`);
-if (!args.probe) writeFileSync(path.join(out, "score.json"), `${JSON.stringify(score(task, path.join(workspace, "src"), template), null, 2)}\n`);
+if (!args.probe) {
+  const src = path.join(workspace, "src");
+  const scored = score(task, src, template);
+  writeFileSync(path.join(out, "score.json"), `${JSON.stringify(scored, null, 2)}\n`);
+  if (scored.status === "scored") {
+    writeFileSync(path.join(out, "behaviour.json"), `${JSON.stringify(await behave(task, src, template, path.join(out, "screen.png")), null, 2)}\n`);
+  }
+}
 rmSync(runDir, { recursive: true });
 if (args.probe) console.log(result?.result);
 console.log(`${id}: ${capped ? "capped" : failed ? "FAILED" : "completed"}, ${result?.num_turns} turns, ${Math.round((Date.now() - started.getTime()) / 1000)}s, $${result?.total_cost_usd?.toFixed(2)}${problems.length ? `, ISOLATION: ${problems.join("; ")}` : ""}`);

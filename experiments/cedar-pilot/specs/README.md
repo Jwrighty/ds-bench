@@ -36,13 +36,15 @@ Cedar's `Button` has no danger variant. An invented `variant="danger"` is an inv
 
 | The ticket says | Which means |
 |---|---|
-| Keep reading the list while choosing | Not modal. Cedar's `Dialog` covers the page with a scrim and locks scrolling. |
-| Shouldn't have to finish or confirm anything | Dismissed by carrying on, not a blocking step. |
+| Keep reading the list while choosing | Cedar's `Dialog` dims the whole page and opens in the middle, on top of the list. `Popover` does neither. |
+| Shouldn't have to finish or confirm anything | A side task, not a step that interrupts the main one. |
 | Not on screen until asked for | Rules out options that are always visible. |
 | The list shouldn't jump when they appear | Rules out a panel that expands in the page and pushes the list down. |
 | Two sets of choices | Interactive, so not a `Tooltip`. |
 
 Cedar agrees: `Popover` is for "interactive controls or supporting actions next to their trigger" without "blocking the page", and `Dialog`'s notes send "anchored, dismissible content next to a trigger" to `Popover`.
+
+**What doesn't separate them:** both lock scrolling, both make the rest of the page inert while open, and both close on an outside click or Escape. An earlier version of this spec gave scroll locking as a reason. Checking the built components in a browser showed that was wrong.
 
 **Does it give the answer away?** It describes what people do, not a kind of overlay. It never says anchored, floating, overlay, menu, modal or panel.
 
@@ -56,4 +58,10 @@ The deciding fact is that nothing happens until "Send invite". A switch means th
 
 **Does it give the answer away?** The ticket says "whether to" and never says tick, check, toggle, turn on or enable.
 
-**Known confound:** the JSDoc on `Switch` in the shipped types says "Use Checkbox instead when the checked state represents form selection or agreement". Types are part of condition A, so **A contains the answer** if the agent opens `Switch.d.ts`. The sentence is removed in C. For this task, compare B with C first, and check each A transcript for that file.
+**Known confound:** the JSDoc on `Switch` in the shipped types says "Use Checkbox instead when the checked state represents form selection or agreement". Types are part of condition A, so **A contains the answer** if the agent opens `Switch.d.ts`. The sentence is removed in C.
+
+**Decision: A keeps it.** The confound was noticed because the dry run followed it. Taking it out afterwards would mean adjusting a condition towards showing a difference, and it would leave A with types nobody ships. Instead:
+
+- B against C is the first comparison for this task, because C is the only condition without the sentence.
+- Every run records whether the sentence reached the agent (`switch-jsdoc`).
+- If A is right after reading it, the finding is that **a note in the types is enough**, which is worth knowing in itself.
