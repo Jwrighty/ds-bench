@@ -24,7 +24,7 @@ Both binaries ran on the same checkouts, so **every difference below comes from 
 | Chakra UI | `da2c108` | timeout → 43.9 | 36.9 → 34.7 | 896 |
 | shadcn/ui | `3f0c4ac` | not supported | not supported | — |
 
-"Timeout" means over 100 seconds. With v0.4, all 24 runs finish in about 22 seconds in total, running four at a time. For Astryx, Fluent, and Spectrum, the v0.4 root run used `--package`.
+"Timeout" means over 100 seconds. With v0.4, all 24 runs finish in under 30 seconds in total, running four at a time. For Astryx, Fluent, and Spectrum, the v0.4 root run used `--package`.
 
 ### What the wider set showed
 

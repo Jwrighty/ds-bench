@@ -3,7 +3,7 @@ import { getComponentImports, getRenderedComponentNames, type ExportedSymbol } f
 import { getDocumentedMarkdownNames, getUsedImportNames, isMarkdownDocCarrier } from "./documentation-evidence.ts";
 import { isExampleCarrier } from "./example-carriers.ts";
 import type { TextFile } from "./file-system.ts";
-import type { SystemImportTest } from "./system-imports.ts";
+import type { SystemImport, SystemImportClassifier } from "./system-imports.ts";
 
 /**
  * Where each export is documented, demonstrated, or merely mentioned. Built in one pass over
@@ -18,7 +18,7 @@ export type EvidenceIndex = {
   demonstrated: Set<string>;
 };
 
-export function buildEvidenceIndex(files: TextFile[], exportedSymbols: ExportedSymbol[], isSystemImport: SystemImportTest): EvidenceIndex {
+export function buildEvidenceIndex(files: TextFile[], exportedSymbols: ExportedSymbol[], classifyImport: SystemImportClassifier): EvidenceIndex {
   const exportedNames = new Set(exportedSymbols.map((symbol) => symbol.name));
   const index: EvidenceIndex = { documentedIn: new Map(), mentionedIn: new Map(), demonstrated: new Set() };
 
@@ -35,7 +35,7 @@ export function buildEvidenceIndex(files: TextFile[], exportedSymbols: ExportedS
 
     record(index.mentionedIn, mentioned, file.relativePath);
     if (example) {
-      const accepts = (name: string, source: string) => isSystemImport(name, source, file.relativePath);
+      const accepts = (systemImport: SystemImport) => classifyImport(systemImport, file.relativePath) === "resolved";
       record(index.documentedIn, getUsedImportNames(file.content, mentioned, extname(file.relativePath), accepts), file.relativePath);
       for (const name of getDemonstratedNames(file.content, accepts)) {
         index.demonstrated.add(name);
@@ -59,10 +59,10 @@ export function wordsIn(content: string, candidates: Set<string>): Set<string> {
   return found;
 }
 
-function getDemonstratedNames(content: string, accepts: (name: string, source: string) => boolean): string[] {
+function getDemonstratedNames(content: string, accepts: (systemImport: SystemImport) => boolean): string[] {
   const rendered = getRenderedComponentNames(content);
   return getComponentImports(content)
-    .filter((componentImport) => rendered.has(componentImport.localName) && accepts(componentImport.importedName, componentImport.source))
+    .filter((componentImport) => rendered.has(componentImport.localName) && accepts(componentImport))
     .map((componentImport) => componentImport.importedName);
 }
 

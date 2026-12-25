@@ -135,6 +135,24 @@ describe("component inventory", () => {
     assert.deepEqual(components, publicPackage?.name === "ui" ? ["Button"] : ["Panel"]);
   });
 
+  it("does not credit a package with components from packages nested inside it", () => {
+    const missingEntry = (name: string) => JSON.stringify({ name, main: "dist/index.js" });
+    const nested = {
+      "packages/tools/package.json": missingEntry("tools"),
+      "packages/tools/lib/Panel.ts": "export function Panel() { return null; }",
+    };
+    const root = context({ "package.json": missingEntry("ui"), ...nested });
+    assert.equal(root.publicPackage?.name, "ui");
+    assert.deepEqual(root.components, []);
+    assert.deepEqual(context({ "package.json": missingEntry("ui"), "lib/Button.ts": BUTTON, ...nested }).components, ["Button"]);
+    // An unnamed package.json only sets module options for its folder; the files still belong to the package around it.
+    assert.deepEqual(
+      context({ "package.json": missingEntry("ui"), "esm/package.json": '{ "type": "module" }', "esm/Button.ts": BUTTON }).components,
+      ["Button"],
+    );
+    assert.deepEqual(context({ "lib/Button.ts": BUTTON }).components, ["Button"]);
+  });
+
   it("stops at circular default re-exports", () => {
     const entry = 'export { default as Button } from "./a";';
     const cycles = [
@@ -277,6 +295,63 @@ describe("example imports", () => {
     assert.equal(run("docs.example-imports-real", tree).outcome, "na");
     assert.deepEqual(run("docs.usage-examples", tree).evidence, ["Button"]);
     assert.deepEqual(run("docs.undocumented-exports", tree).evidence, ["Button"]);
+  });
+
+  describe("that reach the system but name nothing it exports", () => {
+    const exportsMap = { ".": "./src/index.ts", "./helpers": "./src/helpers.ts", "./parts/*": "./src/parts/*.ts", "./parts/internal": null };
+    const tree = {
+      "package.json": JSON.stringify({ name: "ui", exports: exportsMap }),
+      "src/index.ts": 'export * from "./Button";',
+      "src/Button.ts": BUTTON,
+      "src/helpers.ts": "export const foo = 1;",
+      "src/parts/Button.ts": 'export { Button as default, Button } from "../Button";',
+      "src/barrel.ts": 'export * from "./Button";',
+      "src/opaque.ts": 'export * from "some-lib";',
+      "src/common.js": "module.exports = { Button: require('./Button').Button };",
+    };
+    const outcomes = (statement: string, overrides: Record<string, string> = {}) => {
+      const files = { ...tree, ...overrides, "src/Button.stories.tsx": `${statement}\nexport const A = () => <Button />;` };
+      return [
+        run("docs.example-imports-real", files).outcome,
+        run("docs.usage-examples", files).outcome,
+        run("docs.undocumented-exports", files).outcome,
+      ].join(" ");
+    };
+    const named = (source: string) => `import { Button } from "${source}";`;
+    const byDefault = (source: string) => `import Button from "${source}";`;
+
+    it("fails confirmed broken imports and gives them no credit", () => {
+      for (const statement of [
+        named("./helpers"),
+        named("./missing"),
+        byDefault("./Button"),
+        named("ui/missing"),
+        named("ui/helpers"),
+        named("ui/parts/internal"),
+        byDefault("ui"),
+      ]) {
+        assert.equal(outcomes(statement), "fail fail fail", statement);
+      }
+      assert.equal(outcomes(named("ui/missing"), { "package.json": PACKAGE.replace("@acme/ui", "ui") }), "fail fail fail");
+    });
+
+    it("accepts working imports, and ones it cannot disprove", () => {
+      for (const statement of [
+        named("ui"),
+        named("./Button"),
+        named("./barrel"),
+        named("ui/parts/Button"),
+        byDefault("ui/parts/Button"),
+        named("./opaque"),
+        named("./common"),
+      ]) {
+        assert.equal(outcomes(statement), "pass pass pass", statement);
+      }
+      // Without an exports map every file in the package is reachable.
+      const open = { "package.json": JSON.stringify({ name: "ui", main: "./src/index.ts" }) };
+      assert.equal(outcomes(named("ui/src/Button"), open), "pass pass pass");
+      assert.equal(outcomes(named("ui/lib/button"), open), "pass pass pass");
+    });
   });
 
   it("credits a sibling package only when it declares the component", () => {

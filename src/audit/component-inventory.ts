@@ -1,6 +1,7 @@
 import { basename, dirname, extname, join } from "node:path";
 import { isExampleCarrier } from "./example-carriers.ts";
 import { escapeRegExp, isRecord, type TextFile } from "./file-system.ts";
+import { listNamedPackages, owningPackageRoot } from "./package-ownership.ts";
 
 export const COMPONENT_NAME = /^[A-Z][A-Za-z0-9]*$/;
 const SOURCE_MODULE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".d.ts", ".mjs", ".cjs"] as const;
@@ -29,6 +30,8 @@ export type ExportedSymbol = {
 export type ComponentImport = {
   importedName: string;
   localName: string;
+  /** `import Button from`, as opposed to `import { Button } from`. */
+  isDefault: boolean;
   /** Module specifier the component is imported from. */
   source: string;
 };
@@ -59,10 +62,12 @@ export function getExportedSymbols(files: TextFile[]): ExportedSymbol[] {
   }
 
   const symbols = new Map<string, ExportedSymbol>();
-  // Without a readable entry point, every export in the package is a candidate. Siblings are not:
-  // their components belong to another package.
-  const packageRoot = publicPackage?.rootRelativePath ?? "";
-  const packageFiles = files.filter((file) => packageRoot === "" || file.relativePath.startsWith(`${packageRoot}/`));
+  // Without a readable entry point, every export in the package is a candidate. Sibling and
+  // nested packages are not: their components belong to them.
+  const packages = listNamedPackages(files);
+  const packageFiles = publicPackage
+    ? files.filter((file) => owningPackageRoot(packages, file.relativePath) === publicPackage.rootRelativePath)
+    : files;
 
   for (const file of packageFiles.filter((file) => !isExampleCarrier(file.relativePath))) {
     const declarationPattern =
@@ -495,7 +500,7 @@ export function getComponentImports(content: string): ComponentImport[] {
     const defaultMatch = clause.match(/^([A-Z][A-Za-z0-9]*)\b/);
 
     if (defaultMatch) {
-      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1], source });
+      imports.push({ importedName: defaultMatch[1], localName: defaultMatch[1], isDefault: true, source });
     }
 
     if (!namedMatch) {
@@ -507,7 +512,7 @@ export function getComponentImports(content: string): ComponentImport[] {
       const importedName = parts[0]?.trim();
       const localName = (parts[1] ?? parts[0])?.trim();
       if (importedName && localName && COMPONENT_NAME.test(importedName) && COMPONENT_NAME.test(localName)) {
-        imports.push({ importedName, localName, source });
+        imports.push({ importedName, localName, isDefault: false, source });
       }
     }
   }
@@ -665,7 +670,7 @@ function rootExportValue(exportsValue: unknown): unknown {
   return hasSubpathKeys ? exportsValue["."] : exportsValue;
 }
 
-function collectEntryTargets(value: unknown): string[] {
+export function collectEntryTargets(value: unknown): string[] {
   if (typeof value === "string") {
     return value.includes("*") ? [] : [value];
   }
@@ -706,7 +711,7 @@ function getSourceEntryRelativePaths(
   return Array.from(entries).sort();
 }
 
-function sourceEntryCandidates(rootRelativePath: string, declaredEntry: string): string[] {
+export function sourceEntryCandidates(rootRelativePath: string, declaredEntry: string): string[] {
   const candidates = new Set<string>();
   const normalized = normalizeRelativePath(declaredEntry);
   candidates.add(normalized);
