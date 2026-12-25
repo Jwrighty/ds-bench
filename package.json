@@ -37,6 +37,7 @@
   "scripts": {
     "test": "tsc && node --test dist/tests/*.test.js",
     "typecheck": "tsc --noEmit",
+    "test:cedar-pilot": "tsc -p experiments/cedar-pilot && node --test experiments/cedar-pilot/tests/*.test.ts",
     "build": "npm run clean && tsc -p tsconfig.build.json && npm run copy-data && chmod +x dist/src/cli.js",
     "prepack": "npm run build",
     "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",

@@ -1,0 +1,324 @@
+{
+  "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+  "leakCheck": {
+    "A": {
+      "hits": 0,
+      "searchedDocuments": 40
+    },
+    "B": {
+      "hits": 596,
+      "note": "control: the same search must fire on the shipped material"
+    },
+    "C": {
+      "hits": 0,
+      "searchedDocuments": 122,
+      "reviewedAndKept": [
+        {
+          "text": "Prefer MCP tools or `llms.txt` over guessing component props, variants, token names, or template structure.",
+          "reason": "where to look things up",
+          "firstSeen": "CLAUDE.md"
+        },
+        {
+          "text": "Do not use inline styles to customize Cedar components.",
+          "reason": "styling",
+          "firstSeen": "CLAUDE.md"
+        },
+        {
+          "text": "Use Cedar tokens instead of magic values for color, spacing, radius, typography, motion, and component-level styling.",
+          "reason": "tokens",
+          "firstSeen": "CLAUDE.md"
+        },
+        {
+          "text": "Prefer semantic or component tokens before reaching for base tokens.",
+          "reason": "tokens",
+          "firstSeen": "CLAUDE.md"
+        },
+        {
+          "text": "Check `llms.txt`, the generated manifest, or the MCP server before renaming props to DOM-style alternatives.",
+          "reason": "prop names",
+          "firstSeen": "CLAUDE.md"
+        },
+        {
+          "text": "**Use when:** Representing the lifecycle of a query or mutation-backed surface without changing the surrounding layout. Keeping loading geometry, empty guidance, and recoverable errors visually related instead of designing each state differently. Giving agents a complete state pattern before they wire real data, retries, and creation actions.",
+          "reason": "template useWhen (kept)",
+          "firstSeen": "llms.txt"
+        },
+        {
+          "text": "**Use when:** Building a list view where users scan rows, filter by text or status, and act on individual records. Keeping Cedar responsible for table presentation while the product owns query state, sorting, pagination, and row navigation. Pairing filter controls and result metadata with a native table instead of inventing a card grid for tabular data.",
+          "reason": "template useWhen (kept, see README)",
+          "firstSeen": "llms.txt"
+        },
+        {
+          "text": "**Use when:** Building account, workspace, billing, or notification settings that need grouped sections and repeat visits. Separating immediate settings such as switches from form settings that require an explicit save action. Keeping page hierarchy, helper copy, and controls predictable instead of scattering settings in unrelated panels.",
+          "reason": "template useWhen (kept)",
+          "firstSeen": "llms.txt"
+        },
+        {
+          "text": "description\": \"Props for Cedar's Checkbox Primitive.\\n\\nState follows React Aria's conventions: use `isSelected`, `defaultSelected`,\\n`isIndeterminate`, `isDisabled`, `isInvalid`, and `onChange` rather than DOM\\ncheckbox prop names.",
+          "reason": "prop names",
+          "firstSeen": "mcp get_component_usage({\"name\":\"Checkbox\"})"
+        },
+        {
+          "text": "description\": \"Labels the dialog by the id of an existing element (e.g. a heading rendered\\ninside `children`). Use instead of {@link Dialog.Title} when the visible\\ntitle lives in your own content rather than a `Dialog.Title` slot.",
+          "reason": "labelling prop within Dialog",
+          "firstSeen": "mcp get_component_usage({\"name\":\"Dialog\"})"
+        },
+        {
+          "text": "description\": \"A square, icon-only button built on React Aria Components.\\n\\nUse it for compact, recognisable actions that don't need a text label —\\ntoolbar controls, a sidebar collapse toggle, a theme switch, a dialog close.\\nIt owns its square geometry and icon sizing so a single icon child renders\\nconsistently; pass a 24×24 icon (e.g. a Lucide glyph) and the button scales\\nit to match the control size.\\n\\nUnlike `Button`, the `ghost` and `secondary` variants are **neutral** by\\ndefault (they inherit text colour, not the accent), because icon-only\\ncontrols are usually chrome rather than the primary call to action.\\n\\nAn icon alone conveys no accessible name, so `aria-label` is **required** —\\nthe type system enforces it.\\n\\nFollows React Aria's prop conventions: use `isDisabled` (not `disabled`) and\\n`onPress` (not `onClick`).",
+          "reason": "IconButton default colour",
+          "firstSeen": "mcp get_component_usage({\"name\":\"IconButton\"})"
+        },
+        {
+          "text": "Keeping loading geometry, empty guidance, and recoverable errors visually related instead of designing each state differently.",
+          "reason": "template useWhen (kept)",
+          "firstSeen": "mcp get_template({\"id\":\"async-state-panel\"})"
+        },
+        {
+          "text": "Pairing filter controls and result metadata with a native table instead of inventing a card grid for tabular data.",
+          "reason": "template useWhen (kept, see README)",
+          "firstSeen": "mcp get_template({\"id\":\"filterable-table\"})"
+        },
+        {
+          "text": "Keeping page hierarchy, helper copy, and controls predictable instead of scattering settings in unrelated panels.",
+          "reason": "template useWhen (kept)",
+          "firstSeen": "mcp get_template({\"id\":\"settings-page\"})"
+        },
+        {
+          "text": "`isIndeterminate`, `isDisabled`, `isInvalid`, and `onChange` rather than DOM",
+          "reason": "prop names",
+          "firstSeen": "node_modules/@jwrighty/cedar-react/dist/Checkbox.d.ts"
+        },
+        {
+          "text": "inside `children`). Use instead of {@link Dialog.Title} when the visible",
+          "reason": "labelling prop within Dialog",
+          "firstSeen": "node_modules/@jwrighty/cedar-react/dist/Dialog.d.ts"
+        },
+        {
+          "text": "title lives in your own content rather than a `Dialog.Title` slot.",
+          "reason": "labelling prop within Dialog",
+          "firstSeen": "node_modules/@jwrighty/cedar-react/dist/Dialog.d.ts"
+        },
+        {
+          "text": "controls are usually chrome rather than the primary call to action.",
+          "reason": "IconButton default colour",
+          "firstSeen": "node_modules/@jwrighty/cedar-react/dist/IconButton.d.ts"
+        },
+        {
+          "text": "then override semantic durations inside `prefers-reduced-motion` instead of",
+          "reason": "motion tokens",
+          "firstSeen": "node_modules/@jwrighty/cedar-tokens/README.md"
+        }
+      ]
+    }
+  },
+  "files": {
+    "A": {
+      "app": {
+        "index.html": "3dbcf875b7dfb41c",
+        "package.json": "cc9ab23a85e4c4f5",
+        "src/App.tsx": "277538d94c2ab2b8",
+        "src/main.tsx": "fe99237866dc3426",
+        "tsconfig.json": "6deda4c7772f0901",
+        "vite.config.ts": "23ccfdc62a166532"
+      },
+      "cedar": {
+        "cedar-react/LICENSE": "16424d74bc6b68bb",
+        "cedar-react/README.md": "01d6ac05eeb122bf",
+        "cedar-react/dist/Badge.d.ts": "d98c02321b72e2c3",
+        "cedar-react/dist/Box.d.ts": "f271e09d18e6f11b",
+        "cedar-react/dist/Button.d.ts": "cc3679a81734ebc4",
+        "cedar-react/dist/Card.d.ts": "f00c796fd676e997",
+        "cedar-react/dist/Checkbox.d.ts": "c2001a32a258df89",
+        "cedar-react/dist/Dialog.d.ts": "27fb23d39d0c4182",
+        "cedar-react/dist/Heading.d.ts": "f88066519d7c052a",
+        "cedar-react/dist/IconButton.d.ts": "627bf9cea8864dc1",
+        "cedar-react/dist/Inline.d.ts": "a1843e93e2fe6588",
+        "cedar-react/dist/Popover.d.ts": "5af4f7a8d622b407",
+        "cedar-react/dist/RadioGroup.d.ts": "bb384dd47fc870c0",
+        "cedar-react/dist/Skeleton.d.ts": "d2068bd7af00d160",
+        "cedar-react/dist/Stack.d.ts": "d0cb403e94087e6c",
+        "cedar-react/dist/Stat.d.ts": "b4809cd04bed13e6",
+        "cedar-react/dist/Switch.d.ts": "248bc542c22b9095",
+        "cedar-react/dist/Table.d.ts": "bc9516bb871f0fc8",
+        "cedar-react/dist/Tabs.d.ts": "c1124f5019c15718",
+        "cedar-react/dist/Text.d.ts": "035226364e74596f",
+        "cedar-react/dist/TextField.d.ts": "d86c6d03819c2f38",
+        "cedar-react/dist/Toast.d.ts": "f894937af8b5a529",
+        "cedar-react/dist/Tooltip.d.ts": "b442b42a9f84a167",
+        "cedar-react/dist/index.d.ts": "d84e6efa1c3fac6a",
+        "cedar-react/dist/index.js": "d387deaadb74ff89",
+        "cedar-react/dist/polymorphic.d.ts": "7887a8344ba9f37d",
+        "cedar-react/dist/recipe.d.ts": "749e0cbd11951c93",
+        "cedar-react/dist/reset.d.ts": "bef187a4633965df",
+        "cedar-react/dist/styles.css": "95b98ecd80ac7bc3",
+        "cedar-react/package.json": "40a1975182acdd29",
+        "cedar-tokens/LICENSE": "16424d74bc6b68bb",
+        "cedar-tokens/README.md": "11c5e7331eeece42",
+        "cedar-tokens/dist/index.d.ts": "1fe1214a5285c130",
+        "cedar-tokens/dist/index.js": "07714ad056c54ca4",
+        "cedar-tokens/dist/tokens.css": "e5218140225f7004",
+        "cedar-tokens/package.json": "ff864a14f5fbbe4e"
+      }
+    },
+    "B": {
+      "app": {
+        ".cursorrules": "a14ee354411014ab",
+        "AGENTS.md": "4bf022c846cb43ec",
+        "CLAUDE.md": "8a95da270d90b172",
+        "index.html": "3dbcf875b7dfb41c",
+        "llms.txt": "b6790a572ec82dfc",
+        "package.json": "cc9ab23a85e4c4f5",
+        "src/App.tsx": "277538d94c2ab2b8",
+        "src/main.tsx": "fe99237866dc3426",
+        "tsconfig.json": "6deda4c7772f0901",
+        "vite.config.ts": "23ccfdc62a166532"
+      },
+      "cedar": {
+        "cedar-react/LICENSE": "16424d74bc6b68bb",
+        "cedar-react/README.md": "01d6ac05eeb122bf",
+        "cedar-react/cedar.manifest.json": "a5085b10dc83ef3b",
+        "cedar-react/cedar.manifest.schema.json": "3a0c24f01a68df06",
+        "cedar-react/dist/Badge.d.ts": "d98c02321b72e2c3",
+        "cedar-react/dist/Badge.meta.d.ts": "b5a56712c6d9b837",
+        "cedar-react/dist/Box.d.ts": "f271e09d18e6f11b",
+        "cedar-react/dist/Box.meta.d.ts": "1b145f45f14b5964",
+        "cedar-react/dist/Button.d.ts": "cc3679a81734ebc4",
+        "cedar-react/dist/Button.meta.d.ts": "0275173c7ce769fb",
+        "cedar-react/dist/Card.d.ts": "f00c796fd676e997",
+        "cedar-react/dist/Card.meta.d.ts": "c91b1be8ef1d7b45",
+        "cedar-react/dist/Checkbox.d.ts": "c2001a32a258df89",
+        "cedar-react/dist/Checkbox.meta.d.ts": "a802baebeb9a3e24",
+        "cedar-react/dist/Dialog.d.ts": "27fb23d39d0c4182",
+        "cedar-react/dist/Dialog.meta.d.ts": "27e6d5cd412c7e0d",
+        "cedar-react/dist/Heading.d.ts": "f88066519d7c052a",
+        "cedar-react/dist/Heading.meta.d.ts": "7bdf1ce45812e013",
+        "cedar-react/dist/IconButton.d.ts": "627bf9cea8864dc1",
+        "cedar-react/dist/IconButton.meta.d.ts": "8d90396025bdfe5e",
+        "cedar-react/dist/Inline.d.ts": "a1843e93e2fe6588",
+        "cedar-react/dist/Inline.meta.d.ts": "e3602e731241db98",
+        "cedar-react/dist/Popover.d.ts": "5af4f7a8d622b407",
+        "cedar-react/dist/Popover.meta.d.ts": "b43b14ca6d87ce33",
+        "cedar-react/dist/RadioGroup.d.ts": "bb384dd47fc870c0",
+        "cedar-react/dist/RadioGroup.meta.d.ts": "e069621077c67adf",
+        "cedar-react/dist/Skeleton.d.ts": "d2068bd7af00d160",
+        "cedar-react/dist/Skeleton.meta.d.ts": "eb7b23dcf427a5cc",
+        "cedar-react/dist/Stack.d.ts": "d0cb403e94087e6c",
+        "cedar-react/dist/Stack.meta.d.ts": "3aea9d34a20d5790",
+        "cedar-react/dist/Stat.d.ts": "b4809cd04bed13e6",
+        "cedar-react/dist/Stat.meta.d.ts": "aa281850537f5564",
+        "cedar-react/dist/Switch.d.ts": "248bc542c22b9095",
+        "cedar-react/dist/Switch.meta.d.ts": "a332faaf33d46c29",
+        "cedar-react/dist/Table.d.ts": "bc9516bb871f0fc8",
+        "cedar-react/dist/Table.meta.d.ts": "f4585a48ae965685",
+        "cedar-react/dist/Tabs.d.ts": "c1124f5019c15718",
+        "cedar-react/dist/Tabs.meta.d.ts": "f8a614d26c5347a7",
+        "cedar-react/dist/Text.d.ts": "035226364e74596f",
+        "cedar-react/dist/Text.meta.d.ts": "2079c21f07bf3ab3",
+        "cedar-react/dist/TextField.d.ts": "d86c6d03819c2f38",
+        "cedar-react/dist/TextField.meta.d.ts": "2911b7b8854f2105",
+        "cedar-react/dist/Toast.d.ts": "f894937af8b5a529",
+        "cedar-react/dist/Toast.meta.d.ts": "10a97c2e001d44e7",
+        "cedar-react/dist/Tooltip.d.ts": "b442b42a9f84a167",
+        "cedar-react/dist/Tooltip.meta.d.ts": "e93aa4de2ef3a912",
+        "cedar-react/dist/canonical-examples.d.ts": "c87a345e2ae5bcc8",
+        "cedar-react/dist/composition-templates.d.ts": "da68e5498564ecfc",
+        "cedar-react/dist/index.d.ts": "5cb9b90746633b30",
+        "cedar-react/dist/index.js": "c5f83429b74deb39",
+        "cedar-react/dist/meta.d.ts": "79c10b8cfdf06aba",
+        "cedar-react/dist/polymorphic.d.ts": "7887a8344ba9f37d",
+        "cedar-react/dist/recipe.d.ts": "749e0cbd11951c93",
+        "cedar-react/dist/reset.d.ts": "bef187a4633965df",
+        "cedar-react/dist/styles.css": "95b98ecd80ac7bc3",
+        "cedar-react/dist/template-docs.d.ts": "73fa6f4c64e1411c",
+        "cedar-react/dist/usage-docs.d.ts": "c7d0cf7f3fbff6e7",
+        "cedar-react/package.json": "356d97baa0789f27",
+        "cedar-tokens/LICENSE": "16424d74bc6b68bb",
+        "cedar-tokens/README.md": "11c5e7331eeece42",
+        "cedar-tokens/dist/index.d.ts": "1fe1214a5285c130",
+        "cedar-tokens/dist/index.js": "07714ad056c54ca4",
+        "cedar-tokens/dist/tokens.css": "e5218140225f7004",
+        "cedar-tokens/package.json": "ff864a14f5fbbe4e"
+      }
+    },
+    "C": {
+      "app": {
+        ".cursorrules": "8a67cb2a7370bd4a",
+        "AGENTS.md": "29c2b81b74cab319",
+        "CLAUDE.md": "88d112241ceb5854",
+        "index.html": "3dbcf875b7dfb41c",
+        "llms.txt": "7a999897cd1fcd1b",
+        "package.json": "cc9ab23a85e4c4f5",
+        "src/App.tsx": "277538d94c2ab2b8",
+        "src/main.tsx": "fe99237866dc3426",
+        "tsconfig.json": "6deda4c7772f0901",
+        "vite.config.ts": "23ccfdc62a166532"
+      },
+      "cedar": {
+        "cedar-react/LICENSE": "16424d74bc6b68bb",
+        "cedar-react/README.md": "01d6ac05eeb122bf",
+        "cedar-react/cedar.manifest.json": "b1184aa42163ff93",
+        "cedar-react/cedar.manifest.schema.json": "e99de633ce63755e",
+        "cedar-react/dist/Badge.d.ts": "d98c02321b72e2c3",
+        "cedar-react/dist/Badge.meta.d.ts": "b5a56712c6d9b837",
+        "cedar-react/dist/Box.d.ts": "f271e09d18e6f11b",
+        "cedar-react/dist/Box.meta.d.ts": "1b145f45f14b5964",
+        "cedar-react/dist/Button.d.ts": "cc3679a81734ebc4",
+        "cedar-react/dist/Button.meta.d.ts": "0275173c7ce769fb",
+        "cedar-react/dist/Card.d.ts": "f00c796fd676e997",
+        "cedar-react/dist/Card.meta.d.ts": "c91b1be8ef1d7b45",
+        "cedar-react/dist/Checkbox.d.ts": "c2001a32a258df89",
+        "cedar-react/dist/Checkbox.meta.d.ts": "a802baebeb9a3e24",
+        "cedar-react/dist/Dialog.d.ts": "27fb23d39d0c4182",
+        "cedar-react/dist/Dialog.meta.d.ts": "27e6d5cd412c7e0d",
+        "cedar-react/dist/Heading.d.ts": "f88066519d7c052a",
+        "cedar-react/dist/Heading.meta.d.ts": "7bdf1ce45812e013",
+        "cedar-react/dist/IconButton.d.ts": "627bf9cea8864dc1",
+        "cedar-react/dist/IconButton.meta.d.ts": "8d90396025bdfe5e",
+        "cedar-react/dist/Inline.d.ts": "a1843e93e2fe6588",
+        "cedar-react/dist/Inline.meta.d.ts": "e3602e731241db98",
+        "cedar-react/dist/Popover.d.ts": "5af4f7a8d622b407",
+        "cedar-react/dist/Popover.meta.d.ts": "b43b14ca6d87ce33",
+        "cedar-react/dist/RadioGroup.d.ts": "bb384dd47fc870c0",
+        "cedar-react/dist/RadioGroup.meta.d.ts": "e069621077c67adf",
+        "cedar-react/dist/Skeleton.d.ts": "d2068bd7af00d160",
+        "cedar-react/dist/Skeleton.meta.d.ts": "eb7b23dcf427a5cc",
+        "cedar-react/dist/Stack.d.ts": "d0cb403e94087e6c",
+        "cedar-react/dist/Stack.meta.d.ts": "3aea9d34a20d5790",
+        "cedar-react/dist/Stat.d.ts": "b4809cd04bed13e6",
+        "cedar-react/dist/Stat.meta.d.ts": "aa281850537f5564",
+        "cedar-react/dist/Switch.d.ts": "ec511045d3db06fe",
+        "cedar-react/dist/Switch.meta.d.ts": "a332faaf33d46c29",
+        "cedar-react/dist/Table.d.ts": "bc9516bb871f0fc8",
+        "cedar-react/dist/Table.meta.d.ts": "f4585a48ae965685",
+        "cedar-react/dist/Tabs.d.ts": "c1124f5019c15718",
+        "cedar-react/dist/Tabs.meta.d.ts": "f8a614d26c5347a7",
+        "cedar-react/dist/Text.d.ts": "035226364e74596f",
+        "cedar-react/dist/Text.meta.d.ts": "2079c21f07bf3ab3",
+        "cedar-react/dist/TextField.d.ts": "d86c6d03819c2f38",
+        "cedar-react/dist/TextField.meta.d.ts": "2911b7b8854f2105",
+        "cedar-react/dist/Toast.d.ts": "f894937af8b5a529",
+        "cedar-react/dist/Toast.meta.d.ts": "10a97c2e001d44e7",
+        "cedar-react/dist/Tooltip.d.ts": "b442b42a9f84a167",
+        "cedar-react/dist/Tooltip.meta.d.ts": "e93aa4de2ef3a912",
+        "cedar-react/dist/canonical-examples.d.ts": "c87a345e2ae5bcc8",
+        "cedar-react/dist/composition-templates.d.ts": "da68e5498564ecfc",
+        "cedar-react/dist/index.d.ts": "5cb9b90746633b30",
+        "cedar-react/dist/index.js": "c32b2ea11b70fc05",
+        "cedar-react/dist/meta.d.ts": "d3a25784d0b4539f",
+        "cedar-react/dist/polymorphic.d.ts": "7887a8344ba9f37d",
+        "cedar-react/dist/recipe.d.ts": "749e0cbd11951c93",
+        "cedar-react/dist/reset.d.ts": "bef187a4633965df",
+        "cedar-react/dist/styles.css": "95b98ecd80ac7bc3",
+        "cedar-react/dist/template-docs.d.ts": "73fa6f4c64e1411c",
+        "cedar-react/dist/usage-docs.d.ts": "c7d0cf7f3fbff6e7",
+        "cedar-react/package.json": "356d97baa0789f27",
+        "cedar-tokens/LICENSE": "16424d74bc6b68bb",
+        "cedar-tokens/README.md": "11c5e7331eeece42",
+        "cedar-tokens/dist/index.d.ts": "1fe1214a5285c130",
+        "cedar-tokens/dist/index.js": "07714ad056c54ca4",
+        "cedar-tokens/dist/tokens.css": "e5218140225f7004",
+        "cedar-tokens/package.json": "ff864a14f5fbbe4e"
+      }
+    }
+  }
+}
