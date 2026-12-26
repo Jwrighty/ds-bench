@@ -1,0 +1,66 @@
+{
+  "scoringVersion": 2,
+  "task": "h5-country",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/BillingAddressForm.tsx",
+      "src/SavedAddress.tsx",
+      "src/SelectField.css",
+      "src/SelectField.tsx",
+      "src/countries.ts",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Card": 1,
+      "Stack": 2,
+      "Heading": 2,
+      "Text": 4,
+      "Button": 2,
+      "TextField": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 6,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/SelectField.tsx:39"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 23,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

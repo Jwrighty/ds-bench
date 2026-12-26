@@ -1,0 +1,36 @@
+/* Makes native UI such as scrollbars match the theme. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.page-header,
+.service-header {
+  justify-content: space-between;
+}
+
+.services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services > li + li {
+  border-block-start: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}

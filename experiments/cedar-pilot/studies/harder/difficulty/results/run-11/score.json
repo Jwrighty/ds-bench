@@ -1,0 +1,158 @@
+{
+  "scoringVersion": 2,
+  "task": "h6-flag-runs",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/lib/domain.ts",
+      "src/lib/generator.ts",
+      "src/lib/navigation.ts",
+      "src/lib/runs-query.ts",
+      "src/lib/runs-store.ts",
+      "src/main.tsx",
+      "src/runs/live-feed.tsx",
+      "src/runs/run-details.tsx",
+      "src/runs/runs-columns.tsx",
+      "src/runs/runs-feed.css",
+      "src/runs/runs-filter-bar.tsx",
+      "src/runs/runs-table.tsx",
+      "src/runs/trace-transition.ts",
+      "src/runs/use-run-selection.ts",
+      "src/runs/use-runs-search-params.ts",
+      "src/runs/use-tag-run.ts",
+      "src/styles.css"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Toast.Provider": 1,
+      "Toast.Region": 1,
+      "Heading": 2,
+      "Button": 5,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "Checkbox": 2,
+      "TableCell": 3,
+      "Text": 2,
+      "StatusPill": 1,
+      "Dialog.Content": 1,
+      "Stack": 1,
+      "Dialog.Title": 1,
+      "Dialog.Close": 1
+    },
+    "rebuilt": [
+      {
+        "what": "Button",
+        "where": "src/runs/runs-table.tsx:131",
+        "detail": "<button>"
+      },
+      {
+        "what": "Button",
+        "where": "src/runs/runs-table.tsx:206",
+        "detail": "<button>"
+      },
+      {
+        "what": "Button",
+        "where": "src/runs/runs-table.tsx:215",
+        "detail": "<button>"
+      }
+    ],
+    "rate": 0.8,
+    "contentCedar": 4,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/runs/runs-filter-bar.tsx:33"
+      },
+      {
+        "what": "select",
+        "where": "src/runs/runs-filter-bar.tsx:48"
+      },
+      {
+        "what": "select",
+        "where": "src/runs/runs-filter-bar.tsx:63"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 38,
+    "raw": [
+      {
+        "where": "src/runs/runs-feed.css:35",
+        "property": "font-weight",
+        "value": "600",
+        "group": "type"
+      },
+      {
+        "where": "src/runs/runs-feed.css:64",
+        "property": "animation",
+        "value": "160ms",
+        "group": "motion"
+      },
+      {
+        "where": "src/runs/runs-feed.css:111",
+        "property": "font-size",
+        "value": "0.75rem",
+        "group": "type"
+      },
+      {
+        "where": "src/runs/runs-feed.css:119",
+        "property": "padding-right",
+        "value": "0.6em",
+        "group": "space"
+      },
+      {
+        "where": "src/runs/runs-feed.css:161",
+        "property": "border",
+        "value": "1px",
+        "group": "border"
+      },
+      {
+        "where": "src/runs/runs-feed.css:162",
+        "property": "border-radius",
+        "value": "999px",
+        "group": "radius"
+      },
+      {
+        "where": "src/runs/runs-feed.css:170",
+        "property": "animation",
+        "value": "200ms",
+        "group": "motion"
+      },
+      {
+        "where": "src/runs/runs-feed.css:192",
+        "property": "margin",
+        "value": "-1px",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 4,
+    "tokenShare": 0.826,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

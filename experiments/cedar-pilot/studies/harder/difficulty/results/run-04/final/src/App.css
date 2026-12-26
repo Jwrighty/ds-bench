@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.page-header,
+.service-heading {
+  justify-content: space-between;
+}
+
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-list > li + li {
+  border-block-start: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}

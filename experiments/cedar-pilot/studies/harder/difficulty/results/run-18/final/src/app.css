@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.appearance-page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* Tokens resolve against the nearest [data-theme], so these pick up the preview's theme. */
+.portal-preview {
+  color-scheme: dark;
+  padding: var(--semantic-space-inset-xl);
+  border-radius: var(--semantic-radius-overlay);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.portal-preview__result:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+}

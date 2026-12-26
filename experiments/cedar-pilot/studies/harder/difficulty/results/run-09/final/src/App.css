@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  color-scheme: light;
+  background: var(--semantic-color-surface-page);
+}
+
+.appearance-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-lg);
+}
+
+/* data-theme only swaps the tokens; the surface still has to paint them. */
+.portal-preview {
+  position: relative;
+  overflow: hidden;
+  padding: var(--semantic-space-inset-lg);
+  border-radius: var(--semantic-radius-overlay);
+  color-scheme: dark;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-page);
+}
+
+.portal-preview-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--semantic-color-overlay-scrim);
+}
+
+/*
+ * The preview's dialog covers the whole window. Keep its backdrop clear so the
+ * admin page doesn't darken. The doubled selector outranks Cedar's class.
+ */
+[data-portal-preview-overlay][data-portal-preview-overlay] {
+  color-scheme: dark;
+  background: transparent;
+}

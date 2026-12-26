@@ -1,0 +1,65 @@
+{
+  "scoringVersion": 2,
+  "task": "h5-country",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/BillingAddressScreen.tsx",
+      "src/CountrySelect.tsx",
+      "src/countries.ts",
+      "src/main.tsx",
+      "src/styles.css"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Card": 1,
+      "Stack": 4,
+      "Heading": 1,
+      "Text": 5,
+      "Inline": 2,
+      "Button": 2,
+      "TextField": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 6,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/CountrySelect.tsx:24"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 27,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

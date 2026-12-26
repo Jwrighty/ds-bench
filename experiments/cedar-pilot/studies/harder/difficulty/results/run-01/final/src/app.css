@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.nav-link {
+  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  border-block-end: var(--base-size-border-thick) solid transparent;
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--semantic-color-text-default);
+}
+
+.nav-link[aria-current="page"] {
+  border-block-end-color: var(--semantic-color-action-active);
+  color: var(--semantic-color-text-default);
+}
+
+.nav-link:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+}
+
+/* Lets the table scroll sideways on narrow screens instead of the whole page. */
+.table-card {
+  overflow-x: auto;
+}
+
+.stat {
+  flex: 1 1 12rem;
+}

@@ -1,0 +1,38 @@
+/* The admin page always stays light, whatever the operating system prefers. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.appearance-page {
+  box-sizing: border-box;
+  padding: var(--base-space-8) var(--base-space-4);
+}
+
+.appearance-content {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* data-theme only swaps the tokens; the wrapper still has to paint with them. */
+.portal-preview {
+  color-scheme: dark;
+  padding: var(--base-space-6);
+  border-radius: var(--semantic-radius-overlay);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--semantic-space-gap-sm);
+  margin-block-start: var(--semantic-space-stack-md);
+}

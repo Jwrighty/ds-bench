@@ -1,6 +1,6 @@
 # Tasks a bare agent can fail
 
-**Status: built. The difficulty test needs approval.** The design is approved, with the fifth condition and 20 points as the difference that matters. The conditions, checks and Observe screen are built and tested. No agent has seen these tasks.
+**Status: stopped by its own rule.** Bare Sonnet got every task right, 30 times out of 30, so no task is hard enough to go on with. See the [findings](difficulty/FINDINGS.md). The rest of this page is the design as fixed before those runs.
 
 **Question:** are current models good enough that a design system needn't bother with agent-facing material?
 

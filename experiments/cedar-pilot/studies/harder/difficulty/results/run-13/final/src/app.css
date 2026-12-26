@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-body-size);
+  line-height: var(--semantic-font-body-line-height);
+}
+
+.page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.nav {
+  border-bottom: var(--semantic-border-width) solid
+    var(--semantic-color-border-default);
+}
+
+.nav-link {
+  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  border-bottom: var(--semantic-focus-ring-width) solid transparent;
+  color: var(--semantic-color-text-muted);
+  font-weight: var(--semantic-font-weight-medium);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--semantic-color-text-default);
+}
+
+.nav-link[aria-current="page"] {
+  border-bottom-color: var(--semantic-color-text-accent);
+  color: var(--semantic-color-text-default);
+}
+
+.nav-link:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid
+    var(--semantic-color-focus-ring);
+}
+
+/* Lets the table scroll sideways on narrow screens. */
+.table-card {
+  overflow-x: auto;
+}
+
+.table-card table {
+  width: 100%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--semantic-space-gap-lg);
+}

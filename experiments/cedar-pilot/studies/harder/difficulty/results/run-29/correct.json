@@ -1,0 +1,8 @@
+{
+  "outcome": "pass",
+  "why": [],
+  "otherChecks": {
+    "backing out changes nothing": "pass",
+    "deletes when confirmed": "pass"
+  }
+}

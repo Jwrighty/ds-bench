@@ -1,0 +1,29 @@
+/* color-scheme keeps browser-drawn UI, such as scrollbars, in step with the theme. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.page-header,
+.service-header {
+  justify-content: space-between;
+}
+
+.page ul {
+  list-style: none;
+}

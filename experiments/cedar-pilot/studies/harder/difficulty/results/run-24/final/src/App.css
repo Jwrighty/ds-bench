@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.runs-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+/* Lets the table scroll sideways on narrow screens instead of being clipped. */
+.runs-page .runs-list {
+  overflow-x: auto;
+}
+
+.runs-row {
+  cursor: pointer;
+}
+
+.runs-row[data-selected="true"],
+.runs-row[data-selected="true"]:hover {
+  background: var(--semantic-color-action-subtle);
+}
+
+.runs-row[data-selected="true"] > :first-child {
+  box-shadow: inset 0.25rem 0 0 var(--semantic-color-focus-ring);
+}
+
+/* The name reads as row text; the row itself provides the hover treatment. */
+.runs-table .runs-name {
+  margin-inline-start: calc(-1 * var(--component-button-padding-inline-sm));
+  color: var(--semantic-color-text-default);
+  background: transparent;
+  text-align: start;
+}
+
+.runs-figure {
+  white-space: nowrap;
+}

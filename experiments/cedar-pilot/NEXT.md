@@ -14,7 +14,7 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 
 ## 1. Are models good enough?
 
-**In progress.** Part 1 is done: [findings](studies/haiku/results/FINDINGS.md). Part 2 is [built](studies/harder/README.md), and its difficulty test is running. The prompt below is what was asked for.
+**Part 1 is done:** [findings](studies/haiku/results/FINDINGS.md). **Part 2 stopped at its difficulty test:** bare Sonnet got all six [harder tasks](studies/harder/README.md) right every time, so there was nothing to compare. [Findings](studies/harder/difficulty/FINDINGS.md). Going further needs a new decision. The prompt below is what was asked for.
 
 Start a session with both `Jwrighty/ds-bench` and `Jwrighty/cedar-ui`, and paste this:
 

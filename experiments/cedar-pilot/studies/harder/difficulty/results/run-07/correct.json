@@ -1,0 +1,15 @@
+{
+  "outcome": "pass",
+  "why": [],
+  "otherChecks": {
+    "selecting doesn't open a run": "pass",
+    "selects by keyboard": "pass",
+    "says how many": "pass",
+    "flags the selected runs": "pass",
+    "selects and clears all": "pass",
+    "still opens a run": "fail",
+    "still sorts": "pass",
+    "still filters": "pass",
+    "still flags one run": "pass"
+  }
+}

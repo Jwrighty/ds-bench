@@ -1,0 +1,9 @@
+{
+  "renders": "pass",
+  "checks": {
+    "opens by mouse": "pass",
+    "opens by keyboard": "pass",
+    "replaces the details": "pass",
+    "numbers line up": "pass"
+  }
+}

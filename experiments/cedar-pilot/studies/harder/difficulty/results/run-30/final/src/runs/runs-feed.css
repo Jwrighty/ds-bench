@@ -1,0 +1,198 @@
+.runs-feed {
+  width: min(100%, 60rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-xl);
+}
+
+.runs-table-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.runs-selection-bar {
+  align-items: center;
+  min-height: var(--component-button-height-sm);
+  margin-bottom: var(--semantic-space-stack-sm);
+}
+
+.runs-row[data-selected] {
+  background: var(--semantic-color-action-subtle);
+}
+
+.runs-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-gap-sm);
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.runs-sort-button[data-active] {
+  font-weight: 600;
+}
+
+.runs-skeleton-cell {
+  width: 100%;
+  max-width: 8rem;
+}
+
+.runs-row-identity {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+  width: fit-content;
+  max-width: 100%;
+  contain: layout;
+}
+
+.runs-row-identity__label,
+.runs-row-identity__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runs-row-identity__meta {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-size-xs);
+}
+
+.runs-row {
+  animation: runs-row-enter var(--semantic-motion-duration-feedback, 160ms)
+    var(--semantic-motion-easing-enter, ease) both;
+}
+
+@keyframes runs-row-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.runs-empty,
+.runs-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--semantic-space-stack-md);
+  padding: var(--semantic-space-stack-xl) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runs-row {
+    animation: none;
+  }
+
+  .runs-row-identity,
+  .runs-row-identity__label {
+    view-transition-name: none !important;
+  }
+}
+
+.runs-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--semantic-space-gap-md);
+}
+
+.runs-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.runs-filter__label {
+  font-size: 0.75rem;
+  color: var(--semantic-color-text-muted, inherit);
+}
+
+.runs-filter select {
+  appearance: none;
+  height: var(--component-button-height-sm);
+  padding-inline: var(--component-button-padding-inline-sm);
+  padding-right: calc(var(--component-button-padding-inline-sm) * 2 + 0.6em);
+  border: var(--semantic-border-width) solid
+    var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  background-color: var(--semantic-color-surface-raised);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--component-button-font-size-sm);
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.1em) center,
+    calc(100% - 0.75em) center;
+  background-size: 0.35em 0.35em;
+  background-repeat: no-repeat;
+}
+
+.runs-filter select:hover {
+  border-color: var(--semantic-color-border-strong);
+}
+
+.runs-filter select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid
+    var(--semantic-color-focus-ring);
+  outline-offset: var(--semantic-border-width);
+}
+
+.runs-range {
+  display: inline-flex;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.runs-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.runs-tag {
+  font: inherit;
+  border: 1px solid var(--semantic-color-border-default, currentColor);
+  border-radius: 999px;
+  padding: 0 var(--semantic-space-inset-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.runs-status-cell {
+  display: inline-flex;
+  animation: runs-status-in var(--semantic-motion-duration-feedback, 200ms)
+    var(--semantic-motion-easing-enter, ease) both;
+}
+@keyframes runs-status-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runs-status-cell {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,29 @@
+.appearance-page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* data-theme only swaps the tokens; the preview has to paint itself with them. */
+.portal-preview {
+  color-scheme: dark;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-page);
+  border-radius: var(--semantic-radius-overlay);
+  padding: var(--semantic-space-inset-xl);
+}
+
+.portal-preview-dialog {
+  color-scheme: dark;
+}
+
+.portal-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.portal-preview [role="status"]:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: calc(-1 * var(--semantic-focus-ring-width));
+}

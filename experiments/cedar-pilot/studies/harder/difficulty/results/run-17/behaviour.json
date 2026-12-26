@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "checks": {
+    "links, not tabs": "pass",
+    "/members opens Members": "pass",
+    "/billing opens Billing": "pass",
+    "other addresses open Members": "pass",
+    "Back returns": "pass"
+  }
+}

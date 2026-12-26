@@ -1,0 +1,32 @@
+/* Cedar themes its components; the page itself has to opt in to the same tokens. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-page);
+  font-family: var(--semantic-font-body-family);
+}
+
+.status-page {
+  box-sizing: border-box;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.status-page__spread {
+  justify-content: space-between;
+}
+
+.status-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

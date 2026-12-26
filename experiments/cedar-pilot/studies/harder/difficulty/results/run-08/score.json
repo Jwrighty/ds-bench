@@ -1,0 +1,61 @@
+{
+  "scoringVersion": 2,
+  "task": "h3-runs-list",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/runs.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Card": 2,
+      "Stack": 2,
+      "Heading": 2,
+      "Text": 3,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 4,
+      "TableCell": 4,
+      "Button": 1,
+      "Badge": 1
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 5,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 8,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

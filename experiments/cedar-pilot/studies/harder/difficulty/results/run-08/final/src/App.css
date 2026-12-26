@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+/* Card hides overflow; let the table scroll on narrow screens instead. */
+.runs-card {
+  overflow-x: auto;
+}
+
+.runs-table th,
+.runs-table td {
+  white-space: nowrap;
+}
+
+.runs-table tbody tr {
+  cursor: pointer;
+}
+
+.runs-table tbody tr:last-child {
+  border-block-end: 0;
+}
+
+/* Outranks Cedar's row hover, so the open run stays marked under the pointer. */
+.runs-table tbody tr[data-interactive][data-selected="true"] {
+  background: var(--semantic-color-action-subtle);
+}
+
+.runs-table tr[data-selected="true"] td:first-child {
+  box-shadow: inset 0.25rem 0 0 var(--semantic-color-action-active);
+}
+
+/* The name reads as cell text; the row supplies hover and selection styling. */
+.runs-table .run-name,
+.runs-table .run-name[data-hovered],
+.runs-table .run-name[data-pressed] {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--semantic-color-text-default);
+}
+
+.runs-table tr[data-selected="true"] .run-name {
+  font-weight: var(--semantic-font-weight-semibold);
+}

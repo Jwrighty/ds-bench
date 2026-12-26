@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  color-scheme: light;
+}
+
+.appearance-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}

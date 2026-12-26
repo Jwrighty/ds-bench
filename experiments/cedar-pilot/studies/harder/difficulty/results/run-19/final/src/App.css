@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.country-label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+}
+
+.country-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--component-textfield-height);
+  padding-inline: var(--component-textfield-padding-inline);
+  font-family: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.country-select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: var(--semantic-focus-ring-width);
+}
+
+.country-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.saved-address {
+  font-style: normal;
+}
+
+.saved-address p {
+  margin: 0;
+}

@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.run-row {
+  cursor: pointer;
+}
+
+.run-row[data-selected="true"] {
+  /* !important so the selection stays visible over the row's hover colour. */
+  background: var(--semantic-color-action-subtle) !important;
+}
+
+/*
+ * The run name is a ghost Button so rows can be opened from the keyboard.
+ * Doubled class selectors outrank Cedar's single-class button styles.
+ */
+.run-name.run-name {
+  /* Ghost's default action colour is too faint to read on a light surface. */
+  color: var(--semantic-color-text-default);
+  justify-content: flex-start;
+  /* Line the name up with its column header. */
+  margin-inline-start: calc(-1 * var(--component-button-padding-inline-sm));
+  white-space: nowrap;
+}
+
+.run-row[data-selected="true"] .run-name {
+  font-weight: var(--semantic-font-weight-semibold);
+}
+
+.nowrap {
+  white-space: nowrap;
+}

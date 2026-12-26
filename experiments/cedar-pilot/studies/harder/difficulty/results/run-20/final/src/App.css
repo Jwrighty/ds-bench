@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.run-row {
+  cursor: pointer;
+}
+
+/* Cedar has no selected-row treatment. The two classes outrank its hover style. */
+.run-row.run-row[aria-current="true"] {
+  background: var(--semantic-color-action-subtle);
+}
+
+/* The name is a real button so rows can be opened from the keyboard. */
+.run-name.run-name {
+  height: auto;
+  min-height: var(--base-size-control-sm);
+  padding-inline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

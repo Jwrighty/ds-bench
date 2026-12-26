@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.page-header {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page h1,
+.page p {
+  margin: 0;
+}
+
+.services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  padding: var(--semantic-space-inset-lg);
+}
+
+.service + .service {
+  border-top: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}
+
+.service-title {
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,0 +1,32 @@
+.portal-preview {
+  position: relative;
+  overflow: hidden;
+  padding: var(--semantic-space-inset-xl);
+  border-radius: var(--semantic-radius-overlay);
+  /* data-theme only redefines the tokens; the surface still has to use them. */
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  color-scheme: dark;
+}
+
+.portal-preview__action {
+  align-self: flex-start;
+}
+
+.portal-preview__dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.portal-preview__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--semantic-color-overlay-scrim);
+}
+
+/* The real overlay covers the whole window. Keep it modal, but don't let it
+   darken the admin page around the preview. */
+[data-portal-preview="dialog"] {
+  --semantic-color-overlay-scrim: transparent;
+}

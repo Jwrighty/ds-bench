@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "checks": {
+    "preview is dark": "pass",
+    "confirmation is dark": "pass",
+    "page stays light": "pass",
+    "backing out changes nothing": "pass",
+    "deletes when confirmed": "pass"
+  }
+}

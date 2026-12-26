@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.saved-address {
+  font-style: normal;
+  overflow-wrap: anywhere;
+}

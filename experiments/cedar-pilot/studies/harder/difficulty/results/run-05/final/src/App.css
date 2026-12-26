@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.page {
+  box-sizing: border-box;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Keep "4m 12s" and the like on one line on narrow screens. */
+.run-table td {
+  white-space: nowrap;
+}
+
+.run-row {
+  cursor: pointer;
+}
+
+/* Cedar has no selected-row variant, so mark it with tokens. The bar keeps the
+   selection distinct from the hover background. */
+.run-table .run-row[data-selected] {
+  background: var(--semantic-color-action-subtle);
+}
+
+.run-row[data-selected] > td:first-child {
+  box-shadow: inset 0.25rem 0 0 var(--semantic-color-text-accent);
+}
+
+/* The name reads as cell text rather than as an action-coloured button. */
+.run-table .run-name {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--semantic-color-text-default);
+}
