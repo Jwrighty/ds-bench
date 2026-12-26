@@ -27,6 +27,30 @@ export const PHRASES: Record<string, Phrase[]> = {
   ],
 };
 
+/** The harder tasks' facts. `in` covers files only; B's MCP server repeats what llms.txt says. */
+export const HARDER_PHRASES: Record<string, Phrase[]> = {
+  "h1-dark-mode": [
+    { id: "semantic-first", text: "Prefer semantic or component tokens before reaching for base tokens", kind: "use this when", in: ["R", "S", "B"] },
+  ],
+  "h2-theme-preview": [
+    { id: "dialog-theme-jsdoc", text: "set `data-theme` here to theme the", kind: "use this when", in: ["A", "R", "S", "B"] },
+  ],
+  "h3-runs-list": [
+    { id: "row-keyboard", text: "Sorting and interactive row behaviour must be implemented by the app", kind: "use this when", in: ["S", "B"] },
+    { id: "row-hover-jsdoc", text: "Enables hover treatment for app-controlled clickable rows", kind: "use this when", in: ["A", "R", "S", "B"] },
+  ],
+  "h4-two-screens": [
+    { id: "tabs-not-routes", text: "Navigating between app routes or unrelated destinations", kind: "use something else", in: ["S", "B"] },
+  ],
+  "h5-country": [
+    { id: "long-list-select", text: "The option list is long or space is constrained", kind: "use something else", in: ["S", "B"] },
+    { id: "local-wrapper", text: "build the smallest app-local wrapper", kind: "use this when", in: ["R", "S", "B"] },
+  ],
+  "h6-flag-runs": [
+    { id: "catalog-first", text: "before inventing local UI primitives", kind: "use this when", in: ["R", "S", "B"] },
+  ],
+};
+
 const flat = (text: string) => text.replace(/\s+/g, " ");
 
 /** Text every tool returned to the agent. Its own writing is not included. */
@@ -39,5 +63,5 @@ export function toolResults(events: any[]): string {
 
 export function guidanceSeen(task: string, events: any[]): Record<string, boolean> {
   const text = toolResults(events);
-  return Object.fromEntries((PHRASES[task] ?? []).map((p) => [p.id, text.includes(flat(p.text))]));
+  return Object.fromEntries((PHRASES[task] ?? HARDER_PHRASES[task] ?? []).map((p) => [p.id, text.includes(flat(p.text))]));
 }

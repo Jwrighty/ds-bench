@@ -1,0 +1,13 @@
+{
+  "material": "studies/harder",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "claudeCode": "2.1.358",
+  "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+  "tasks": ["h1-dark-mode", "h2-theme-preview", "h3-runs-list", "h4-two-screens", "h5-country", "h6-flag-runs"],
+  "cells": { "A": ["h1-dark-mode", "h2-theme-preview", "h3-runs-list", "h4-two-screens", "h5-country", "h6-flag-runs"] },
+  "repeats": 5,
+  "seed": 20261226,
+  "timeoutMinutes": 20,
+  "maxBudgetUsd": 3
+}

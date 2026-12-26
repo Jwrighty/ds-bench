@@ -10,23 +10,22 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { harder } from "./harder-checks.ts";
+import { Lost } from "./lost.ts";
 
 export type Outcome = "pass" | "fail" | "undetermined";
 export type Behaviour = { renders: Outcome; detail?: string; checks: Record<string, Outcome> };
 
-/** Thrown when the checker can't find its way around a screen. Never a fail. */
-class Lost extends Error {}
-
 type Check = (name: string, run: () => Promise<boolean>) => Promise<void>;
-type Script = { names: string[]; run: (page: any, check: Check, reset: () => Promise<void>) => Promise<void> };
+export type Script = { names: string[]; run: (page: any, check: Check, reset: () => Promise<void>) => Promise<void> };
 
-const settle = (page: any) => page.waitForTimeout(350);
-const lines = async (page: any): Promise<string[]> =>
+export const settle = (page: any) => page.waitForTimeout(350);
+export const lines = async (page: any): Promise<string[]> =>
   (await page.locator("body").innerText()).split("\n").map((l: string) => l.trim()).filter(Boolean);
 /** Lines on screen now that weren't there before. */
-const added = (before: string[], after: string[]) => after.filter((l) => !before.includes(l)).join("\n");
+export const added = (before: string[], after: string[]) => after.filter((l) => !before.includes(l)).join("\n");
 
-async function one(locator: any, what: string): Promise<any> {
+export async function one(locator: any, what: string): Promise<any> {
   for (const item of await locator.all()) if (await item.isVisible()) return item;
   throw new Lost(`no ${what}`);
 }
@@ -42,6 +41,7 @@ async function binary(page: any, name: RegExp): Promise<any> {
 const SUCCESS = /\b(saved|updated|success)/i;
 
 const scripts: Record<string, Script> = {
+  ...harder,
   "t1-settings": {
     names: ["starts filled in", "blocks an invalid save", "links errors to fields", "enforces the name limit", "confirms a valid save"],
     async run(page, check, reset) {

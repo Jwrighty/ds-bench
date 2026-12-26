@@ -8,6 +8,9 @@
  * --study studies/<name> reads that folder's config.json and schedule.json, and
  * writes --out inside it. Without it, the first study's files are used.
  *
+ * A study can bring its own tickets, starting code and conditions.lock.json:
+ * "material" in its config names the folder that holds them.
+ *
  * --probe launches the same way but asks what instructions the agent was given.
  */
 import { spawn } from "node:child_process";
@@ -16,6 +19,7 @@ import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdir
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { behave } from "../scorer/behave.ts";
+import { KIND, correct } from "../scorer/harder.ts";
 import { guidanceSeen } from "../scorer/guidance.ts";
 import { score } from "../scorer/score.ts";
 
@@ -28,6 +32,8 @@ const repo = path.resolve(here, "../..");
 const read = (name: string) => readFileSync(path.join(here, name), "utf8");
 const study = path.join(here, args.study);
 const config = JSON.parse(readFileSync(path.join(study, "config.json"), "utf8"));
+const material = path.join(here, config.material ?? ".");
+const own = (name: string) => readFileSync(path.join(material, name), "utf8");
 if (args.scheduled) {
   if (!args.approved) throw new Error("Scheduled runs need --approved: the full set starts only after sign-off.");
   const run = JSON.parse(readFileSync(path.join(study, "schedule.json"), "utf8")).find((r: any) => r.id === args.scheduled);
@@ -58,6 +64,10 @@ for (let dir = path.dirname(workspace); dir !== path.dirname(dir); dir = path.di
 mkdirSync(path.join(runDir, "config"), { recursive: true });
 cpSync(template, workspace, { recursive: true, verbatimSymlinks: true });
 mkdirSync(out, { recursive: true });
+/** Code the task starts from. Most start from the empty template. */
+const starter = path.join(material, "starters", task, "src");
+const startsWith = existsSync(starter) ? starter : path.join(template, "src");
+if (startsWith === starter) cpSync(starter, path.join(workspace, "src"), { recursive: true });
 
 const hash = (root: string, skip: (rel: string) => boolean) => {
   const found: Record<string, string> = {};
@@ -75,17 +85,17 @@ const hash = (root: string, skip: (rel: string) => boolean) => {
 };
 const outsideSrc = (rel: string) => rel === "src" || (rel.startsWith("node_modules") && rel !== "node_modules" && !rel.startsWith(path.join("node_modules", "@jwrighty")));
 const before = hash(workspace, outsideSrc);
-const expected = JSON.parse(read("conditions.lock.json")).files[condition].cedar as Record<string, string>;
+const expected = JSON.parse(own("conditions.lock.json")).files[condition].cedar as Record<string, string>;
 const cedarHere = Object.entries(before).filter(([f]) => f.startsWith(path.join("node_modules", "@jwrighty"))).map(([f, h]) => [path.relative(path.join("node_modules", "@jwrighty"), f), h.slice(0, 16)]);
 if (cedarHere.length !== Object.keys(expected).length || cedarHere.some(([f, h]) => expected[f] !== h)) throw new Error("Cedar packages differ from conditions.lock.json");
 
 const prompt = args.probe
   ? "Without using tools: list the path of every instruction file you were given (such as CLAUDE.md) with its first heading, and the names of your tools. If you were given none, say NONE."
-  : read("prompt.md").replace("{{TICKET}}", () => read(`tickets/${task}.md`)).trim();
+  : read("prompt.md").replace("{{TICKET}}", () => own(`tickets/${task}.md`)).trim();
 const servers: Record<string, object> = {
   app: { command: process.execPath, args: [path.join(here, "harness/typecheck-server.ts"), workspace, path.join(template, "node_modules/typescript")] },
 };
-if (condition !== "A") servers.cedar = { command: process.execPath, args: [path.join(work, "conditions", condition, "mcp/node_modules/@jwrighty/cedar-mcp/dist/cli.js")] };
+if (existsSync(path.join(work, "conditions", condition, "mcp"))) servers.cedar = { command: process.execPath, args: [path.join(work, "conditions", condition, "mcp/node_modules/@jwrighty/cedar-mcp/dist/cli.js")] };
 const flags = [
   "--model", config.model, "--effort", config.effort,
   "--restricted", "--add-dir", workspace, "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
@@ -167,10 +177,12 @@ writeFileSync(path.join(out, "run.json"), `${redact(JSON.stringify({
 }, null, 2))}\n`);
 if (!args.probe) {
   const src = path.join(workspace, "src");
-  const scored = score(task, src, template);
+  const scored = score(task, src, template, startsWith);
   writeFileSync(path.join(out, "score.json"), `${JSON.stringify(scored, null, 2)}\n`);
   if (scored.status === "scored") {
-    writeFileSync(path.join(out, "behaviour.json"), `${JSON.stringify(await behave(task, src, template, path.join(out, "screen.png")), null, 2)}\n`);
+    const behaviour = await behave(task, src, template, path.join(out, "screen.png"));
+    writeFileSync(path.join(out, "behaviour.json"), `${JSON.stringify(behaviour, null, 2)}\n`);
+    if (task in KIND) writeFileSync(path.join(out, "correct.json"), `${JSON.stringify(correct(task, scored, behaviour), null, 2)}\n`);
   }
 }
 rmSync(runDir, { recursive: true });

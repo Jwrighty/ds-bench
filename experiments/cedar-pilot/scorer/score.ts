@@ -25,6 +25,8 @@ export const TARGETS: Record<string, string[][]> = {
   "t4-overlay": [["Popover"], ["Button", "Popover.Trigger"]],
   "t5-binary-control": [["TextField"], ["Button"], ["Checkbox"]],
 };
+/** The harder tasks are judged by harder.ts. Reuse is counted, but they name no targets. */
+for (const task of ["h1-dark-mode", "h2-theme-preview", "h3-runs-list", "h4-two-screens", "h5-country", "h6-flag-runs"]) TARGETS[task] = [];
 const CHOICES: Record<string, { expected: string; other: string }> = {
   "t4-overlay": { expected: "Popover", other: "Dialog" },
   "t5-binary-control": { expected: "Checkbox", other: "Switch" },
@@ -66,10 +68,11 @@ function sameTree(a: string, b: string): boolean {
   return list(a) === list(b);
 }
 
-export function score(task: string, src: string, app: string): Score {
+/** `start` is the code the agent was given. */
+export function score(task: string, src: string, app: string, start = path.join(app, "src")): Score {
   if (!TARGETS[task]) throw new Error(`Unknown task ${task}`);
   const base = { scoringVersion: 2 as const, task };
-  if (sameTree(src, path.join(app, "src"))) {
+  if (sameTree(src, start)) {
     return { ...base, status: "no-output", files: { reachable: [], unreachable: [] }, reuse: null, choice: null, api: null, styles: null, typecheck: null };
   }
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), "cedar-score-")));

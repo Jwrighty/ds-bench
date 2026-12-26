@@ -17,7 +17,7 @@ function passed(r: Run, skip: string[]): number | null {
 
 export const MEASURES: Record<string, (r: Run) => number | null> = {
   "Reuse rate": (r) => r.score?.reuse?.rate ?? null,
-  "Targets used": (r) => (r.score?.reuse ? r.score.reuse.targets.used / r.score.reuse.targets.of : null),
+  "Targets used": (r) => (r.score?.reuse?.targets.of ? r.score.reuse.targets.used / r.score.reuse.targets.of : null),
   "Token share": (r) => r.score?.styles?.tokenShare ?? null,
   "Invalid props and imports": (r) => (r.score?.api ? r.score.api.invalidImports.length + r.score.api.invalidProps.length + r.score.api.invalidValues.length : null),
   "Checks passed": (r) => passed(r, []),
