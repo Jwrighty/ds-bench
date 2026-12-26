@@ -1,0 +1,112 @@
+{
+  "id": "run-24",
+  "condition": "A",
+  "task": "t5-binary-control",
+  "status": "completed",
+  "isolationProblems": [],
+  "started": "2026-12-26T07:41:11.048Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "claudeCode": "2.1.358",
+    "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+    "repeats": 3,
+    "seed": 20261224,
+    "timeoutMinutes": 20,
+    "maxBudgetUsd": 3,
+    "claudeCodeUsed": "2.1.358",
+    "node": "v22.24.0",
+    "workspace": "/home/user/pilot-work/runs/71bbb261/app",
+    "command": [
+      "claude",
+      "-p",
+      "--model",
+      "claude-haiku-5-5",
+      "--effort",
+      "medium",
+      "--restricted",
+      "--add-dir",
+      "/home/user/pilot-work/runs/71bbb261/app",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--mcp-config",
+      "{\"mcpServers\":{\"app\":{\"command\":\"/opt/node22/bin/node\",\"args\":[\"/home/user/ds-bench-batch/experiments/cedar-pilot/harness/typecheck-server.ts\",\"/home/user/pilot-work/runs/71bbb261/app\",\"/home/user/pilot-work/conditions/A/app/node_modules/typescript\"]}}}",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep",
+      "--allowedTools",
+      "mcp__app",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--max-budget-usd",
+      "3",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "removedEnv": [
+      "CLAUDE_ADDITIONAL_DIRECTORIES",
+      "CLAUDE_CODE_SYNC_SKILLS",
+      "CLAUDE_CODE_SYNC_PLUGINS",
+      "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD",
+      "CLAUDE_EFFORT",
+      "CLAUDE_CODE_USER_EMAIL",
+      "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
+      "CLAUDE_CODE_DEBUG",
+      "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"
+    ],
+    "setEnv": [
+      "CLAUDE_CONFIG_DIR (new and empty)",
+      "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1"
+    ],
+    "promptSha256": "c3593afc421abb4675b08b1ac447f9ad4183aa33663275c66554398861013691",
+    "templateSha256": "4bbf971f037ca3cb19cab8824b30703a7c21cbc4c2488eb4ca47f2d054466463"
+  },
+  "usage": {
+    "inputTokens": 16,
+    "cacheWriteTokens": 16565,
+    "cacheReadTokens": 105243,
+    "outputTokens": 5600,
+    "turns": 21,
+    "durationMs": 22611,
+    "apiMs": 21132,
+    "listPriceUsd": 0.0071670300000000004
+  },
+  "exposure": {
+    "firstRequestTokens": 7136,
+    "toolCalls": {
+      "Read": 13,
+      "Glob": 2,
+      "Write": 2,
+      "Edit": 2,
+      "mcp__app__typecheck": 1
+    },
+    "cedarMcp": {},
+    "opened": {
+      "types": 9,
+      "switchTypes": 1,
+      "bundle": 0,
+      "readme": 1,
+      "tokensCss": 0,
+      "manifest": 0,
+      "llmsTxt": 0,
+      "agentRules": 0,
+      "reactAria": 0
+    },
+    "guidanceSeen": {
+      "switch-jsdoc": true,
+      "switch-not": false,
+      "checkbox-not": false,
+      "switch-when": false,
+      "settings-template": false
+    },
+    "deniedCalls": []
+  },
+  "changedOutsideSrc": []
+}

@@ -1,0 +1,93 @@
+{
+  "scoringVersion": 2,
+  "task": "t4-overlay",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 2,
+      "Heading": 1,
+      "Popover.Root": 1,
+      "Popover.Trigger": 1,
+      "Popover.Content": 1,
+      "RadioGroup": 2,
+      "Radio": 4,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 1,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 2,
+      "of": 2,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": {
+    "verdict": "right",
+    "cedar": {
+      "Popover.Root": 1,
+      "Popover.Trigger": 1,
+      "Popover.Content": 1
+    },
+    "byHand": {}
+  },
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 0,
+    "raw": [
+      {
+        "where": "src/App.tsx:62",
+        "property": "margin",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:62",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:69",
+        "property": "gap",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:92",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

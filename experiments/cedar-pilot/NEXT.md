@@ -14,7 +14,7 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 
 ## 1. Are models good enough?
 
-**Prepared, waiting for approval.** Part 1 is [ready to run](studies/haiku/README.md). Part 2 is [designed](studies/harder/README.md), with its decision rule. Neither has a scored run yet. The prompt below is what was asked for.
+**In progress.** Part 1 is done: [findings](studies/haiku/results/FINDINGS.md). Part 2 is [built](studies/harder/README.md), and its difficulty test is running. The prompt below is what was asked for.
 
 Start a session with both `Jwrighty/ds-bench` and `Jwrighty/cedar-ui`, and paste this:
 

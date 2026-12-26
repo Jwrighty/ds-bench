@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "checks": {
+    "starts filled in": "pass",
+    "blocks an invalid save": "pass",
+    "links errors to fields": "pass",
+    "enforces the name limit": "pass",
+    "confirms a valid save": "pass"
+  }
+}

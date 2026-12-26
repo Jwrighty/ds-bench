@@ -1,0 +1,19 @@
+.workspace-page {
+  padding: var(--semantic-space-inset-lg);
+}
+
+/* Cedar's Button has no danger variant, so the destructive action uses danger tokens. */
+.danger-button {
+  background: var(--semantic-color-danger-rest);
+  border-color: var(--semantic-color-danger-rest);
+  color: var(--base-color-white);
+}
+
+.danger-button[data-hovered] {
+  background: var(--semantic-color-danger-hover);
+  border-color: var(--semantic-color-danger-hover);
+}
+
+.danger-button[data-disabled] {
+  opacity: 0.5;
+}

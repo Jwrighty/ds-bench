@@ -1,0 +1,6 @@
+/* Tiles grow to share each row and wrap once they reach this minimum width.
+   No Cedar sizing token exists for this, so the value is app-local. */
+.kpi-tile {
+  flex: 1 1 14rem;
+  min-width: 0;
+}

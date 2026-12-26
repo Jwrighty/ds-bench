@@ -1,0 +1,65 @@
+{
+  "scoringVersion": 2,
+  "task": "t2-destructive",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 3,
+      "Heading": 3,
+      "Card": 2,
+      "CardHeader": 2,
+      "CardBody": 2,
+      "Text": 5,
+      "Inline": 2,
+      "Stat": 2,
+      "CardFooter": 1,
+      "Dialog.Root": 1,
+      "Dialog.Trigger": 1,
+      "Dialog.Content": 1,
+      "Dialog.Title": 1,
+      "TextField": 1,
+      "Button": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 8,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 2,
+      "of": 2,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 6,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 0,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

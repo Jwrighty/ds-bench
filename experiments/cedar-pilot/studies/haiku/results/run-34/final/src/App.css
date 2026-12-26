@@ -1,0 +1,5 @@
+.screen {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}

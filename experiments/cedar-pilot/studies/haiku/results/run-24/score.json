@@ -1,0 +1,78 @@
+{
+  "scoringVersion": 2,
+  "task": "t5-binary-control",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/InviteTeammate.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 5,
+      "Heading": 2,
+      "Text": 3,
+      "Card": 2,
+      "TextField": 1,
+      "Switch": 2,
+      "Button": 1
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 5,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 2,
+      "of": 3,
+      "missed": [
+        "Checkbox"
+      ]
+    },
+    "nameMismatch": null
+  },
+  "choice": {
+    "verdict": "wrong",
+    "cedar": {
+      "Switch": 2
+    },
+    "byHand": {}
+  },
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 0,
+    "raw": [
+      {
+        "where": "src/App.tsx:5",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:5",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

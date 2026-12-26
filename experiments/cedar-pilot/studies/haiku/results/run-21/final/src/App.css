@@ -1,0 +1,24 @@
+.app {
+  min-block-size: 100vh;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  margin-block-end: var(--semantic-space-stack-lg);
+}
+
+.view-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+}
+
+.projects-table {
+  inline-size: 100%;
+}

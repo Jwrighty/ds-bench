@@ -1,0 +1,16 @@
+.invite-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.invite-stack {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.invite-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

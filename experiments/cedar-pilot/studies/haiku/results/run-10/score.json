@@ -1,0 +1,112 @@
+{
+  "scoringVersion": 2,
+  "task": "t2-destructive",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/DeleteWorkspaceDialog.tsx",
+      "src/main.tsx",
+      "src/workspace.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Card": 2,
+      "Stack": 3,
+      "Heading": 2,
+      "Text": 5,
+      "CardHeader": 1,
+      "CardBody": 1,
+      "Dialog.Root": 1,
+      "Dialog.Trigger": 1,
+      "Dialog.Content": 1,
+      "Dialog.Title": 1,
+      "TextField": 1,
+      "Button": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 7,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 2,
+      "of": 2,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 0,
+    "raw": [
+      {
+        "where": "src/App.tsx:18",
+        "property": "margin",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:18",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:33",
+        "property": "padding",
+        "value": "1.25rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:33",
+        "property": "padding",
+        "value": "1.5rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:38",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:38",
+        "property": "padding",
+        "value": "1.5rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:38",
+        "property": "padding",
+        "value": "1.5rem",
+        "group": "space"
+      },
+      {
+        "where": "src/DeleteWorkspaceDialog.tsx:70",
+        "property": "gap",
+        "value": "0.5rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

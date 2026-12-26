@@ -1,0 +1,74 @@
+{
+  "scoringVersion": 2,
+  "task": "t2-destructive",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 4,
+      "Heading": 3,
+      "Text": 4,
+      "Card": 2,
+      "CardHeader": 2,
+      "CardBody": 2,
+      "Dialog.Root": 1,
+      "Dialog.Trigger": 1,
+      "Dialog.Content": 1,
+      "Dialog.Title": 1,
+      "TextField": 1,
+      "Dialog.Close": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 7,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 2,
+      "of": 2,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 0,
+    "raw": [
+      {
+        "where": "src/App.tsx:20",
+        "property": "padding",
+        "value": "24px",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:108",
+        "property": "gap",
+        "value": "8px",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

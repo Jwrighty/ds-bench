@@ -1,6 +1,6 @@
 # Same tasks, smaller model
 
-The first study's 36 runs, repeated on `claude-haiku-5-5`. **Status:** ready. No scored run has started.
+The first study's 36 runs, repeated on `claude-haiku-5-5`. **Status:** all 36 runs are done. See the [findings](results/FINDINGS.md) and [every run](results/RESULTS.md).
 
 **Only the model changes.** Same tickets, prompt, conditions, Cedar commit, scoring rules, run order, limits, effort setting (`medium`) and Claude Code version (2.1.358). `medium` is the same setting, but it needn't mean the same amount of thinking on a different model.
 

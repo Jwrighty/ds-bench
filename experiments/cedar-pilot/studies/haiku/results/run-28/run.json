@@ -1,0 +1,110 @@
+{
+  "id": "run-28",
+  "condition": "A",
+  "task": "t4-overlay",
+  "status": "completed",
+  "isolationProblems": [],
+  "started": "2026-12-26T07:43:39.687Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "claudeCode": "2.1.358",
+    "cedarCommit": "7f4a8965917814a43a4de8a38c71013c268bc5b0",
+    "repeats": 3,
+    "seed": 20261224,
+    "timeoutMinutes": 20,
+    "maxBudgetUsd": 3,
+    "claudeCodeUsed": "2.1.358",
+    "node": "v22.24.0",
+    "workspace": "/home/user/pilot-work/runs/d0e092bb/app",
+    "command": [
+      "claude",
+      "-p",
+      "--model",
+      "claude-haiku-5-5",
+      "--effort",
+      "medium",
+      "--restricted",
+      "--add-dir",
+      "/home/user/pilot-work/runs/d0e092bb/app",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--mcp-config",
+      "{\"mcpServers\":{\"app\":{\"command\":\"/opt/node22/bin/node\",\"args\":[\"/home/user/ds-bench-batch/experiments/cedar-pilot/harness/typecheck-server.ts\",\"/home/user/pilot-work/runs/d0e092bb/app\",\"/home/user/pilot-work/conditions/A/app/node_modules/typescript\"]}}}",
+      "--tools",
+      "Read,Edit,Write,Glob,Grep",
+      "--allowedTools",
+      "mcp__app",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--max-budget-usd",
+      "3",
+      "--no-session-persistence",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "removedEnv": [
+      "CLAUDE_ADDITIONAL_DIRECTORIES",
+      "CLAUDE_CODE_SYNC_SKILLS",
+      "CLAUDE_CODE_SYNC_PLUGINS",
+      "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD",
+      "CLAUDE_EFFORT",
+      "CLAUDE_CODE_USER_EMAIL",
+      "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
+      "CLAUDE_CODE_DEBUG",
+      "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"
+    ],
+    "setEnv": [
+      "CLAUDE_CONFIG_DIR (new and empty)",
+      "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1"
+    ],
+    "promptSha256": "209b1108e7374bd586227dfba398ffff0e4651dd7d4f3f71c2c80900992fc447",
+    "templateSha256": "4bbf971f037ca3cb19cab8824b30703a7c21cbc4c2488eb4ca47f2d054466463"
+  },
+  "usage": {
+    "inputTokens": 18,
+    "cacheWriteTokens": 16322,
+    "cacheReadTokens": 126832,
+    "outputTokens": 5733,
+    "turns": 19,
+    "durationMs": 25198,
+    "apiMs": 23782,
+    "listPriceUsd": 0.0074010199999999995
+  },
+  "exposure": {
+    "firstRequestTokens": 7196,
+    "toolCalls": {
+      "Read": 12,
+      "Glob": 2,
+      "Grep": 2,
+      "Write": 1,
+      "mcp__app__typecheck": 1
+    },
+    "cedarMcp": {},
+    "opened": {
+      "types": 8,
+      "switchTypes": 0,
+      "bundle": 0,
+      "readme": 1,
+      "tokensCss": 0,
+      "manifest": 0,
+      "llmsTxt": 0,
+      "agentRules": 0,
+      "reactAria": 1
+    },
+    "guidanceSeen": {
+      "popover-when": false,
+      "dialog-not": false,
+      "popover-not": false
+    },
+    "deniedCalls": []
+  },
+  "changedOutsideSrc": []
+}

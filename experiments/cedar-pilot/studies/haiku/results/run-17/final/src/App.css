@@ -1,0 +1,6 @@
+/* Each tile grows to fill its row, but never gets narrower than the minimum,
+   so tiles sit side by side and wrap onto new rows when space runs out. */
+.kpi-tile {
+  flex: 1 1 14rem;
+  min-width: 0;
+}

@@ -1,0 +1,13 @@
+.project-page {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+/* Keeps the heading row the same height whether or not the options are open,
+   so opening the popover never moves the list. */
+.project-page__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

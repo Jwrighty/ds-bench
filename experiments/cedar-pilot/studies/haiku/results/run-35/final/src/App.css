@@ -1,0 +1,13 @@
+.weekly-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-md);
+  padding: var(--semantic-space-inset-lg);
+}
+
+/* Each tile grows to fill its row but never gets narrower than 14rem,
+   so the row wraps onto a new line when there isn't room. */
+.kpi-tile {
+  flex: 1 1 14rem;
+  min-width: 0;
+}

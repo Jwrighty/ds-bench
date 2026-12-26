@@ -1,0 +1,6 @@
+/* Title on the left, options trigger pushed to the right, both vertically centred. */
+.projects-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
