@@ -1,0 +1,7 @@
+[
+  {"id":"run-01","condition":"D","task":"h2-theme-preview","repeat":2},
+  {"id":"run-02","condition":"D","task":"h2-theme-preview","repeat":4},
+  {"id":"run-03","condition":"D","task":"h2-theme-preview","repeat":5},
+  {"id":"run-04","condition":"D","task":"h2-theme-preview","repeat":1},
+  {"id":"run-05","condition":"D","task":"h2-theme-preview","repeat":3}
+]

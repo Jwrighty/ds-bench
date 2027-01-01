@@ -169,5 +169,5 @@ Running four at a time makes the time measurements unreliable, so time would be 
 node harness/prepare.ts --cedar /path/to/cedar-ui --work $WORK   # A, B, C
 node studies/harder/prepare.ts --work $WORK                      # D, R, S
 for n in $(seq -w 1 30); do node harness/run.ts --work $WORK --study studies/harder/difficulty --scheduled run-$n --out results --approved; done
-node studies/harder/difficulty.ts > studies/harder/difficulty/RESULTS.md
+node studies/harder/difficulty.ts difficulty > studies/harder/difficulty/RESULTS.md
 ```
