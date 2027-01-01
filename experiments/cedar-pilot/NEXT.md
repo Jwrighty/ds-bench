@@ -10,13 +10,13 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 |---|---|---|---|
 | 1 | [Are models good enough?](#1-are-models-good-enough) | ds-bench | nothing |
 | 2 | [A low-scoring design system](#2-a-low-scoring-design-system) | ds-bench | nothing. Can run beside step 3 |
-| 3 | [Fix Cedar's `Table` density](#3-fix-cedars-table-density) | cedar-ui | nothing. Step 1 is pinned to the old commit, so fixing this won't disturb it |
+| 3 | [Fix Cedar's `Table` density](#3-fix-cedars-table-density) | cedar-ui | done on a branch, not merged. Studies are pinned to the old commit, so this doesn't disturb them |
 
 ## 1. Are models good enough?
 
 **Part 1 is done:** [findings](studies/haiku/results/FINDINGS.md). **Part 2 stopped at its difficulty test:** bare Sonnet got all six [harder tasks](studies/harder/README.md) right every time, so there was nothing to compare. [Findings](studies/harder/difficulty/FINDINGS.md). Two follow-ups changed little: [bare Haiku](studies/harder/haiku/FINDINGS.md) got the tasks that need Cedar knowledge right 18 times out of 20, and [removing the type comments](studies/harder/no-jsdoc/FINDINGS.md) didn't trip Sonnet up. What was left is Haiku's habit of typing raw values where Cedar has tokens. A [planned test](studies/raw-values/FINDINGS.md) found no visible effect of the rules file on the measure fixed beforehand. After the fact, raw *spacing* fell from 12 of 20 runs to 1 of 20, with the rules file alone as well as with the full set. Settling that needs one more study, with spacing as the measure.
 
-**Also found, for cedar-ui:** the selected tab in `Tabs` uses `--semantic-color-action-rest` for its text. In the light theme that is about 1.6:1 on white, and 4.5:1 is the minimum. `--semantic-color-text-accent` is the token meant for text. The prompt below is what was asked for.
+**Also found, for cedar-ui:** the selected tab in `Tabs` uses `--semantic-color-action-rest` for its text. In the light theme that is about 1.6:1 on white, and 4.5:1 is the minimum. `--semantic-color-text-accent` is the token meant for text. Fixed in [step 3](#3-fix-cedars-table-density). The prompt below is what was asked for.
 
 Start a session with both `Jwrighty/ds-bench` and `Jwrighty/cedar-ui`, and paste this:
 
@@ -161,7 +161,20 @@ unless I ask.
 
 ## 3. Fix Cedar's `Table` density
 
-`<Table density="compact">` has no effect, although its docs say it applies to the cells.
+**Done on the cedar-ui branch `claude/component-fixes`, not merged.** It also covers the other faults the studies found:
+
+| Fault | Now |
+|---|---|
+| `density` on `Table` didn't reach its cells | Compact rows are 38px, comfortable 46px. A cell's own `density` still wins, both ways |
+| Selected tab label was 1.5:1 in the light theme and 2.1:1 in the light amber one | At least 5.2:1 in all four themes |
+| A toast replaced by id kept the first one's timer | It gets its full time |
+| `Popover`'s docs promised outside clicks close it, which `isNonModal` turns off | Documented. The behaviour is React Aria's, and is unchanged |
+
+No other component has the density problem. **Still open:** the ghost `Button` label uses the same unreadable colour the tabs did.
+
+The original problem and prompt:
+
+`<Table density="compact">` had no effect, although its docs say it applies to the cells.
 
 - **Cause:** in `packages/react/src/Table.tsx`, `TableCell` and `TableHeaderCell` default `density` to `"comfortable"`. Every cell therefore gets its own `.comfortable` class, which beats the table's `.compact .cell`.
 - **Measured in a browser:** rows are 45.5px with either setting on `Table`, and 37.5px with `density="compact"` on the cells.
