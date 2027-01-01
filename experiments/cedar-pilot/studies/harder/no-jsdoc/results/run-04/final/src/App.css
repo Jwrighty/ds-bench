@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  font-family: var(--semantic-font-body-family);
+}
+
+.appearance-page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.portal-preview {
+  position: relative;
+  color-scheme: dark;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-page);
+  border-radius: var(--semantic-radius-overlay);
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* The dialog's overlay covers the whole window, so its scrim would darken the
+   admin page. Clear it there and dim only the preview while the dialog is open. */
+[data-portal-preview-overlay] {
+  color-scheme: dark;
+  --semantic-color-overlay-scrim: transparent;
+}
+
+.portal-preview:has([aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--semantic-color-overlay-scrim);
+}

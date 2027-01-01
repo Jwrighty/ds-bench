@@ -1,0 +1,139 @@
+{
+  "scoringVersion": 2,
+  "task": "h4-two-screens",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/app.css",
+      "src/data.ts",
+      "src/main.tsx",
+      "src/pages/BillingPage.tsx",
+      "src/pages/MembersPage.tsx",
+      "src/routing.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Heading": 2,
+      "Text": 2,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3,
+      "Stat": 3
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 4,
+    "contentRaw": 1,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "a",
+        "where": "src/App.tsx:30"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 13,
+    "raw": [
+      {
+        "where": "src/app.css:4",
+        "property": "padding",
+        "value": "32px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:4",
+        "property": "padding",
+        "value": "24px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:14",
+        "property": "gap",
+        "value": "16px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:15",
+        "property": "padding-bottom",
+        "value": "16px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:16",
+        "property": "margin-bottom",
+        "value": "24px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:28",
+        "property": "gap",
+        "value": "8px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:32",
+        "property": "padding",
+        "value": "6px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:32",
+        "property": "padding",
+        "value": "12px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:49",
+        "property": "outline",
+        "value": "2px",
+        "group": "border"
+      },
+      {
+        "where": "src/app.css:50",
+        "property": "outline-offset",
+        "value": "2px",
+        "group": "border"
+      },
+      {
+        "where": "src/app.css:56",
+        "property": "gap",
+        "value": "16px",
+        "group": "space"
+      },
+      {
+        "where": "src/app.css:57",
+        "property": "margin-top",
+        "value": "24px",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 0.52,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

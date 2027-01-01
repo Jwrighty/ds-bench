@@ -1,0 +1,74 @@
+/* Page canvas follows the active Cedar theme (light by default, dark when
+   <html data-theme="dark"> is set). Everything here uses tokens so that
+   toggling the theme re-skins the page without extra code. */
+html {
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.status-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: system-ui, sans-serif;
+}
+
+.status-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: 0.5rem;
+  background: var(--semantic-color-surface-raised);
+}
+
+.status-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.status-list__item + .status-list__item {
+  border-top: 1px solid var(--semantic-color-border-default);
+}
+
+.status-list__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.status-list__name {
+  font-weight: 600;
+}
+
+.status-list__note {
+  color: var(--semantic-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.status-page__footer {
+  margin-top: 1.5rem;
+  color: var(--semantic-color-text-muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+}
+
+.appearance {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.appearance-content {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.preview-surface {
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border-radius: var(--semantic-radius-overlay);
+}

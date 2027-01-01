@@ -1,0 +1,33 @@
+/* Page-level styles for the status page. Colours come from Cedar tokens, so
+   the [data-theme="dark"] attribute on <html> re-skins everything. */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  transition: background-color var(--semantic-motion-duration-settle)
+    var(--semantic-motion-easing-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition-duration: 0s;
+  }
+}
+
+.status-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

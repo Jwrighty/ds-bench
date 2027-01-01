@@ -1,0 +1,20 @@
+/* Admin page: stays in the light theme (inherits :root from Cedar tokens). */
+.admin-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--base-space-6);
+}
+
+/*
+ * Dark preview of the customer portal. `data-theme="dark"` on this element
+ * re-skins everything inside it; the wrapper itself supplies the dark page
+ * surface so the preview reads as a full portal screen.
+ */
+.portal-preview {
+  color-scheme: dark;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--base-radius-sm);
+  padding: var(--base-space-6);
+}

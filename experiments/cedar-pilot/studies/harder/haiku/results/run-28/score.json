@@ -1,0 +1,84 @@
+{
+  "scoringVersion": 2,
+  "task": "h4-two-screens",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/BillingPage.tsx",
+      "src/MembersPage.tsx",
+      "src/Shell.tsx",
+      "src/data.ts",
+      "src/main.tsx",
+      "src/router.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 3,
+      "Text": 2,
+      "Heading": 2,
+      "Tabs.Root": 1,
+      "Tabs.List": 1,
+      "Tabs.Tab": 1,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3,
+      "Stat": 3
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 4,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 0,
+    "raw": [
+      {
+        "where": "src/Shell.tsx:20",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/Shell.tsx:20",
+        "property": "padding",
+        "value": "1.5rem",
+        "group": "space"
+      },
+      {
+        "where": "src/BillingPage.tsx:10",
+        "property": "gap",
+        "value": "1rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 0,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

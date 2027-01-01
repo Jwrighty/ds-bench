@@ -1,0 +1,58 @@
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-family: var(--base-font-family-sans);
+  color: var(--semantic-color-text-default);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: var(--base-size-border-thin) solid var(--semantic-color-border-default);
+}
+
+.app-workspace {
+  margin: 0;
+  font-size: var(--base-font-size-lg);
+  font-weight: var(--base-font-weight-semibold);
+}
+
+.app-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.app-nav a {
+  padding: 6px 12px;
+  border-radius: var(--base-radius-md);
+  color: var(--semantic-color-text-default);
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  background: var(--semantic-color-action-subtle);
+}
+
+.app-nav a[aria-current="page"] {
+  background: var(--semantic-color-action-subtle);
+  color: var(--semantic-color-text-accent);
+  font-weight: var(--base-font-weight-semibold);
+}
+
+.app-nav a:focus-visible {
+  outline: 2px solid var(--semantic-color-text-accent);
+  outline-offset: 2px;
+}
+
+.billing-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}

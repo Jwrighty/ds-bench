@@ -1,6 +1,6 @@
 # Tasks a bare agent can fail
 
-**Status: stopped by its own rule.** Bare Sonnet got every task right, 30 times out of 30, so no task is hard enough to go on with. See the [findings](difficulty/FINDINGS.md). The rest of this page is the design as fixed before those runs.
+**Status: stopped by its own rule.** Bare Sonnet got every task right, 30 times out of 30, so no task is hard enough to go on with. See the [findings](difficulty/FINDINGS.md). Two follow-ups: [bare Haiku](haiku/FINDINGS.md) failed only one need task often enough, and [Sonnet without type comments](no-jsdoc/FINDINGS.md) still got the theme preview right. The rest of this page is the design as fixed before those runs.
 
 **Question:** are current models good enough that a design system needn't bother with agent-facing material?
 

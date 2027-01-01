@@ -1,0 +1,104 @@
+{
+  "scoringVersion": 2,
+  "task": "h3-runs-list",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/runs.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 3,
+      "Heading": 2,
+      "Text": 7,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 4,
+      "TableCell": 4,
+      "Badge": 1,
+      "Card": 1,
+      "CardHeader": 1,
+      "CardBody": 1
+    },
+    "rebuilt": [
+      {
+        "what": "Button",
+        "where": "src/App.tsx:110",
+        "detail": "<button>"
+      }
+    ],
+    "rate": 0.75,
+    "contentCedar": 9,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 1,
+    "raw": [
+      {
+        "where": "src/App.tsx:71",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:71",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:138",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:138",
+        "property": "padding",
+        "value": "1.25rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:143",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:143",
+        "property": "padding",
+        "value": "1.25rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0.143,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

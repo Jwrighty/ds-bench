@@ -1,0 +1,10 @@
+{
+  "renders": "pass",
+  "detail": "numbers line up: no cost in the row",
+  "checks": {
+    "opens by mouse": "pass",
+    "opens by keyboard": "pass",
+    "replaces the details": "pass",
+    "numbers line up": "undetermined"
+  }
+}

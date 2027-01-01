@@ -14,7 +14,9 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 
 ## 1. Are models good enough?
 
-**Part 1 is done:** [findings](studies/haiku/results/FINDINGS.md). **Part 2 stopped at its difficulty test:** bare Sonnet got all six [harder tasks](studies/harder/README.md) right every time, so there was nothing to compare. [Findings](studies/harder/difficulty/FINDINGS.md). Going further needs a new decision. The prompt below is what was asked for.
+**Part 1 is done:** [findings](studies/haiku/results/FINDINGS.md). **Part 2 stopped at its difficulty test:** bare Sonnet got all six [harder tasks](studies/harder/README.md) right every time, so there was nothing to compare. [Findings](studies/harder/difficulty/FINDINGS.md). Two follow-ups changed little: [bare Haiku](studies/harder/haiku/FINDINGS.md) got the tasks that need Cedar knowledge right 18 times out of 20, and [removing the type comments](studies/harder/no-jsdoc/FINDINGS.md) didn't trip Sonnet up. What is left is Haiku's habit of typing raw values where Cedar has tokens: 21 of 25 bare runs. Going further needs a new decision.
+
+**Also found, for cedar-ui:** the selected tab in `Tabs` uses `--semantic-color-action-rest` for its text. In the light theme that is about 1.6:1 on white, and 4.5:1 is the minimum. `--semantic-color-text-accent` is the token meant for text. The prompt below is what was asked for.
 
 Start a session with both `Jwrighty/ds-bench` and `Jwrighty/cedar-ui`, and paste this:
 

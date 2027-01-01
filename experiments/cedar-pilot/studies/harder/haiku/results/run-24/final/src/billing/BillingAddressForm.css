@@ -1,0 +1,73 @@
+.billing-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.billing-select-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.billing-select-label {
+  font-family: var(--base-font-family-sans);
+  font-size: var(--base-font-size-sm);
+  font-weight: var(--base-font-weight-medium);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-select {
+  font-family: var(--base-font-family-sans);
+  font-size: var(--base-font-size-md);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--base-size-border-thin) solid var(--semantic-color-border-default);
+  border-radius: var(--base-radius-md);
+  padding: 0.5rem 0.75rem;
+  min-height: 2.5rem;
+}
+
+.billing-select:focus-visible {
+  outline: var(--base-size-border-thick) solid var(--semantic-color-action-rest);
+  outline-offset: 1px;
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-field-error {
+  margin: 0;
+  font-family: var(--base-font-family-sans);
+  font-size: var(--base-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.billing-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.billing-summary {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  font-family: var(--base-font-family-sans);
+  font-size: var(--base-font-size-md);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-summary dt {
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-summary dd {
+  margin: 0;
+}
+
+.billing-page {
+  max-width: 28rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}

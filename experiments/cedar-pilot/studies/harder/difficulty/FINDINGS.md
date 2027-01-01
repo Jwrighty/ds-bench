@@ -20,7 +20,7 @@ They had only Cedar's built code, types, tokens and package READMEs.
 ## What this says
 
 - **For Sonnet on Cedar, we couldn't find work where the material is needed.** That is now eleven tasks across two studies, six of them written to be failed.
-- **Good types and tokens may be doing the work.** h2 is the clearest case: its fact is only in the JSDoc. Whether agents would fail without it was not tested. That is what condition D is for.
+- **Good types and tokens may be doing the work.** h2 is the clearest case: its fact is only in the JSDoc. Whether agents would fail without it was not tested here. **Later:** [they don't](../no-jsdoc/FINDINGS.md).
 
 ## What it doesn't say
 

@@ -1,0 +1,18 @@
+.runs-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Whole row is clickable for pointer users; the name button gives keyboard and screen reader users the same action. */
+.run-row {
+  cursor: pointer;
+}
+
+.run-row[data-selected] {
+  background-color: var(--semantic-color-surface-sunken);
+}
+
+.run-row__name {
+  font-weight: 600;
+}

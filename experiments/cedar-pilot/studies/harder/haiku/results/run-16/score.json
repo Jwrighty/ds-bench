@@ -1,0 +1,78 @@
+{
+  "scoringVersion": 2,
+  "task": "h2-theme-preview",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/PortalPreview.tsx",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 3,
+      "Heading": 2,
+      "Text": 4,
+      "Card": 1,
+      "Dialog.Root": 1,
+      "Dialog.Trigger": 1,
+      "Dialog.Content": 1,
+      "Dialog.Title": 1,
+      "Dialog.Close": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 6,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 2,
+    "raw": [
+      {
+        "where": "src/App.tsx:6",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.tsx:6",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/PortalPreview.tsx:39",
+        "property": "padding",
+        "value": "1.5rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0.4,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

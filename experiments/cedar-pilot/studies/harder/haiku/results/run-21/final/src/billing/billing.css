@@ -1,0 +1,83 @@
+.billing-page {
+  box-sizing: border-box;
+  max-width: 32rem;
+  margin: var(--base-space-8) auto;
+  padding: 0 var(--base-space-4);
+  font-family: var(--base-font-family-sans);
+  font-size: var(--base-font-size-md);
+  line-height: var(--base-font-line-height-normal);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-intro {
+  margin: 0;
+  color: var(--semantic-color-text-muted);
+  font-size: var(--base-font-size-sm);
+}
+
+.billing-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-space-1);
+}
+
+.billing-label {
+  font-size: var(--base-font-size-sm);
+  font-weight: var(--base-font-weight-medium);
+}
+
+.billing-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--base-size-control-md);
+  padding: 0 var(--base-space-3);
+  font: inherit;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--base-size-border-thin) solid var(--semantic-color-border-default);
+  border-radius: var(--base-radius-md);
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-select:focus-visible {
+  outline: var(--base-size-border-thick) solid var(--semantic-color-action-active);
+  outline-offset: 2px;
+}
+
+.billing-error {
+  margin: 0;
+  font-size: var(--base-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.billing-status {
+  margin: 0;
+  font-size: var(--base-font-size-sm);
+  color: var(--semantic-color-text-accent);
+}
+
+.billing-saved {
+  padding: var(--base-space-4);
+  background: var(--semantic-color-surface-raised);
+  border: var(--base-size-border-thin) solid var(--semantic-color-border-default);
+  border-radius: var(--base-radius-lg);
+}
+
+.billing-saved dl {
+  margin: var(--base-space-3) 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--base-space-2) var(--base-space-4);
+}
+
+.billing-saved dt {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--base-font-size-sm);
+}
+
+.billing-saved dd {
+  margin: 0;
+}

@@ -1,0 +1,33 @@
+/* The admin screen stays light, whatever the operating system prefers. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.appearance-page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+/*
+ * data-theme only redefines the tokens. Background and text colour have to be
+ * applied again here, or they are inherited from the light page.
+ */
+.preview-surface {
+  color-scheme: dark;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border-radius: var(--semantic-radius-overlay);
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
