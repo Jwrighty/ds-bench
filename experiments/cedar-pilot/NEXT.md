@@ -167,10 +167,11 @@ unless I ask.
 |---|---|
 | `density` on `Table` didn't reach its cells | Compact rows are 38px, comfortable 46px. A cell's own `density` still wins, both ways |
 | Selected tab label was 1.5:1 in the light theme and 2.1:1 in the light amber one | At least 5.2:1 in all four themes |
+| Ghost `Button` label had the same problem as the tabs | Same fix, same contrast |
 | A toast replaced by id kept the first one's timer | It gets its full time |
 | `Popover`'s docs promised outside clicks close it, which `isNonModal` turns off | Documented. The behaviour is React Aria's, and is unchanged |
 
-No other component has the density problem. **Still open:** the ghost `Button` label uses the same unreadable colour the tabs did.
+No other component has the density problem.
 
 The original problem and prompt:
 
