@@ -9,7 +9,7 @@ The first study can't answer it. Bare agents scored full marks, so all it shows 
 | | Step | Where | Depends on |
 |---|---|---|---|
 | 1 | [Are models good enough?](#1-are-models-good-enough) | ds-bench | nothing |
-| 2 | [A low-scoring design system](#2-a-low-scoring-design-system) | ds-bench | the harder tasks from step 1 |
+| 2 | [A low-scoring design system](#2-a-low-scoring-design-system) | ds-bench | nothing. Can run beside step 3 |
 | 3 | [Fix Cedar's `Table` density](#3-fix-cedars-table-density) | cedar-ui | nothing. Step 1 is pinned to the old commit, so fixing this won't disturb it |
 
 ## 1. Are models good enough?
@@ -90,27 +90,73 @@ start any scored run until I approve. Don't open a PR unless I ask.
 
 ## 2. A low-scoring design system
 
-This is the test of whether the **audit score** predicts how agents behave. Cedar scores 96.5, so on its own it can't say. Wait for the harder tasks: on the current ones, a well-known system would probably hit the ceiling too.
+This is the test of whether the **audit score** predicts how agents behave. Cedar scores 96.5, so on its own it can't say.
+
+**What changed since this step was first written:**
+
+- **Don't wait for harder tasks.** Bare Sonnet got all six [harder tasks](studies/harder/difficulty/FINDINGS.md) right, 30 times out of 30. On Cedar it has no room to improve.
+- **Haiku has room, in one place.** Its screens mostly work, but it types raw values where Cedar has tokens. Raw spacing looked like the best measure, but [that was seen after the fact](studies/raw-values/FINDINGS.md).
+- **Radix Themes ships no agent-facing material.** `@radix-ui/themes` 3.3.0 on npm has no rules file, manifest, `llms.txt` or MCP server, and doc comments in only 18 of 298 type files. "Bare against full inside each system" can't work, because Radix's full is its bare.
+
+Start the session on branch `claude/optimistic-mendel-3ufptv`, or on `main` once that is merged: the later studies and the harness changes aren't on `main` yet. Paste this:
 
 ```text
-Work in Jwrighty/ds-bench, on a new branch from main. Read
-experiments/cedar-pilot/NEXT.md and the findings of every finished study there.
+Work in Jwrighty/ds-bench. Base a new branch on claude/optimistic-mendel-3ufptv
+(or on main if that has been merged). Read experiments/cedar-pilot/NEXT.md,
+README.md, SCORING.md and every FINDINGS.md under it first. Use Cedar and Radix
+source read-only.
 
-Design a study of whether the audit score predicts how coding agents behave,
-adding Radix Themes (audit score 44.9) beside Cedar (96.5). Reuse the harness,
-scoring rules and isolation.
+Question: does a design system's audit score predict how well coding agents
+build with it? Add Radix Themes (audit score 44.9) beside Cedar (96.5). Design
+it, and stop before any scored run.
 
-- Confirm the scores by running the current audit, and record both commits.
-- Compare bare with full inside each system. Don't compare Radix with Cedar
-  directly: models have seen far more Radix code, so familiarity would be mixed
-  up with quality. Propose a way to measure that familiarity.
-- Map each task to a Radix equivalent with one defensible answer. Drop a task if
-  there isn't one, and say so.
-- Two systems can't establish a correlation. Say what this could and couldn't
-  show, and how many systems would be needed.
+Already known, don't re-test:
+- Bare Sonnet makes no mistakes on Cedar, on easy or harder tasks. Bare Haiku's
+  screens mostly work, but it types raw values where tokens exist.
+- Radix Themes ships no agent-facing material, so "bare against full inside each
+  system" is not possible as it stands. Confirm this at the version you pin.
+
+Design questions to settle, with a recommendation for each:
+- What to compare. Two options to weigh: (a) each system exactly as it ships,
+  on the same tasks; (b) Radix as it ships against Radix with a small rules file
+  written in the style of Cedar's. Say what each can and can't show.
+- Familiarity. Models have seen far more Radix code than Cedar, so a good Radix
+  result may come from training. Propose a way to measure it, such as renaming
+  the package and its exports, and say what renaming breaks.
+- Model. Say whether Sonnet, Haiku or both have room to differ.
+- Tasks. Map the existing tasks to Radix. Each needs one defensible answer from
+  Radix's own docs or source. Drop a task if there isn't one, and say so.
+- Measures. Fix them in advance and make them fair to both systems. Radix sets
+  spacing through props such as p="4", so a raw value count alone may favour it.
+  Known faults to fix for this study only: outline-offset is counted as raw
+  though Cedar has no token for it, and "any raw value at all" was too strict.
+  h6's "still opens a run" check can click the wrong thing.
+- Claims. Two systems can't establish a correlation. Say what this could and
+  couldn't show, and how many systems would be needed.
+
+Start by confirming both audit scores with the current audit, recording the
+commits or versions.
+
+Keep:
+- Mechanical scoring only, no AI judge. Rules fixed and committed before scored
+  runs. Every run shown. No failed run dropped or re-run silently. Null results
+  count: don't tune tasks or scoring to create a difference.
+- The existing isolation: agents can't reach either repo, the web or other runs,
+  and inherit no CLAUDE.md, skills, hooks, memory or MCP servers. Run the leak
+  check and probes again.
+- Earlier studies' tickets, rules, configs and results stay unchanged. Put this
+  one in its own folder under studies/.
+- Show that the chosen number of runs can detect a difference that matters, by
+  simulating the whole decision rule.
+
+Runs use my Claude subscription's allowance, not API billing. Estimate in share of
+the 5-hour and weekly limits, and use harness/batch.ts, which pauses at 80%. For
+scale, 30 Sonnet runs used about 15% of a 5-hour window, and Haiku runs far less.
 
 Stop after the specs, rules, scorer tests and one excluded test run per
-condition. Give me an estimate, and don't start scored runs until I approve.
+condition. Give me an estimate and a recommendation, including whether the study
+is worth running at all. Don't start scored runs until I approve. Don't open a PR
+unless I ask.
 ```
 
 ## 3. Fix Cedar's `Table` density
