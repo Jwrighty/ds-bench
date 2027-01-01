@@ -1,0 +1,58 @@
+.app {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1rem;
+}
+
+.workspace-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.workspace-nav a {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid transparent;
+}
+
+.workspace-nav a:hover {
+  border-color: currentColor;
+}
+
+.workspace-nav a[aria-current="page"] {
+  font-weight: 600;
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.billing-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.75rem 2rem;
+  margin: 0;
+}
+
+.billing-facts dt,
+.billing-facts dd {
+  margin: 0;
+}

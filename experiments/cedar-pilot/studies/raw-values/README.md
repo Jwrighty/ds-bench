@@ -1,5 +1,7 @@
 # Does the rules file stop raw values?
 
+**Status:** all 60 runs are done. See the [findings](FINDINGS.md) and [every run](RESULTS.md). The rest of this page is the plan as fixed before them.
+
 **Question:** bare `claude-haiku-5-5` agents type values like `padding: 2rem` where Cedar has a token. Is Cedar's rules file enough to stop that, or does it take the full set?
 
 The habit showed up in [14 of 15](../haiku/results/FINDINGS.md#not-planned-raw-spacing-values) and then [21 of 25](../harder/haiku/FINDINGS.md#raw-values-again) bare Haiku runs. With the full set it was 1 of 15, but that was noticed afterwards. This is the planned test.

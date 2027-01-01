@@ -1,0 +1,9 @@
+{
+  "renders": "pass",
+  "checks": {
+    "no country to begin with": "pass",
+    "list stays out of the way": "pass",
+    "blocks a missing country": "pass",
+    "saves and shows the address": "pass"
+  }
+}

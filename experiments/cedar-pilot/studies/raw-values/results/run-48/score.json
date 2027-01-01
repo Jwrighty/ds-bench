@@ -1,0 +1,117 @@
+{
+  "scoringVersion": 2,
+  "task": "h1-dark-mode",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/statusData.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 1,
+      "Heading": 2,
+      "Switch": 1,
+      "Badge": 1,
+      "Text": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 4,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 4,
+    "raw": [
+      {
+        "where": "src/App.css:12",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:12",
+        "property": "padding",
+        "value": "1.25rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:21",
+        "property": "gap",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:30",
+        "property": "gap",
+        "value": "0.75rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:35",
+        "property": "border",
+        "value": "1px",
+        "group": "border"
+      },
+      {
+        "where": "src/App.css:36",
+        "property": "border-radius",
+        "value": "0.5rem",
+        "group": "radius"
+      },
+      {
+        "where": "src/App.css:37",
+        "property": "padding",
+        "value": "1rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:37",
+        "property": "padding",
+        "value": "1.25rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:40",
+        "property": "gap",
+        "value": "0.375rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.css:47",
+        "property": "gap",
+        "value": "0.75rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 0.286,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

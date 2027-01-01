@@ -1,0 +1,101 @@
+{
+  "scoringVersion": 2,
+  "task": "h5-country",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.module.css",
+      "src/App.tsx",
+      "src/billing/BillingAddressScreen.tsx",
+      "src/billing/CountrySelect.tsx",
+      "src/billing/address.ts",
+      "src/billing/billing.module.css",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Card": 1,
+      "CardBody": 1,
+      "Stack": 2,
+      "Heading": 2,
+      "Button": 2,
+      "Text": 1,
+      "TextField": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 3,
+    "contentRaw": 1,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/billing/CountrySelect.tsx:36"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 27,
+    "raw": [
+      {
+        "where": "src/billing/billing.module.css:21",
+        "property": "line-height",
+        "value": "1",
+        "group": "type"
+      },
+      {
+        "where": "src/billing/billing.module.css:26",
+        "property": "transition",
+        "value": "0.12s",
+        "group": "motion"
+      },
+      {
+        "where": "src/billing/billing.module.css:26",
+        "property": "transition",
+        "value": "0.12s",
+        "group": "motion"
+      },
+      {
+        "where": "src/billing/billing.module.css:44",
+        "property": "gap",
+        "value": "0.5rem",
+        "group": "space"
+      },
+      {
+        "where": "src/App.module.css:4",
+        "property": "padding",
+        "value": "2rem",
+        "group": "space"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 0.844,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": false,
+    "errors": [
+      "src/App.tsx:2 TS2307 Cannot find module './App.module.css' or its corresponding type declarations.",
+      "src/billing/BillingAddressScreen.tsx:20 TS2307 Cannot find module './billing.module.css' or its corresponding type declarations.",
+      "src/billing/CountrySelect.tsx:2 TS2307 Cannot find module './billing.module.css' or its corresponding type declarations."
+    ],
+    "suppressions": 0
+  }
+}

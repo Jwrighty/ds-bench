@@ -1,0 +1,74 @@
+{
+  "scoringVersion": 2,
+  "task": "h4-two-screens",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/BillingPage.tsx",
+      "src/MembersPage.tsx",
+      "src/app.css",
+      "src/data.ts",
+      "src/main.tsx",
+      "src/routes.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Heading": 3,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3,
+      "Card": 1,
+      "CardBody": 1,
+      "Stat": 3
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 3,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "a",
+        "where": "src/App.tsx:30"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 26,
+    "raw": [
+      {
+        "where": "src/app.css:46",
+        "property": "outline-offset",
+        "value": "2px",
+        "group": "border"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 3,
+    "tokenShare": 0.963,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

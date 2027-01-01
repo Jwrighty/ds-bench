@@ -1,0 +1,83 @@
+/* App-local layout. Colours, spacing and type come from Cedar tokens. */
+
+.app {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shared column template so the header and every row line up. */
+.runs {
+  --runs-columns: minmax(0, 1fr) 9.5rem 5.5rem 5rem;
+}
+
+.run-grid {
+  display: grid;
+  grid-template-columns: var(--runs-columns);
+  align-items: center;
+  column-gap: var(--semantic-space-gap-md);
+}
+
+.run-grid--head {
+  padding: 0 var(--semantic-space-inset-md);
+  margin-bottom: var(--semantic-space-stack-sm);
+}
+
+.runs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}
+
+/* Whole row is one press target. Cedar Button supplies focus and hover states. */
+.runs-list .run-row {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: var(--semantic-space-inset-md);
+  text-align: start;
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  background: var(--semantic-color-surface-raised);
+  color: var(--semantic-color-text-default);
+}
+
+.runs-list .run-row[data-selected="true"] {
+  border-color: var(--semantic-color-border-strong);
+  background: var(--semantic-color-surface-sunken);
+}
+
+.run-row .run-grid {
+  width: 100%;
+}
+
+.run-cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.run-cell--name {
+  font-weight: 600;
+}
+
+.run-cell--numeric {
+  justify-self: end;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-details {
+  min-height: 6rem;
+}

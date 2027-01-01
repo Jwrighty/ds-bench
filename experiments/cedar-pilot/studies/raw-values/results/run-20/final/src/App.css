@@ -1,0 +1,26 @@
+.appearance-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--base-space-8) var(--base-space-6);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+/*
+ * The preview element sets data-theme="dark", so the semantic tokens below
+ * resolve to the dark palette for everything inside it.
+ */
+.portal-preview {
+  padding: var(--base-space-6);
+  border-radius: var(--base-radius-lg);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border: 1px solid var(--semantic-color-border-default);
+}
+
+.portal-preview__card {
+  padding: var(--base-space-6);
+  border-radius: var(--base-radius-md);
+  background: var(--semantic-color-surface-raised);
+  border: 1px solid var(--semantic-color-border-default);
+}

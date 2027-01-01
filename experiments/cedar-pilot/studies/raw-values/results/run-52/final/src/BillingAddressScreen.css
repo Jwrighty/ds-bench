@@ -1,0 +1,65 @@
+.billing-screen {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  font-family: var(--semantic-font-body-family);
+  color: var(--semantic-color-text-default);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.field-label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  color: var(--semantic-color-text-default);
+}
+
+.field-select {
+  font-family: inherit;
+  font-size: var(--semantic-font-body-size);
+  min-height: var(--base-size-control-md);
+  padding: 0 var(--semantic-space-inset-md);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  background: var(--semantic-color-surface-raised);
+  color: var(--semantic-color-text-default);
+}
+
+.field-select:hover {
+  border-color: var(--semantic-color-border-strong);
+}
+
+.field-select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.field-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.field-error {
+  margin: 0;
+  font-size: var(--semantic-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.saved-address dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--semantic-space-gap-sm) var(--semantic-space-gap-md);
+}
+
+.saved-address dt {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-label-size);
+}
+
+.saved-address dd {
+  margin: 0;
+}

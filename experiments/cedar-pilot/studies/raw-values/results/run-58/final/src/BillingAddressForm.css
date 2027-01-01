@@ -1,0 +1,38 @@
+.country-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-space-1);
+  font-family: var(--base-font-family-sans);
+}
+
+.country-field__label {
+  font-size: var(--base-font-size-sm);
+  font-weight: var(--base-font-weight-medium);
+  color: var(--semantic-color-text-default);
+}
+
+.country-field__select {
+  width: 100%;
+  min-height: var(--base-size-control-md);
+  padding: 0 var(--base-space-3);
+  font: inherit;
+  font-size: var(--base-font-size-md);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--base-size-border-thin) solid var(--base-color-gray-300);
+  border-radius: var(--base-radius-md);
+}
+
+.country-field__select:focus-visible {
+  outline: var(--base-size-border-thick) solid var(--base-color-blue-600);
+  outline-offset: 1px;
+}
+
+.country-field__select[aria-invalid="true"] {
+  border-color: var(--base-color-red-600);
+}
+
+.country-field__error {
+  font-size: var(--base-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}

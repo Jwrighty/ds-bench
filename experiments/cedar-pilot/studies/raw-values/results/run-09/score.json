@@ -1,0 +1,62 @@
+{
+  "scoringVersion": 2,
+  "task": "h5-country",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/BillingAddressForm.tsx",
+      "src/billingAddress.ts",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 4,
+      "Heading": 1,
+      "Text": 5,
+      "Card": 1,
+      "Button": 2,
+      "TextField": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 6,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/BillingAddressForm.tsx:92"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 6,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 1,
+    "dynamicStyles": 1
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

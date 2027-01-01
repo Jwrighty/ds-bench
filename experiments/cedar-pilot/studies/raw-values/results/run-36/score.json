@@ -1,0 +1,66 @@
+{
+  "scoringVersion": 2,
+  "task": "h4-two-screens",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/data.ts",
+      "src/main.tsx",
+      "src/routing.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3,
+      "Card": 1,
+      "CardHeader": 1,
+      "Heading": 2,
+      "CardBody": 1,
+      "Text": 7,
+      "Stack": 2,
+      "Tabs.Root": 1,
+      "Tabs.List": 1,
+      "Tabs.Tab": 1,
+      "Tabs.Panel": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 9,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 3,
+    "raw": [],
+    "unknownTokens": [],
+    "dimensions": 3,
+    "tokenShare": 1,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

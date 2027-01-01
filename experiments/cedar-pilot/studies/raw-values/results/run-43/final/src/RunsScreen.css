@@ -1,0 +1,27 @@
+/* Full-width, clickable rows with a visible selected state. */
+.runs-table tbody tr[data-selected] {
+  background-color: var(--semantic-color-surface-sunken);
+}
+
+.runs-table tbody tr {
+  cursor: pointer;
+}
+
+/* The name is a real button for keyboard users; its padding-free styling keeps it reading as text. */
+.runs-table__name {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+.runs-table__name:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.runs-table__name[aria-current="true"] {
+  text-decoration: underline;
+}

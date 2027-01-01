@@ -1,0 +1,56 @@
+/* Page-level styling for the status page. Colours come from Cedar semantic
+   tokens, so switching data-theme on <html> re-skins everything at once. */
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-body-size);
+  line-height: var(--semantic-font-body-line-height);
+}
+
+.status-page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.status-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+.status-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-page__item {
+  padding: var(--semantic-space-inset-md);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  background: var(--semantic-color-surface-raised);
+}
+
+.status-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-sm);
+  margin-bottom: var(--semantic-space-stack-sm);
+}

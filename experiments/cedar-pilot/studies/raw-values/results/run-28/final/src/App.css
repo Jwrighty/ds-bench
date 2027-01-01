@@ -1,0 +1,19 @@
+.app {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--base-font-family-sans);
+}
+
+/* Whole row is clickable; the name button also gives keyboard access. */
+.run-row {
+  cursor: pointer;
+}
+
+.run-row.is-selected > td {
+  background: var(--semantic-color-action-subtle);
+}

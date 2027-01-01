@@ -1,0 +1,106 @@
+/* App-local styles for the billing address screen. Colours, spacing, radii and
+   sizes come from Cedar tokens; no raw values. */
+
+.billing-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-xl);
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+  color: var(--semantic-color-text-default);
+  font-family: var(--component-text-font-family);
+}
+
+.billing-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-lg);
+}
+
+.billing-form__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.billing-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Country picker. A native select keeps the list in a browser popup instead
+   of expanding inline, and matches the height and padding of Cedar's TextField. */
+.billing-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-field__label {
+  font-size: var(--component-text-font-size-sm);
+  font-weight: var(--component-text-font-weight-medium);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-field__select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--component-textfield-height);
+  padding-inline: var(--component-textfield-padding-inline);
+  font: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-field__select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.billing-field__select[data-invalid] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-field__error {
+  font-size: var(--component-text-font-size-sm);
+  color: var(--component-text-color-danger);
+}
+
+/* Saved address summary. */
+.billing-saved {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-md);
+  padding: var(--semantic-space-inset-lg);
+  background: var(--semantic-color-status-success-surface);
+  border: var(--semantic-border-width) solid var(--semantic-color-status-success-border);
+  border-radius: var(--semantic-radius-overlay);
+}
+
+.billing-saved__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-sm);
+  margin: 0;
+}
+
+.billing-saved__list > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-saved__list dt {
+  font-size: var(--component-text-font-size-sm);
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-saved__list dd {
+  margin: 0;
+  font-size: var(--component-text-font-size-md);
+  color: var(--semantic-color-text-default);
+}

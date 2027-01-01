@@ -1,0 +1,22 @@
+.runs-screen {
+  display: grid;
+  gap: var(--semantic-space-stack-lg);
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: var(--semantic-space-inset-xl);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.runs-table-wrap {
+  overflow-x: auto;
+}
+
+.runs-row.is-selected > td {
+  background-color: var(--semantic-color-action-subtle);
+}
+
+.runs-details-body {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}

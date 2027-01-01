@@ -1,0 +1,81 @@
+.billing-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-body-size);
+  line-height: var(--semantic-font-body-line-height);
+}
+
+.billing-page__inner {
+  max-width: var(--component-dialog-max-width);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+}
+
+.billing-panel {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Native select, styled to match Cedar's TextField. Cedar has no Select component,
+   and a native select keeps the country list in a dropdown instead of the page. */
+.billing-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-select__label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-select__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--component-textfield-height);
+  padding-inline: var(--component-textfield-padding-inline);
+  font-family: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-select__control[data-invalid] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-select__control:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 0;
+}
+
+.billing-select__error {
+  margin: 0;
+  font-size: var(--semantic-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.billing-summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--semantic-space-stack-md) var(--semantic-space-gap-lg);
+  margin: 0;
+}
+
+.billing-summary dt {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-size-sm);
+}
+
+.billing-summary dd {
+  margin: 0;
+}

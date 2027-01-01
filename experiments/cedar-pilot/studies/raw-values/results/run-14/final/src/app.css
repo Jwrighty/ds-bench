@@ -1,0 +1,64 @@
+.app {
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-body-size);
+  line-height: var(--semantic-font-body-line-height);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-lg);
+  padding: var(--semantic-space-inset-lg) var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-raised);
+  border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}
+
+.app-nav {
+  display: flex;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.app-nav a {
+  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  border-radius: var(--semantic-radius-control);
+  color: var(--semantic-color-text-muted);
+  font-weight: var(--semantic-font-weight-medium);
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-sunken);
+}
+
+.app-nav a[aria-current="page"] {
+  color: var(--semantic-color-text-accent);
+  background: var(--semantic-color-action-subtle);
+}
+
+.app-nav a:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.app-main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.page {
+  display: grid;
+  gap: var(--semantic-space-stack-lg);
+}
+
+.billing-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--semantic-space-gap-lg);
+}

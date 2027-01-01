@@ -1,0 +1,37 @@
+.appearance-page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  display: grid;
+  gap: var(--semantic-space-stack-xl);
+}
+
+.appearance-page__intro {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.appearance-page__preview {
+  display: grid;
+  gap: var(--semantic-space-stack-md);
+}
+
+/* Scoped to the preview only; data-theme="dark" is set on this element in ProjectPreview.tsx. */
+.dark-preview {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--semantic-space-stack-md);
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-overlay);
+  color-scheme: dark;
+}
+
+.dark-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--semantic-space-gap-sm);
+}

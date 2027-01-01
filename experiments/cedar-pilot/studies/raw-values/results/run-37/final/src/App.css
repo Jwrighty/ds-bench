@@ -1,0 +1,46 @@
+.runs-screen {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-xl);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.runs-table-wrap {
+  overflow-x: auto;
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+}
+
+/* Whole-row selection: the name button's ::after covers its row (the row is the
+   positioned ancestor), so clicking anywhere on the row presses the button. */
+.runs-table-wrap .run-row {
+  position: relative;
+}
+
+.runs-table-wrap .run-row.is-selected {
+  background: var(--semantic-color-action-subtle);
+}
+
+.runs-table-wrap .run-select {
+  position: static;
+  justify-content: flex-start;
+}
+
+.runs-table-wrap .run-select::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.run-details-placeholder {
+  color: var(--semantic-color-text-muted);
+}
+
+.run-details-started {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-size-sm);
+}

@@ -1,0 +1,68 @@
+/* Billing address screen. Colours, spacing, radii and type come from Cedar tokens. */
+
+.billing-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--base-space-8) var(--base-space-4);
+  background: var(--semantic-color-surface-page);
+  font-family: var(--semantic-font-body-family);
+  color: var(--semantic-color-text-default);
+}
+
+/* Native select, styled to sit alongside Cedar's TextField. */
+.billing-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-select-label {
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-size-sm);
+  font-weight: var(--semantic-font-weight-medium);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-select {
+  height: var(--component-textfield-height);
+  box-sizing: border-box;
+  padding-inline: var(--component-textfield-padding-inline);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: 1px solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-select:hover {
+  border-color: var(--semantic-color-action-hover);
+}
+
+.billing-select:focus-visible {
+  outline: 2px solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--semantic-space-gap-sm) var(--semantic-space-gap-lg);
+  margin: 0;
+  font-size: var(--semantic-font-size-sm);
+}
+
+.billing-summary dt {
+  font-weight: var(--semantic-font-weight-medium);
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-summary dd {
+  margin: 0;
+}

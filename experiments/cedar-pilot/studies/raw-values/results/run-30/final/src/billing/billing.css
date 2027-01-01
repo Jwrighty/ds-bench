@@ -1,0 +1,80 @@
+/* App-local styles for the billing address screen. Uses Cedar tokens only. */
+
+.billing-page {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--base-space-8) var(--base-space-4);
+  color: var(--semantic-color-text-default);
+  font-family: inherit;
+}
+
+.billing-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-md);
+}
+
+/* Native select, styled to match Cedar's TextField. */
+.billing-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-select-label {
+  font-size: var(--base-font-size-sm);
+  font-weight: 600;
+  color: var(--semantic-color-text-default);
+}
+
+.billing-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--component-textfield-height);
+  padding: 0 var(--component-textfield-padding-inline);
+  font: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-field-error {
+  font-size: var(--base-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.billing-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.billing-saved {
+  margin-top: var(--base-space-6);
+}
+
+.billing-saved dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--base-space-2) var(--base-space-4);
+}
+
+.billing-saved dt {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--base-font-size-sm);
+}
+
+.billing-saved dd {
+  margin: 0;
+}

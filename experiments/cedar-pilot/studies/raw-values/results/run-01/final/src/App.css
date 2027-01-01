@@ -1,0 +1,49 @@
+/* App-level presentation only. Colours, spacing and radii come from Cedar tokens. */
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.status-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.status-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-sm);
+  padding: var(--semantic-space-inset-md) 0;
+  border-bottom: 1px solid var(--semantic-color-border-default);
+}
+
+.status-page__row:last-child {
+  border-bottom: none;
+}
+
+.status-page__name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-none);
+  min-width: 0;
+  flex: 1 1 12rem;
+}

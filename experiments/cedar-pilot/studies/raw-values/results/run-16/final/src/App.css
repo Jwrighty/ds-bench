@@ -1,0 +1,74 @@
+/*
+ * Status page layout. Colours, radii and spacing come from Cedar tokens, so
+ * the dark theme is applied by the [data-theme="dark"] block in
+ * @jwrighty/cedar-tokens: this file never hard-codes a colour.
+ */
+
+.status-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--semantic-space-inset-xl);
+  background-color: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  transition:
+    background-color var(--semantic-motion-duration-settle)
+      var(--semantic-motion-easing-settle),
+    color var(--semantic-motion-duration-settle)
+      var(--semantic-motion-easing-settle);
+}
+
+.status-page[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.status-page__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-lg);
+  max-width: 40rem;
+}
+
+.status-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+.status-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.status-page__name {
+  font-weight: var(--semantic-font-weight-semibold);
+}
+
+.status-page__note {
+  margin: var(--semantic-space-stack-sm) 0 0;
+  color: var(--semantic-color-text-muted);
+}
+
+.status-page__checked {
+  margin: 0;
+  color: var(--semantic-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-page {
+    transition-duration: var(--semantic-motion-duration-instant);
+  }
+}

@@ -1,0 +1,78 @@
+.billing-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+}
+
+.billing-card {
+  box-sizing: border-box;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-overlay);
+}
+
+.billing-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+}
+
+.billing-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--component-textfield-height);
+  padding: 0 var(--component-textfield-padding-inline);
+  font: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-select:focus-visible {
+  outline: 2px solid var(--semantic-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-error {
+  margin: 0;
+  font-size: var(--semantic-font-size-sm);
+  color: var(--semantic-color-text-danger);
+}
+
+.billing-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.billing-saved dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--semantic-space-gap-sm) var(--semantic-space-gap-lg);
+  margin: 0;
+}
+
+.billing-saved dt {
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-saved dd {
+  margin: 0;
+}

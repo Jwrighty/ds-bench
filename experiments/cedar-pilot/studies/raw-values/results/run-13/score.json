@@ -1,0 +1,93 @@
+{
+  "scoringVersion": 2,
+  "task": "h4-two-screens",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.css",
+      "src/App.tsx",
+      "src/BillingScreen.tsx",
+      "src/MembersScreen.tsx",
+      "src/data.ts",
+      "src/main.tsx",
+      "src/route.ts"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Text": 7,
+      "Heading": 5,
+      "Card": 2,
+      "CardHeader": 2,
+      "CardBody": 2,
+      "Table": 1,
+      "TableRow": 2,
+      "TableHeaderCell": 3,
+      "TableCell": 3
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 12,
+    "contentRaw": 0,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "a",
+        "where": "src/App.tsx:46"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 24,
+    "raw": [
+      {
+        "where": "src/App.css:16",
+        "property": "border-bottom",
+        "value": "1px",
+        "group": "border"
+      },
+      {
+        "where": "src/App.css:32",
+        "property": "border-bottom",
+        "value": "2px",
+        "group": "border"
+      },
+      {
+        "where": "src/App.css:45",
+        "property": "outline",
+        "value": "2px",
+        "group": "border"
+      },
+      {
+        "where": "src/App.css:46",
+        "property": "outline-offset",
+        "value": "2px",
+        "group": "border"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 2,
+    "tokenShare": 0.857,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

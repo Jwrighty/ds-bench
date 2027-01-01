@@ -1,0 +1,13 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--base-space-8, 2rem) var(--base-space-4);
+  background: var(--semantic-color-surface-page);
+  font-family: var(--semantic-font-body-family);
+  color: var(--semantic-color-text-default);
+}
+
+.container {
+  max-width: 28rem;
+  margin-inline: auto;
+}

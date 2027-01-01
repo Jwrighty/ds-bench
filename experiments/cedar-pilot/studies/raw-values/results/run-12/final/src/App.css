@@ -1,0 +1,46 @@
+/* Admin page: stays in the light theme. Only layout lives here; colours and
+   spacing come from Cedar tokens. */
+.admin-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-xl);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.admin-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-md);
+}
+
+.admin-page__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-md);
+}
+
+/* Customer-facing preview. The dark theme is applied with data-theme="dark"
+   on this element in PortalPreview.tsx; these rules only use theme tokens, so
+   they resolve to dark values inside the preview. */
+.portal-preview {
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  padding: var(--semantic-space-inset-lg);
+  border-radius: var(--semantic-radius-overlay);
+  border: 1px solid var(--semantic-color-border-default);
+}
+
+.portal-preview__actions {
+  margin-top: var(--semantic-space-stack-md);
+}
+
+.portal-preview__dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-gap-md);
+  margin-top: var(--semantic-space-stack-lg);
+}

@@ -1,0 +1,24 @@
+.app {
+  box-sizing: border-box;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--base-space-4);
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+}
+
+.runs tbody tr {
+  cursor: pointer;
+}
+
+.runs tbody tr[data-selected="true"] {
+  background: var(--semantic-color-surface-sunken);
+  box-shadow: inset 0.25rem 0 0 var(--semantic-color-text-accent);
+}
+
+/* Full-width, left-aligned name button so the whole cell reads as the row's control. */
+.run-select {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}

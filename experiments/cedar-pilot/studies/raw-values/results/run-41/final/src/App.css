@@ -1,0 +1,49 @@
+/* Page-level styling. Colours come from Cedar semantic tokens so the
+   [data-theme="dark"] attribute on <html> re-skins the page. */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.status-page {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--base-space-6);
+}
+
+.status-page__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-page__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-space-1);
+  padding-block: var(--base-space-3);
+  border-bottom: 1px solid var(--semantic-color-border-default);
+}
+
+.status-page__item:last-child {
+  border-bottom: none;
+}
+
+.status-page__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--base-space-3);
+}

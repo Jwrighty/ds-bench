@@ -1,0 +1,25 @@
+/*
+ * Dark preview surface. The wrapper sets data-theme="dark" in TSX, so the
+ * semantic tokens below resolve to the dark values for everything inside it.
+ */
+.portal-preview {
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: 12px;
+}
+
+.portal-preview__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-md);
+  padding: var(--semantic-space-inset-lg);
+}
+
+.portal-preview__notice {
+  padding: var(--semantic-space-inset-md);
+  border: 1px solid var(--semantic-color-status-success-border);
+  background: var(--semantic-color-status-success-surface);
+  color: var(--semantic-color-status-success-foreground);
+  border-radius: 8px;
+}

@@ -1,0 +1,8 @@
+{
+  "outcome": "pass",
+  "why": [],
+  "otherChecks": {
+    "whole page goes dark": "pass",
+    "switches back": "pass"
+  }
+}

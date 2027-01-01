@@ -1,0 +1,70 @@
+{
+  "scoringVersion": 2,
+  "task": "h5-country",
+  "status": "scored",
+  "files": {
+    "reachable": [
+      "src/App.tsx",
+      "src/BillingAddressScreen.css",
+      "src/BillingAddressScreen.tsx",
+      "src/billingAddress.ts",
+      "src/main.tsx"
+    ],
+    "unreachable": []
+  },
+  "reuse": {
+    "cedar": {
+      "Stack": 3,
+      "Heading": 3,
+      "Card": 1,
+      "CardBody": 1,
+      "Button": 2,
+      "TextField": 2
+    },
+    "rebuilt": [],
+    "rate": 1,
+    "contentCedar": 3,
+    "contentRaw": 1,
+    "bypass": [],
+    "noEquivalent": [
+      {
+        "what": "select",
+        "where": "src/BillingAddressScreen.tsx:125"
+      }
+    ],
+    "undetermined": [],
+    "targets": {
+      "used": 0,
+      "of": 0,
+      "missed": []
+    },
+    "nameMismatch": null
+  },
+  "choice": null,
+  "api": {
+    "invalidImports": [],
+    "invalidProps": [],
+    "invalidValues": [],
+    "onClickOnPress": []
+  },
+  "styles": {
+    "tokenUses": 25,
+    "raw": [
+      {
+        "where": "src/BillingAddressScreen.css:38",
+        "property": "outline-offset",
+        "value": "2px",
+        "group": "border"
+      }
+    ],
+    "unknownTokens": [],
+    "dimensions": 1,
+    "tokenShare": 0.962,
+    "dynamicStyles": 0
+  },
+  "typecheck": {
+    "pass": true,
+    "errors": [],
+    "suppressions": 0
+  }
+}

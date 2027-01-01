@@ -1,0 +1,49 @@
+.runs-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--base-space-8) var(--base-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-space-6);
+  font-family: var(--semantic-font-body-family, var(--base-font-family-sans));
+}
+
+.runs-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-space-1);
+}
+
+/* Whole row is clickable; the name button gives keyboard and screen reader access. */
+.runs-table tbody tr {
+  cursor: pointer;
+}
+
+.runs-table tbody tr[data-selected="true"] {
+  background-color: var(--semantic-color-surface-sunken);
+}
+
+.runs-table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.run-name {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: var(--semantic-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.run-name:focus-visible {
+  outline: 2px solid var(--semantic-color-action-rest);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.run-details {
+  min-height: 4rem;
+}

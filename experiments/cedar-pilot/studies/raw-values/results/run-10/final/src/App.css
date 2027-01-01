@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.status-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-lg);
+}
+
+.status-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+}
+
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  padding: var(--semantic-space-inset-sm) 0;
+  border-bottom: 1px solid var(--semantic-color-border-default);
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.status-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}

@@ -1,0 +1,100 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  font-family: var(--semantic-font-body-family);
+  font-size: var(--semantic-font-size-md);
+  line-height: var(--semantic-font-line-height-normal);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  padding: var(--semantic-space-inset-md) var(--semantic-space-inset-lg);
+  border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  background: var(--semantic-color-surface-raised);
+}
+
+.workspace-name {
+  margin: 0;
+}
+
+.app-nav {
+  display: flex;
+  gap: var(--semantic-space-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-nav-link {
+  display: inline-block;
+  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  border-bottom: var(--semantic-border-width) solid transparent;
+  border-radius: var(--semantic-radius-control);
+  color: var(--semantic-color-text-muted);
+  font-weight: var(--semantic-font-weight-medium);
+  text-decoration: none;
+}
+
+.app-nav-link:hover {
+  color: var(--semantic-color-text-default);
+}
+
+.app-nav-link:focus-visible {
+  outline: 2px solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.app-nav-link[aria-current="page"] {
+  color: var(--semantic-color-action-rest);
+  border-bottom-color: var(--semantic-color-action-rest);
+  font-weight: var(--semantic-font-weight-semibold);
+}
+
+.app-main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-lg);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-lg);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.billing-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-gap-md);
+  margin: 0;
+}
+
+.billing-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  padding-bottom: var(--semantic-space-inset-sm);
+  border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-default);
+}
+
+.billing-row:last-child {
+  border-bottom: none;
+}
+
+.billing-row dt {
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-row dd {
+  margin: 0;
+  font-weight: var(--semantic-font-weight-semibold);
+}

@@ -1,0 +1,8 @@
+{
+  "outcome": "pass",
+  "why": [],
+  "otherChecks": {
+    "replaces the details": "pass",
+    "numbers line up": "pass"
+  }
+}

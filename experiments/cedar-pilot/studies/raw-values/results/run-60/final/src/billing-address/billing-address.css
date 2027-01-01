@@ -1,0 +1,105 @@
+/* Layout and presentation for the billing address screen.
+   Values come from Cedar tokens only; no magic numbers except 0. */
+
+.billing-screen {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-page);
+  font-family: var(--semantic-font-body-family);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-panel {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--component-dialog-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+  padding: var(--semantic-space-inset-xl);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-overlay);
+}
+
+.billing-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-lg);
+}
+
+.billing-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+}
+
+.billing-field-label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  color: var(--semantic-color-text-default);
+}
+
+.billing-select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--component-textfield-height);
+  padding-inline: var(--component-textfield-padding-inline);
+  font-family: inherit;
+  font-size: var(--component-textfield-font-size);
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.billing-select:hover {
+  border-color: var(--semantic-color-action-hover);
+}
+
+.billing-select:focus-visible {
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-focus-ring);
+  outline-offset: var(--semantic-focus-ring-width);
+}
+
+.billing-select[aria-invalid="true"] {
+  border-color: var(--semantic-color-danger-rest);
+}
+
+.billing-error {
+  display: block;
+}
+
+.billing-actions {
+  display: flex;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.billing-summary {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-md);
+}
+
+.billing-summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.billing-summary-row dt {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  color: var(--semantic-color-text-muted);
+}
+
+.billing-summary-row dd {
+  margin: 0;
+  font-size: var(--semantic-font-size-md);
+  color: var(--semantic-color-text-default);
+}

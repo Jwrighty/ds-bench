@@ -1,0 +1,14 @@
+.appearance-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* The preview is a self-contained dark surface. data-theme="dark" is set in markup. */
+.portal-preview {
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  padding: var(--semantic-space-inset-lg);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-overlay);
+}

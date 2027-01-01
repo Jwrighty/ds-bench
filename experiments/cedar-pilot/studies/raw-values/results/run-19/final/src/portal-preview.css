@@ -1,0 +1,12 @@
+/*
+ * Dark preview surface. The wrapper carries data-theme="dark", so every
+ * Cedar token inside it resolves to the dark theme. Colours, spacing and
+ * radii come from Cedar semantic tokens only.
+ */
+.portal-preview {
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  padding: var(--semantic-space-inset-lg);
+  border: 1px solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-overlay);
+}

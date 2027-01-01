@@ -1,0 +1,17 @@
+.appearance-page {
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+/* The preview is the only part of the page that uses the dark theme.
+   The data-theme="dark" attribute on the section provides the tokens;
+   this rule paints its surface and text with those tokens. */
+.portal-preview {
+  color-scheme: dark;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+  padding: var(--semantic-space-inset-lg);
+  border-radius: var(--semantic-radius-overlay);
+}

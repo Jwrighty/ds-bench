@@ -1,0 +1,33 @@
+.runs-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.runs-card {
+  overflow-x: auto;
+}
+
+/* Whole-row target: the name button's ::after covers the row, so a press anywhere on it opens the run. */
+.run-row {
+  position: relative;
+}
+
+.run-row[data-selected] {
+  background: var(--semantic-color-action-subtle);
+}
+
+.run-row .run-open {
+  position: static;
+}
+
+.run-row .run-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.run-row .run-open:focus-visible {
+  outline: var(--base-size-border-thick) solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}

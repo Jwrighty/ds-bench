@@ -1,0 +1,9 @@
+{
+  "renders": "pass",
+  "checks": {
+    "readable in light mode": "pass",
+    "readable in dark mode": "pass",
+    "whole page goes dark": "pass",
+    "switches back": "pass"
+  }
+}

@@ -1,0 +1,57 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-textfield-gap);
+  font-family: var(--semantic-font-body-family);
+}
+
+.label {
+  font-size: var(--semantic-font-label-size);
+  font-weight: var(--semantic-font-label-weight);
+  color: var(--semantic-color-text-default);
+}
+
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--component-textfield-height);
+  padding-inline: var(--component-textfield-padding-inline);
+  font-family: inherit;
+  font-size: var(--component-textfield-font-size);
+  line-height: 1;
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-surface-raised);
+  border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.select[data-invalid] {
+  border-color: var(--semantic-color-text-danger);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--semantic-font-label-size);
+  color: var(--semantic-color-text-danger);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--base-space-2, 0.5rem) var(--base-space-6);
+  margin: 0;
+  font-family: var(--semantic-font-body-family);
+}
+
+.summary dt {
+  color: var(--semantic-color-text-muted);
+  font-size: var(--semantic-font-label-size);
+}
+
+.summary dd {
+  margin: 0;
+  color: var(--semantic-color-text-default);
+}

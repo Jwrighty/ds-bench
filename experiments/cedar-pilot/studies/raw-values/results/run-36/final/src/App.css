@@ -1,0 +1,24 @@
+.workspace-page {
+  box-sizing: border-box;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--semantic-space-inset-xl);
+}
+
+.billing-details {
+  margin: 0;
+  display: grid;
+  gap: var(--semantic-space-gap-md);
+}
+
+.billing-details > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--semantic-space-gap-sm);
+  align-items: baseline;
+}
+
+.billing-details dt,
+.billing-details dd {
+  margin: 0;
+}

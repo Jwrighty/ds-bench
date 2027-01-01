@@ -1,0 +1,78 @@
+/* App-level layout. Colours, spacing and type come from Cedar tokens. */
+
+.app {
+  min-height: 100vh;
+  background: var(--semantic-color-surface-page);
+  color: var(--semantic-color-text-default);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--semantic-space-gap-md);
+  padding: var(--semantic-space-inset-xl) var(--semantic-space-inset-xl) 0;
+  border-bottom: 1px solid var(--semantic-color-border-default);
+  background: var(--semantic-color-surface-raised);
+}
+
+.workspace {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.app-nav {
+  display: flex;
+  gap: var(--semantic-space-gap-sm);
+}
+
+.app-nav-link {
+  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  border-bottom: 2px solid transparent;
+  border-radius: var(--base-radius-sm) var(--base-radius-sm) 0 0;
+  color: var(--semantic-color-text-muted);
+  font-weight: var(--base-font-weight-medium);
+  text-decoration: none;
+}
+
+.app-nav-link:hover {
+  color: var(--semantic-color-text-default);
+  background: var(--semantic-color-action-subtle);
+}
+
+.app-nav-link:focus-visible {
+  outline: 2px solid var(--semantic-color-action-rest);
+  outline-offset: 2px;
+}
+
+.app-nav-link[aria-current="page"] {
+  color: var(--semantic-color-text-accent);
+  border-bottom-color: var(--semantic-color-text-accent);
+}
+
+.app-main {
+  padding: var(--semantic-space-inset-xl);
+}
+
+.screen {
+  display: grid;
+  gap: var(--semantic-space-stack-lg);
+  max-width: 64rem;
+}
+
+.billing-details {
+  display: grid;
+  gap: var(--semantic-space-gap-lg);
+  margin: 0;
+}
+
+.billing-details > div {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.billing-details dt,
+.billing-details dd {
+  margin: 0;
+}
